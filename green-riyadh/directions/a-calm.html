@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اتجاه ١ · هادئ وطبيعي</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f1ece2;--paper2:#e8e1d3;--ink:#2a2a22;--soft:#6b675a;--line:#cfc6b4;--olive:#5d6b3a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:300;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(16px,4vw,56px);font-size:14px;border-bottom:1px solid var(--line)}
+.top nav{display:flex;gap:34px;color:var(--soft)}
+.top nav a:hover{color:var(--ink)}
+.top img{height:46px}
+.top .q{border-bottom:1px solid var(--ink);padding-bottom:2px;font-weight:400}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;min-height:calc(100svh - 91px)}
+.txt{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,5vw,72px) clamp(16px,4vw,56px)}
+.kicker{font-size:13px;color:var(--soft);letter-spacing:.04em}
+h1{font-family:"Noto Naskh Arabic",serif;font-weight:500;font-size:clamp(2.3rem,4.6vw,4.4rem);line-height:1.35;margin-top:18px;max-width:14ch}
+.lead{max-width:38ch;margin-top:26px;color:var(--soft);font-size:17px;line-height:1.95}
+.act{display:flex;gap:28px;align-items:center;margin-top:38px;font-size:15px}
+.btn{background:var(--ink);color:var(--paper);padding:15px 30px;font-weight:400;transition:background .4s}
+.btn:hover{background:var(--olive)}
+.lnk{border-bottom:1px solid var(--line);padding-bottom:3px}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:48px;padding-top:20px;font-size:13px;color:var(--soft);gap:16px}
+.meta b{display:block;font-family:"Noto Naskh Arabic",serif;font-weight:500;font-size:22px;color:var(--ink);margin-bottom:2px}
+.pic{position:relative;overflow:hidden;background:var(--paper2)}
+.pic img{width:100%;height:100%;object-fit:cover;filter:saturate(.75) sepia(.12) contrast(.98);transform:scale(1.06);animation:z 18s ease-out forwards}
+@keyframes z{to{transform:scale(1)}}
+.cap{position:absolute;bottom:22px;inset-inline-start:22px;background:var(--paper);padding:10px 16px;font-size:13px;color:var(--soft)}
+.cap i{font-style:normal;color:var(--ink);font-family:"Noto Naskh Arabic",serif}
+@media(max-width:820px){.top nav{display:none}.hero{grid-template-columns:1fr}.pic{order:-1;height:52svh}.meta b{font-size:19px}}
+</style></head><body>
+<header class="top">
+  <img src="../img/logo-dark.webp" alt="شركة الرياض الخضراء الزراعية">
+  <nav><a href="#">الأصناف</a><a href="#">الزيتون</a><a href="#">المشاتل</a><a href="#">المشاريع</a><a href="#">عن الشركة</a></nav>
+  <a class="q" href="#">اطلب عرض سعر</a>
+</header>
+<section class="hero">
+  <div class="txt">
+    <div>
+      <div class="kicker">مشاتل الساقية · الخيف · البخرا</div>
+      <h1>أشجار تُزرع اليوم، وتبقى لأجيال.</h1>
+      <p class="lead">نورّد الشتلات والأشجار بالجملة للمقاولين والمطورين والجهات الحكومية، من مئات الشتلات إلى مئات الآلاف، مع فحص كل دفعة قبل أن تغادر المشتل.</p>
+      <div class="act"><a class="btn" href="#">اطلب عرض سعر</a><a class="lnk" href="#">تصفّح الأصناف</a></div>
+    </div>
+    <div class="meta">
+      <div><b>٩٨٪</b>مطابقة جودة على الأقل</div>
+      <div><b>٢٤ ساعة</b>للاستشارة الفنية</div>
+      <div><b>٣ مشاتل</b>في الرياض والجموم</div>
+    </div>
+  </div>
+  <div class="pic"><img src="../img/olive-old.webp" alt="شجرة زيتون معمّرة"><div class="cap"><i>زيتون معمّر</i> · من أشجارنا المميزة</div></div>
+</section>
+</body></html>
