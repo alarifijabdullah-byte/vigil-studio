@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-type="product" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الرياض الخضراء الزراعية | شتلات وأشجار بالجملة لمشاريع التشجير</title>
+<meta name="description" content="مورد شتلات وأشجار بالجملة للمقاولين والمطورين العقاريين ومشاريع البنية التحتية والجهات الحكومية في المملكة. ابحث في الأصناف وأرسل طلب عرض السعر.">
+<meta name="site-kind" content="other"><meta name="page-type" content="product">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="الرياض الخضراء الزراعية">
+<meta property="og:description" content="من مئات الشتلات إلى مئات الآلاف، لمشاريع التشجير في المملكة.">
+<meta property="og:image" content="ph/above.webp">
+<link rel="icon" href="img/logo.png">
+<meta name="theme-color" content="#eef1e7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/system.css">
+<link rel="stylesheet" href="kit/motion/motion.css">
+<link rel="stylesheet" href="kit/scenes/scenes.css">
+<link rel="stylesheet" href="kit/scenes/descend-through-weather/scene.css">
+<link rel="stylesheet" href="kit/scenes/fly-into-the-shape/scene.css">
+<style>
+:root {
+  --p-bg: #eef1e7; --p-surface: #e1e8d6; --p-ink: #14261c; --p-muted: #4d5d51;
+  --p-accent: #3f6f22; --p-accent-ink: #ffffff; --p-action: #14261c; --p-action-ink: #eef1e7;
+  --p-inv-bg: #10261a; --p-inv-surface: #173424; --p-inv-ink: #eef3e6; --p-inv-muted: #a9bba9;
+  --p-inv-accent: #a6cf6a; --p-inv-accent-ink: #10261a; --p-inv-action: #eef3e6; --p-inv-action-ink: #10261a;
+  --font-display: "Reem Kufi", "IBM Plex Sans Arabic", sans-serif; --font-text: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --display-weight: 600; --display-tracking: 0; --display-tracking-xl: 0;
+  --nav-h: 72px;
+  /* the catalogue and form keep their own small set */
+  --sage: #eef1e7; --sage2: #e1e8d6; --paper: #f7f9f3; --g-ink: #14261c; --g-ink2: #3f5246; --dim: #66776a;
+  --net: #10261a; --leaf: #5f9530; --leafd: #4a7a22; --tag: #f2cf45; --soil: #6b4a33;
+  --g-line: rgba(20,38,28,.14); --g-line2: rgba(20,38,28,.24); --g-r: 8px; --g-ease: cubic-bezier(.22,1,.36,1); --head: var(--font-display);
+}
+body { background: var(--p-bg); color: var(--p-ink); font-family: var(--font-text); }
+:focus-visible { outline: 3px solid var(--tag); outline-offset: 2px; }
+.lat { direction: ltr; unicode-bidi: isolate; }
+.hp { position: absolute !important; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip-path: inset(50%); pointer-events: none; }
+
+/* top bar: sits over the first scene, solid once the page moves */
+.gr-nav { position: fixed; inset-inline: 0; top: 0; z-index: 60; height: var(--nav-h); transition: background .4s, box-shadow .4s; }
+.gr-nav.solid { background: rgba(238,241,231,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--g-line); }
+.gr-nav .in { height: 100%; width: min(1240px, 100% - 32px); margin-inline: auto; display: flex; align-items: center; gap: 26px; }
+.gr-nav .logo img { height: 46px; width: auto; display: block; }
+.gr-nav .logo .on-dark { display: block; } .gr-nav .logo .on-light { display: none; }
+.gr-nav.solid .logo .on-dark { display: none; } .gr-nav.solid .logo .on-light { display: block; }
+.gr-nav nav { display: flex; gap: 24px; margin-inline-start: auto; font-size: 15px; }
+.gr-nav nav a { text-decoration: none; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.4); }
+.gr-nav.solid nav a { color: var(--g-ink2); text-shadow: none; }
+.gr-nav nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.basket { position: relative; }
+.basket b { position: absolute; top: -8px; inset-inline-start: -8px; min-width: 22px; height: 22px; border-radius: 11px; background: var(--tag); color: var(--g-ink); font-size: 12px; display: grid; place-items: center; padding-inline: 5px; transform: scale(0); transition: transform .3s var(--g-ease); }
+.basket b.on { transform: scale(1); }
+@media (max-width: 900px) { .gr-nav nav { display: none; } .gr-nav .in { justify-content: space-between; } }
+@media (max-width: 760px) { .gr-nav .logo .on-dark { display: none; } .gr-nav .logo .on-light { display: block; } .gr-nav { background: rgba(238,241,231,.94); } }
+@media (max-width: 480px) { .gr-nav .logo img { height: 38px; } }
+
+/* scene words in Arabic: a little more line height for the Kufi */
+.wx__title { font-family: var(--font-display); }
+.wx__tagline, .fis__sub { font-family: var(--font-text); }
+[data-big-scene] h1, [data-big-scene] h2 { line-height: 1.25; }
+
+/* olive spec block after the fly-in */
+.olive-spec { padding-block: clamp(64px, 9vw, 110px); }
+.olive-spec .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+.olive-spec figure { margin: 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 3; }
+.olive-spec figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vars { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 26px; border-top: 1px solid var(--g-line2); }
+.vars > div { padding: 18px 0 0; padding-inline-end: 18px; }
+.vars > div + div { border-inline-start: 1px solid var(--g-line2); padding-inline-start: 18px; }
+.vars h3 { font-family: var(--font-display); font-size: 1.7rem; }
+.vars .lat { display: block; font-size: 13px; color: var(--dim); text-align: right; font-style: italic; }
+.vars ul { list-style: none; margin: 10px 0 0; padding: 0; font-size: 15px; color: var(--g-ink2); line-height: 2; }
+.olive-spec .btn { margin-top: 26px; }
+@media (max-width: 860px) { .olive-spec .grid2 { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .vars { grid-template-columns: 1fr; } .vars > div + div { border-inline-start: 0; padding-inline-start: 0; border-top: 1px solid var(--g-line2); margin-top: 14px; } }
+
+/* how supply works: pinned chapters */
+#how h2 { font-family: var(--font-display); }
+#how .mo-pc__visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* footer */
+.gr-foot { background: var(--net); color: #b9c8b8; padding-block: 40px 100px; font-size: 14px; }
+.gr-foot .in { width: min(1200px, 100% - 32px); margin-inline: auto; display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+.gr-foot a { color: inherit; text-decoration: none; }
+.gr-foot a:hover { color: #fff; }
+.gr-foot .ct { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 12px; }
+.gr-foot .ct a { direction: ltr; unicode-bidi: isolate; }
+.gr-foot .credit { font-size: 12px; color: #8ea290; margin-top: 4px; }
+.gr-foot details { width: 100%; font-size: 12px; color: #8ea290; margin-top: 10px; }
+.gr-foot details summary { cursor: pointer; }
+.gr-foot details li { direction: ltr; text-align: left; }
+.wa { position: fixed; z-index: 70; bottom: max(16px, env(safe-area-inset-bottom)); inset-inline-end: 16px; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #25D366; color: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+.wa svg { width: 30px; height: 30px; }
+
+/* buttons */
+.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:var(--g-r);border:1px solid transparent;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;transition:background .25s,border-color .25s,transform .15s}
+.gbtn:active{transform:translateY(1px)}
+.gbtn-main{background:var(--leafd);color:#fff}
+.gbtn-main:hover{background:#3e6a1b}
+.gbtn-line{border-color:var(--g-line2);background:transparent}
+.gbtn-line:hover{border-color:var(--g-ink)}
+.gbtn-wa{background:#1f8f4e;color:#fff}
+.gbtn-wa:hover{background:#187a42}
+
+/* catalog */
+.catalog{padding-block:clamp(64px,9vw,110px)}
+.cat-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.cat-head p{color:var(--g-ink2);max-width:46ch}
+.tools{margin-top:30px;display:grid;gap:14px;position:sticky;top:72px;z-index:5;background:var(--sage);padding-block:14px;border-bottom:1px solid var(--g-line)}
+.search{position:relative}
+.search input{width:100%;height:56px;border-radius:var(--g-r);border:1px solid var(--g-line2);background:var(--paper);padding-inline:48px 16px;font:inherit;font-size:17px;color:var(--g-ink)}
+.search input:focus{outline:none;border-color:var(--leafd);box-shadow:0 0 0 3px rgba(95,149,48,.2)}
+.search svg{position:absolute;inset-inline-start:16px;top:50%;translate:0 -50%;width:20px;height:20px;color:var(--dim)}
+.filters{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.fgroup{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fgroup>span{font-size:13px;color:var(--dim);margin-inline-end:4px}
+.chip{min-height:38px;padding:6px 14px;border-radius:19px;border:1px solid var(--g-line2);background:transparent;cursor:pointer;font-size:14px;transition:background .2s,border-color .2s,color .2s}
+.chip:hover{border-color:var(--g-ink)}
+.chip[aria-pressed=true]{background:var(--net);border-color:var(--net);color:#fff}
+.count{font-size:14px;color:var(--dim);margin-inline-start:auto}
+@media(max-width:700px){.tools{top:72px}.filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.filters::-webkit-scrollbar{display:none}.fgroup{flex-wrap:nowrap}.chip{white-space:nowrap}.count{display:none}}
+
+.tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:34px 18px;margin-top:40px}
+.tag{position:relative;background:var(--paper);border:1px solid var(--g-line);border-radius:4px 4px 10px 10px;padding:26px 18px 16px;transform-origin:50% -14px;transition:box-shadow .3s,border-color .3s}
+.tag::before{content:"";position:absolute;top:10px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--sage);box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+.tag::after{content:"";position:absolute;top:-18px;left:50%;width:1.5px;height:30px;background:var(--soil);opacity:.55;transform:rotate(8deg);transform-origin:bottom}
+.tag:hover{border-color:var(--g-line2);box-shadow:0 10px 24px -14px rgba(20,38,28,.45)}
+.tag:hover{animation:sway .9s var(--g-ease)}
+@keyframes sway{0%{transform:rotate(0)}30%{transform:rotate(-1.6deg)}65%{transform:rotate(1deg)}100%{transform:rotate(0)}}
+.tag .kind{font-size:12px;color:var(--dim)}
+.tag h3{font-size:1.35rem;margin-top:2px}
+.tag .lat{display:block;font-size:13px;color:var(--dim);font-style:italic;text-align:right}
+.tag dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:14px;font-size:14px;padding-top:12px;border-top:1px dashed var(--g-line2)}
+.tag dt{color:var(--dim)}
+.tag dd{font-weight:500}
+.drops{display:inline-flex;gap:2px;vertical-align:-2px;margin-inline-end:6px}
+.drops i{width:8px;height:11px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#9fb8c9;opacity:.35}
+.drops i.f{opacity:1;background:#3d7fa6}
+.tag p.note{font-size:13.5px;color:var(--g-ink2);margin-top:10px;line-height:1.6}
+.tag .add{margin-top:14px;width:100%;min-height:42px;border-radius:var(--g-r);border:1px solid var(--leafd);background:transparent;color:var(--leafd);font-weight:600;font-size:15px;cursor:pointer;transition:background .2s,color .2s}
+.tag .add:hover{background:rgba(95,149,48,.1)}
+.tag.picked{border-color:var(--leafd);box-shadow:0 0 0 2px var(--leafd)}
+.tag.picked .add{background:var(--leafd);color:#fff}
+.tag.special{background:#fffbe8;border-color:#e8d98f}
+.empty{grid-column:1/-1;text-align:center;padding:40px 16px;color:var(--g-ink2)}
+.more{display:flex;justify-content:center;margin-top:30px}
+
+/* quote */
+.quote{background:var(--paper);border-top:1px solid var(--g-line);padding-block:clamp(64px,9vw,110px)}
+.quote .gwrap{display:grid;grid-template-columns:.8fr 1.4fr;gap:clamp(24px,5vw,64px);align-items:start}
+.quote aside p{color:var(--g-ink2);margin-top:12px}
+.contact{margin-top:24px;display:grid;gap:10px}
+.contact a{display:flex;justify-content:space-between;gap:12px;text-decoration:none;padding:14px 16px;border:1px solid var(--g-line);border-radius:var(--g-r);background:var(--sage)}
+.contact a:hover{border-color:var(--g-line2)}
+.contact span{direction:ltr;unicode-bidi:isolate;font-weight:600}
+form{background:#fff;border:1px solid var(--g-line);border-radius:10px;padding:clamp(18px,3vw,34px)}
+fieldset{border:0;margin:0 0 28px}
+legend{font-family:var(--head);font-size:1.3rem;margin-bottom:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row+.row{margin-top:14px}
+label{display:block;font-size:14px;color:var(--g-ink2);margin-bottom:6px;font-weight:500}
+.req{color:#b3361c}
+input,select{width:100%;min-height:48px;font:inherit;font-size:16px;color:var(--g-ink);background:var(--paper);border:1px solid var(--g-line2);border-radius:var(--g-r);padding:10px 12px}
+input:focus,select:focus{outline:none;border-color:var(--leafd);box-shadow:0 0 0 3px rgba(95,149,48,.2)}
+.items{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:1.1fr 1.6fr .8fr 1fr 44px;gap:8px;align-items:end;padding:12px;border:1px solid var(--g-line);border-radius:var(--g-r);background:var(--paper)}
+.item label{font-size:12px}
+.del{height:48px;border-radius:var(--g-r);border:1px solid var(--g-line2);background:#fff;cursor:pointer;font-size:20px;color:var(--dim)}
+.del:hover{color:#b3361c;border-color:#b3361c}
+.addrow{margin-top:12px;width:100%;min-height:46px;border-radius:var(--g-r);border:1px dashed var(--g-line2);background:transparent;cursor:pointer;color:var(--leafd);font-weight:600}
+.addrow:hover{border-color:var(--leafd)}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}
+.chips2 input{position:absolute;opacity:0;width:1px;height:1px}
+.chips2 label{margin:0;min-height:40px;display:inline-flex;align-items:center;padding:6px 14px;border-radius:20px;border:1px solid var(--g-line2);cursor:pointer;font-size:14px;color:var(--g-ink)}
+.chips2 input:checked+label{background:var(--net);border-color:var(--net);color:#fff}
+.chips2 input:focus-visible+label{outline:3px solid var(--tag);outline-offset:2px}
+.send{width:100%;min-height:56px;font-size:17px}
+.note{font-size:13px;color:var(--dim);text-align:center;margin-top:10px}
+.err{display:none;color:#b3361c;font-size:14px;margin-top:10px;font-weight:500}
+.hp{position:absolute!important;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+.done{display:none;text-align:center;padding:30px 8px}
+.done h3{font-size:1.8rem}
+.done p{color:var(--g-ink2);max-width:40ch;margin:8px auto 20px}
+form.sent .fb{display:none}
+form.sent .done{display:block}
+@media(max-width:900px){.quote .gwrap{grid-template-columns:1fr}}
+@media(max-width:640px){.row{grid-template-columns:1fr}.item{grid-template-columns:1fr 1fr}.item .wide{grid-column:span 2}.del{grid-column:span 2}}
+
+
+.catalog, .quote { --sage: var(--p-bg); }
+.gwrap { width: min(1200px, 100% - 32px); margin-inline: auto; }
+.olive-spec figure { width: 100%; }
+.catalog h2, .quote h2 { font-family: var(--font-display); font-size: clamp(1.9rem, 3.6vw, 2.9rem); }
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('sc-js');setTimeout(()=>document.documentElement.classList.add('sc-safe'),2500)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="kit/moments/moments.js"><link rel="modulepreload" href="kit/moments/lib.js">
+</head>
+<body>
+<header class="gr-nav" id="nav">
+  <div class="in">
+    <a class="logo" href="#top" aria-label="الرياض الخضراء الزراعية"><img class="on-dark" src="img/logo.webp" alt="شعار شركة الرياض الخضراء الزراعية" width="390" height="136"><img class="on-light" src="img/logo-dark.webp" alt="" width="390" height="136"></a>
+    <nav aria-label="أقسام الموقع">
+      <a href="#catalog">الأصناف</a>
+      <a href="#olive">الزيتون</a>
+      <a href="#how">طريقة التوريد</a>
+    </nav>
+    <a class="gbtn gbtn-main basket" href="#quote">اطلب عرض سعر <b id="bCount" aria-live="polite"></b></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="sc" data-big-scene="descend-through-weather" style="--h: 2" aria-labelledby="wx-h">
+    <div class="sc__stage">
+      <figure class="wx__above"><img src="ph/above.webp" alt="بساتين زيتون من الأعلى تقطعها الطرق" width="2000" height="1332"></figure>
+      <header class="wx__hero">
+        <h1 class="wx__title" id="wx-h">الرياض الخضراء</h1>
+        <p class="wx__tagline">شتلات وأشجار بالجملة للمقاولين والمطورين والجهات الحكومية، من مئات الشتلات إلى مئات الآلاف.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#catalog">ابحث في الأصناف</a><a class="btn btn--secondary" href="#quote">أرسل جدول الكميات</a></div>
+      </header>
+      <p class="wx__note">تحت السحاب، ثلاثة مشاتل</p>
+      <figure class="wx__below"><img src="ph/below.webp" alt="صفوف نخيل في ضوء الغروب" width="2000" height="1500"></figure>
+      <h2 class="wx__statement"><span>من مشاتلنا في الساقية والخيف والبخرا،</span><span>إلى موقع مشروعك.</span></h2>
+    </div>
+  </section>
+
+<div class="catalog" id="catalog" role="region" aria-label="الأصناف">
+  <div class="gwrap">
+    <div class="cat-head">
+      <h2>الأصناف</h2>
+      <p>ابحث بالاسم العربي أو العلمي، أو صفِّ حسب الفئة واحتياج الري والارتفاع. أضف ما تحتاجه للطلب، ونكمل الكميات في نموذج عرض السعر.</p>
+    </div>
+    <div class="tools">
+      <label class="search"><span class="hp">ابحث عن صنف</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="مثال: كونوكاربس، Ficus، نيم" autocomplete="off">
+      </label>
+      <div class="filters">
+        <div class="fgroup" id="fCat" role="group" aria-label="الفئة"></div>
+        <div class="fgroup" id="fWater" role="group" aria-label="احتياج الري"><span>الري</span></div>
+        <div class="fgroup" id="fH" role="group" aria-label="الارتفاع"><span>الارتفاع</span></div>
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="tags" id="tags"></div>
+    <div class="more"><button class="gbtn gbtn-line" id="moreBtn" hidden>عرض المزيد</button></div>
+  </div>
+</div>
+
+
+  <section class="sc ground-inverse" id="olive" data-big-scene="fly-into-the-shape" data-big-scene-opts='{"hold":1,"centre":[55.4,50.6],"rin":26.8,"path":"M47.2 0.0 L50.3 0.0 L55.9 4.1 L57.9 6.1 L64.3 10.6 L66.2 11.0 L68.7 10.6 L70.1 10.8 L72.5 13.4 L76.2 15.1 L76.9 16.6 L76.5 24.4 L75.8 27.6 L76.3 32.4 L76.9 33.7 L78.5 35.8 L81.6 38.8 L84.3 40.6 L84.3 55.0 L83.5 57.8 L83.5 59.6 L81.5 72.0 L80.2 84.0 L79.4 89.2 L78.7 91.0 L76.0 93.7 L72.1 95.7 L69.4 96.7 L57.2 99.5 L50.6 99.9 L46.1 99.9 L42.3 95.2 L37.9 92.7 L37.3 91.7 L37.3 90.6 L38.4 87.9 L38.3 86.4 L33.7 81.5 L31.6 77.4 L30.8 74.5 L30.8 72.6 L32.2 67.6 L32.1 64.4 L31.0 63.5 L29.0 63.5 L27.0 62.9 L26.1 62.0 L25.8 59.6 L25.4 59.0 L22.5 58.6 L21.1 57.9 L19.7 56.3 L15.6 48.0 L15.6 38.7 L16.4 36.0 L17.2 34.8 L18.4 34.2 L19.6 34.4 L22.5 36.8 L24.3 37.7 L27.6 37.1 L28.6 35.9 L28.7 32.4 L30.0 30.1 L31.4 28.3 L42.1 24.6 L45.5 22.5 L45.5 21.3 L43.6 16.4 L42.8 13.1 L43.3 11.9 L44.8 9.9 L43.9 6.3 L44.0 4.3 Z"}' aria-labelledby="fis-h">
+    <div class="sc__stage">
+      <div class="fis__outside"><p class="fis__aside">تخصّصنا منذ البداية</p></div>
+      <div class="fis__world">
+        <img class="fis__media" src="ph/hedge.webp" alt="صفوف زيتون مكثف مزروعة كسياج أخضر" width="1600" height="1062">
+      </div>
+      <div class="fis__band">
+        <h2 class="fis__title" id="fis-h"><span>زيتون</span><span>الزراعة المكثفة</span></h2>
+        <p class="fis__sub">ننتج شتلات الزيتون للإنتاج المكثف، ونربّي الشتلات المستوردة ونؤقلمها لمزارع المملكة.</p>
+      </div>
+      <svg class="fis__mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M47.2 0.0 L50.3 0.0 L55.9 4.1 L57.9 6.1 L64.3 10.6 L66.2 11.0 L68.7 10.6 L70.1 10.8 L72.5 13.4 L76.2 15.1 L76.9 16.6 L76.5 24.4 L75.8 27.6 L76.3 32.4 L76.9 33.7 L78.5 35.8 L81.6 38.8 L84.3 40.6 L84.3 55.0 L83.5 57.8 L83.5 59.6 L81.5 72.0 L80.2 84.0 L79.4 89.2 L78.7 91.0 L76.0 93.7 L72.1 95.7 L69.4 96.7 L57.2 99.5 L50.6 99.9 L46.1 99.9 L42.3 95.2 L37.9 92.7 L37.3 91.7 L37.3 90.6 L38.4 87.9 L38.3 86.4 L33.7 81.5 L31.6 77.4 L30.8 74.5 L30.8 72.6 L32.2 67.6 L32.1 64.4 L31.0 63.5 L29.0 63.5 L27.0 62.9 L26.1 62.0 L25.8 59.6 L25.4 59.0 L22.5 58.6 L21.1 57.9 L19.7 56.3 L15.6 48.0 L15.6 38.7 L16.4 36.0 L17.2 34.8 L18.4 34.2 L19.6 34.4 L22.5 36.8 L24.3 37.7 L27.6 37.1 L28.6 35.9 L28.7 32.4 L30.0 30.1 L31.4 28.3 L42.1 24.6 L45.5 22.5 L45.5 21.3 L43.6 16.4 L42.8 13.1 L43.3 11.9 L44.8 9.9 L43.9 6.3 L44.0 4.3 Z"/></svg>
+    </div>
+  </section>
+
+  <div class="olive-spec" role="region" aria-labelledby="ol-h">
+    <div class="gwrap grid2">
+      <div>
+        <h2 id="ol-h" style="font-family:var(--font-display)">صنفان معتمدان للمزارع المكثفة</h2>
+        <p class="t-lead" style="margin-top:12px;color:var(--g-ink2)">نجهّز الشتلات بمواصفات مزرعتك في أي منطقة بالمملكة، ولدينا أشجار زيتون معمّرة للمداخل والساحات.</p>
+        <div class="vars">
+          <div><h3>أربيكينا</h3><span class="lat">Olea europaea 'Arbequina'</span><ul><li>ذاتي التلقيح ومبكر النضج</li><li>إنتاجية ونسبة زيت عالية</li><li>مقاوم للأمراض والصقيع</li></ul></div>
+          <div><h3>أربوسانا</h3><span class="lat">Olea europaea 'Arbosana'</span><ul><li>إنتاجية عالية ومستمرة</li><li>مبكر في الإنتاج</li><li>نسبة زيت حوالي 20٪</li></ul></div>
+        </div>
+        <button class="btn btn--primary" data-pick="arbequina arbosana">أضف الصنفين للطلب</button>
+      </div>
+      <figure data-moment="liquid-hover" data-moment-opts='{"strength": 0.7}'><img src="ph/young.webp" alt="صفوف شتلات زيتون صغيرة في مزرعة" width="1600" height="1062"></figure>
+    </div>
+  </div>
+
+  <section class="section" id="how" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="how-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="how-h">طريقة التوريد</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>نختار معك خلال 24 ساعة</h3>
+            <p>ترسل الأصناف والكميات وموقع المشروع، ونساعدك تختار الأنسب لمناخ المنطقة وميزانيتك ومخططك.</p>
+            <figure class="mo-pc__visual"><img src="ph/trays.webp" alt="صواني شتلات في مشتل مغطى" width="1600" height="1200"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>نحجز الكمية في المشتل</h3>
+            <p>الكميات الكبيرة تنحجز مسبقاً، لتكون جاهزة قبل أن يبدأ مشروعك.</p>
+            <figure class="mo-pc__visual"><img src="ph/pots.webp" alt="شتلات في أوعية داخل بيت محمي" width="1600" height="1067"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>نفحص قبل التسليم</h3>
+            <p>كل دفعة تُفحص، ونلتزم بمطابقة جودة لا تقل عن 98٪.</p>
+            <figure class="mo-pc__visual"><img src="ph/acacia.webp" alt="شجرة أكاسيا في سهل مفتوح" width="1600" height="738"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>نوصلها لموقعك</h3>
+            <p>ننظم النقل والتفريغ حسب الجدول الزمني لمشروعك.</p>
+            <figure class="mo-pc__visual"><img src="ph/palms.webp" alt="صفوف نخيل في مزرعة" width="1600" height="1067"></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+<div class="quote" id="quote" role="region" aria-label="طلب عرض سعر">
+  <div class="gwrap">
+    <aside>
+      <h2>طلب عرض سعر</h2>
+      <p>الأصناف اللي أضفتها من الكتالوج تظهر هنا. اكتب الكمية لكل صنف وأرسل، ويوصلنا الطلب على الإيميل والواتساب.</p>
+      <div class="contact">
+        <a href="https://wa.me/966505111291" target="_blank" rel="noopener">واتساب <span>+966 50 511 1291</span></a>
+        <a href="tel:+966505111291">اتصال <span>+966 50 511 1291</span></a>
+        <a href="mailto:info@green-riyadh.com">البريد <span>info@green-riyadh.com</span></a>
+      </div>
+    </aside>
+    <form id="qform" novalidate>
+      <div class="fb">
+        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <fieldset>
+          <legend>الأصناف والكميات</legend>
+          <div class="items" id="items"></div>
+          <button type="button" class="addrow" id="addItem">أضف صنفاً</button>
+        </fieldset>
+        <fieldset>
+          <legend>المشروع</legend>
+          <div class="row">
+            <div><label for="city">مدينة أو موقع المشروع <span class="req">*</span></label><input id="city" required placeholder="مثال: الرياض، حي الملقا"></div>
+            <div><label for="date">موعد التوريد المطلوب</label><input id="date" type="date"></div>
+          </div>
+          <div class="row" style="grid-template-columns:1fr">
+            <div><label id="ptl">نوع المشروع</label>
+              <div class="chips2" role="radiogroup" aria-labelledby="ptl">
+                <input type="radio" name="ptype" id="p1" value="تنسيق وتشجير"><label for="p1">تنسيق وتشجير</label>
+                <input type="radio" name="ptype" id="p2" value="طرق وبنية تحتية"><label for="p2">طرق وبنية تحتية</label>
+                <input type="radio" name="ptype" id="p3" value="مجمع سكني أو تجاري"><label for="p3">مجمع سكني أو تجاري</label>
+                <input type="radio" name="ptype" id="p4" value="مزرعة زيتون"><label for="p4">مزرعة زيتون</label>
+                <input type="radio" name="ptype" id="p5" value="أخرى"><label for="p5">أخرى</label>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>بيانات التواصل</legend>
+          <div class="row">
+            <div><label for="name">الاسم <span class="req">*</span></label><input id="name" required autocomplete="name"></div>
+            <div><label for="company">الشركة أو الجهة</label><input id="company" autocomplete="organization"></div>
+          </div>
+          <div class="row">
+            <div><label for="phone">الجوال <span class="req">*</span></label><input id="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="05xxxxxxxx" dir="ltr" style="text-align:right"></div>
+            <div><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="email" dir="ltr" style="text-align:right"></div>
+          </div>
+          <div class="row">
+            <div><label for="sector">صفتك</label><select id="sector"><option value="">اختر</option><option>مقاول</option><option>مطور عقاري</option><option>جهة حكومية</option><option>مكتب تصميم أو استشاري</option><option>مزارع</option><option>أخرى</option></select></div>
+            <div><label for="notes">ملاحظات</label><input id="notes" placeholder="مقاسات، جدول كميات، طريقة الري"></div>
+          </div>
+        </fieldset>
+        <button class="gbtn gbtn-main send" type="submit">أرسل طلب عرض السعر</button>
+        <p class="err" id="err" role="alert"></p>
+        <p class="note">بعد الإرسال يفتح واتساب برسالة فيها تفاصيل طلبك، اضغط «إرسال» فيه.</p>
+      </div>
+      <div class="done" aria-live="polite">
+        <h3>وصلنا طلبك</h3>
+        <p>نتواصل معك خلال 24 ساعة. إذا ما انفتح واتساب، أرسل التفاصيل من الزر.</p>
+        <a class="gbtn gbtn-wa" id="waDone" href="https://wa.me/966505111291" target="_blank" rel="noopener">أرسل التفاصيل على واتساب</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+</main>
+
+<footer class="gr-foot">
+  <div class="in">
+    <div>
+      <img src="img/logo.webp" alt="شركة الرياض الخضراء الزراعية" style="height:44px;width:auto">
+      <div class="ct">
+        <a href="tel:+966505111291">+966 50 511 1291</a>
+        <a href="mailto:info@green-riyadh.com">info@green-riyadh.com</a>
+        <a href="https://green-riyadh.com">green-riyadh.com</a>
+      </div>
+    </div>
+    <div style="text-align:left">
+      <div>© <span id="yr">2026</span> شركة الرياض الخضراء الزراعية</div>
+      <div class="credit">تصميم وتنفيذ <a href="https://wa.me/966501444443" target="_blank" rel="noopener">فيجل</a></div>
+    </div>
+    <details><summary>الصور عبر Wikimedia Commons</summary><ul><li>Roads crossing the Andalusian olive groves (49463059508).jpg: Andrés Martín Rodríguez, CC BY-SA 2.0, <a href="https://commons.wikimedia.org/wiki/File:Roads_crossing_the_Andalusian_olive_groves_(49463059508).jpg" target="_blank" rel="noopener">source</a></li><li>Date Palm Orchard in Vista Santa Rosa, California.jpg: Z3lvs, CC0, <a href="https://commons.wikimedia.org/wiki/File:Date_Palm_Orchard_in_Vista_Santa_Rosa,_California.jpg" target="_blank" rel="noopener">source</a></li><li>San Martín de Montalbán (2023) 16.jpg: LBM1948, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:San_Mart%C3%ADn_de_Montalb%C3%A1n_(2023)_16.jpg" target="_blank" rel="noopener">source</a></li><li>5904Farm Ready Seedling Facility East West Seed Philippines 21.jpg: Judgefloro, CC0, <a href="https://commons.wikimedia.org/wiki/File:5904Farm_Ready_Seedling_Facility_East_West_Seed_Philippines_21.jpg" target="_blank" rel="noopener">source</a></li><li>Plant Nursery Things (55202357002).jpg: Joshua Tree National Park, Public domain, <a href="https://commons.wikimedia.org/wiki/File:Plant_Nursery_Things_(55202357002).jpg" target="_blank" rel="noopener">source</a></li><li>Date palm plantation - north of the dead sea - Flickr - Mussi Katz.jpg: Mussi Katz from Israel, CC0, <a href="https://commons.wikimedia.org/wiki/File:Date_palm_plantation_-_north_of_the_dead_sea_-_Flickr_-_Mussi_Katz.jpg" target="_blank" rel="noopener">source</a></li><li>Acacia (Vachellia tortilis), parque nacional de Amboseli, Kenia, 2024-05-22, DD 98.jpg: Diego Delso, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Acacia_(Vachellia_tortilis),_parque_nacional_de_Amboseli,_Kenia,_2024-05-22,_DD_98.jpg" target="_blank" rel="noopener">source</a></li><li>Malpica de Tajo (2024) 01.jpg: LBM1948, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Malpica_de_Tajo_(2024)_01.jpg" target="_blank" rel="noopener">source</a></li></ul></details>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/966505111291" target="_blank" rel="noopener" aria-label="تواصل معنا على واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3Z"/></svg></a>
+
+<datalist id="catalogList"></datalist>
+<script>
+/* ---------- catalogue, from the company profile ---------- */
+const W = {1: 'قليل', 2: 'متوسط', 3: 'غزير'};
+const DATA = [
+ // id, Arabic, scientific, category, water 1-3, max height m (0 = not stated), note
+ ['arbequina','أربيكينا','Olea europaea \'Arbequina\'','زيتون',2,0,'ذاتي التلقيح، مبكر النضج، إنتاجية ونسبة زيت عالية',1],
+ ['arbosana','أربوسانا','Olea europaea \'Arbosana\'','زيتون',2,0,'إنتاجية عالية ومستمرة، نسبة زيت حوالي 20٪',1],
+ ['oldolive','زيتون معمّر','Olea europaea','زيتون',2,0,'أشجار مميزة للمداخل والساحات',1],
+ ['salicina','أكاسيا سالسينا','Acacia salicina','أشجار',2,12,'صحراوية مزهرة، سريعة النمو'],
+ ['farnesiana','أكاسيا فارنسيانا','Acacia farnesiana','أشجار',1,5,'تتحمل الحرارة والصقيع'],
+ ['arabica','السنط العربي','Acacia arabica','أشجار',2,30,'دائمة الخضرة، خشبها صلب'],
+ ['saligna','أكاسيا ساليجنا','Acacia saligna','أشجار',2,12,'صحراوية مزهرة، سريعة النمو'],
+ ['xantho','أكاسيا زانثوفوليا','Acacia xanthophloea','أشجار',2,15,'صحراوية مزهرة، سريعة النمو'],
+ ['callistemon','فرشاة الزجاج','Callistemon viminalis','أشجار',2,4,'أزهار حمراء مميزة'],
+ ['surattensis','كاسيا سوراتينسيس','Cassia surattensis','أشجار',2,2.5,'أزهار صفراء على مدار السنة'],
+ ['glauca','كاسيا جلوكا','Cassia glauca','أشجار',1,0,'تتحمل الحر والجفاف، أزهار ذهبية'],
+ ['casuarina','كازورينا','Casuarina equisetifolia','أشجار',2,30,'سريعة جداً، تقاوم الحرارة والصقيع'],
+ ['lebbeck','لبخ','Albizia lebbeck','أشجار',1,12,'صحراوية مزهرة، سريعة النمو'],
+ ['neem','النيم','Azadirachta indica','أشجار',2,10,'دائمة الخضرة، سريعة النمو'],
+ ['brachychiton','بذرة العفريت','Brachychiton acerifolius','أشجار',1,0,'تقاوم الجفاف، مصدات رياح، أزهار حمراء'],
+ ['citharexylum','سيثراكسيلم','Citharexylum quadrangulare','أشجار',2,10,'أزهار عطرية، تقاوم الحرارة'],
+ ['tamarind','التمر الهندي','Tamarindus indica','أشجار',1,30,'شجرة فردية في مواقع التنسيق'],
+ ['conocarpus','كونوكاربس','Conocarpus lancifolius','أشجار',2,0,'للتشكيل ومصدات الرياح'],
+ ['sissoo','السرسوع','Dalbergia sissoo','أشجار',2,30,'ظل كثيف للحدائق وتشجير الشوارع'],
+ ['delonix','بونسيانا','Delonix regia','أشجار',2,12,'شجرة مزهرة للأماكن المشمسة'],
+ ['eucalyptus','الكافور','Eucalyptus camaldulensis','أشجار',2,30,'يقاوم الحرارة والجفاف والملوحة'],
+ ['benjamina','فيكس بنجامينا','Ficus benjamina','أشجار',2,0,'قابلة للتشكيل'],
+ ['altissima','فيكس التيسيما','Ficus altissima','أشجار',3,15,'شجرة ظل سريعة النمو'],
+ ['fmango','فيكس مانجو','Ficus mango','أشجار',3,20,'سريعة النمو، تقاوم الجفاف'],
+ ['religiosa','فيكس لسان العصفور','Ficus religiosa','أشجار',3,20,'سريعة النمو'],
+ ['tiliaceus','هيبيسكس شجري','Hibiscus tiliaceus','أشجار',3,10,'يقاوم الملوحة'],
+ ['moringa','مورينجا','Moringa oleifera','أشجار',1,0,'من أسرع الأشجار نمواً، تتحمل الجفاف'],
+ ['peltophorum','البونسيانا الصفراء','Peltophorum pterocarpum','أشجار',2,20,'شجرة ظل للشوارع'],
+ ['spathodea','التوليب الأفريقي','Spathodea campanulata','أشجار',1,25,'استوائية تتحمل الحرارة'],
+ ['parkinsonia','باركنسونيا','Parkinsonia aculeata','أشجار',2,5,'مقاومة شديدة للملوحة والجفاف'],
+ ['plumeria','بلوماريا (ياسمين هندي)','Plumeria obtusa','أشجار',3,12,'أزهار عطرية'],
+ ['prosopis','الغاف','Prosopis glandulosa','أشجار',1,10,'يتحمل الجفاف الشديد، ظل للحدائق'],
+ ['palms','نخيل الزينة','Arecaceae','نخيل',2,0,'مجموعة واسعة، اسألنا عن الأصناف المتوفرة'],
+ ['anisodontea','أنيسودونتيا','Anisodontea capensis','شجيرات',3,2,'أزهار وردية على مدار العام'],
+ ['atriplex','رغل (أتريبلكس)','Atriplex halimus','شجيرات',2,0,'ملائم للمناطق الصحراوية'],
+ ['barleria','بارليريا','Barleria obtusa','شجيرات',2,1.5,'شجيرة مزهرة'],
+ ['carmona','كارمونا','Carmona microphylla','شجيرات',2,0,'أوراق لامعة صغيرة، تحب الضوء'],
+ ['canna','كانا','Canna hybrid','شجيرات',2,1.5,'أزهار كبيرة متعددة الألوان'],
+ ['acalypha','أكاليفا','Acalypha wilkesiana','شجيرات',2,2,'أوراق ملونة، تزرع في مجاميع'],
+ ['duranta','ديورنتا','Duranta repens','شجيرات',2,2,'تتحمل الملوحة والجفاف، قابلة للقص'],
+ ['eranthemum','إرانثمم','Eranthemum hybrid','شجيرات',3,1,'تحب الشمس الساطعة'],
+ ['cestrum','ملكة الليل','Cestrum nocturnum','شجيرات',2,2,'أزهار عطرية'],
+ ['euonymus','إيونيموس','Euonymus japonicus','شجيرات',3,0,'أوراق مبرقشة، للظل الخفيف'],
+ ['fpanda','فيكس باندا','Ficus panda','شجيرات',2,2,'قابلة للقص والتشكيل'],
+ ['encelia','إنسيليا','Encelia farinosa','شجيرات',1,.9,'للحدائق الصخرية، لا تحتاج رياً في الظروف العادية'],
+ ['nerium','دفلة','Nerium oleander','شجيرات',2,4,'تتحمل الجفاف والحرارة، أزهار ملونة'],
+ ['plumbago','بلومباجو','Plumbago auriculata','شجيرات',2,2,'تتحمل الملوحة والجفاف'],
+ ['murraya','مورايا','Murraya exotica','شجيرات',2,2,'أزهار بيضاء عطرية طوال العام'],
+ ['thevetia','تيفيتيا','Thevetia peruviana','شجيرات',2,2,'شجيرة مزهرة'],
+ ['pseuder','سيدرانثمم','Pseuderanthemum atropurpureum','شجيرات',2,1.5,'قابلة للقص والتشكيل'],
+ ['hibiscus','هيبيسكس','Hibiscus rosa-sinensis','شجيرات',2,3,'أزهار كبيرة على مدار العام'],
+ ['seashore','نجيلة سي شور','Paspalum vaginatum','نجيلة',2,0,'تتحمل الملوحة العالية'],
+ ['seaisle','نجيلة سي آيل 2000','Paspalum vaginatum \'Sea Isle 2000\'','نجيلة',2,0,'للملاعب والحدائق'],
+ ['augustine','نجيلة أوغستين','Stenotaphrum secundatum','نجيلة',2,0,'بعض أنواعها تتحمل الظل'],
+ ['zoysia','نجيلة ياباني','Zoysia japonica','نجيلة',2,0,'تقبل الري بالمياه المعالجة'],
+ ['alternanthera','ألتنيرا','Alternanthera versicolor','مغطيات',2,0,'تزرع في مسطحات، قابلة للقص'],
+ ['tradescantia','زبرينا حمراء','Tradescantia pallida','مغطيات',2,0,'أوراق أرجوانية'],
+ ['carissa','كاريسا','Carissa grandiflora','مغطيات',1,.3,'أزهار بيضاء عطرية طوال العام'],
+ ['portulacaria','رجلة الصبار','Portulacaria afra','مغطيات',1,0,'عصارية، مناسبة للأحواض'],
+ ['wedelia','وديليا','Wedelia trilobata','مغطيات',2,0,'أزهار صفراء، غطاء مزهر'],
+ ['alyssum','أليسم','Lobularia maritima','زهور موسمية',3,0,'حولي شتوي، يزهر بغزارة'],
+ ['aster','أستر','Aster indicus','زهور موسمية',2,0,'معمر بعدة ألوان'],
+ ['verbena','فيربينا','Verbena bonariensis','زهور موسمية',1,0,'غطاء نباتي مزهر'],
+ ['dahlia','داليا','Dahlia picotee','زهور موسمية',2,0,'حولي شتوي بأزهار مركبة'],
+ ['lemon','ليمون يوريكا','Citrus limon \'Eureka\'','فواكه',2,0,'أزهار عطرية'],
+ ['pomelo','بوميلو','Citrus maxima','فواكه',3,0,'ثمار كبيرة، ري منتظم صيفاً'],
+ ['kumquat','كمكوات','Citrus japonica','فواكه',2,0,'ثمار برتقالية صغيرة حلوة'],
+ ['climbers','متسلقات','','متسلقات',2,0,'زهور جميلة وأوراق جذابة، اسألنا عن الأصناف'],
+ ['indoor','نباتات داخلية','','نباتات داخلية',2,0,'بمعايير جودة عالية، اسألنا عن الأصناف'],
+].map(r => ({id: r[0], ar: r[1], sci: r[2], cat: r[3], w: r[4], h: r[5], note: r[6], special: !!r[7]}));
+const CATS = ['الكل', 'زيتون', 'أشجار', 'نخيل', 'شجيرات', 'نجيلة', 'مغطيات', 'زهور موسمية', 'فواكه', 'متسلقات', 'نباتات داخلية'];
+const HB = [{k: 'any', t: 'الكل'}, {k: 's', t: 'حتى 3 م', f: h => h > 0 && h <= 3}, {k: 'm', t: '3 إلى 15 م', f: h => h > 3 && h <= 15}, {k: 'l', t: 'أكثر من 15 م', f: h => h > 15}];
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const norm = s => s.toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[ًٌٍَُِّْـ]/g, '');
+const state = {q: '', cat: 'الكل', w: 0, h: 'any', limit: 18};
+const picked = new Set();
+const fmtH = h => h ? (h < 1 ? Math.round(h * 100) + ' سم' : String(h).replace('.', '٫') + ' م') : 'حسب الطلب';
+
+/* filters */
+const mkChip = (wrap, label, on, val) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = label; b.dataset.v = val; b.setAttribute('aria-pressed', on); wrap.append(b); return b; };
+CATS.forEach(c => mkChip($('#fCat'), c, c === 'الكل', c));
+[[0, 'الكل'], [1, 'قليل'], [2, 'متوسط'], [3, 'غزير']].forEach(([v, t]) => mkChip($('#fWater'), t, v === 0, v));
+HB.forEach(b => mkChip($('#fH'), b.t, b.k === 'any', b.k));
+const bindGroup = (id, key, cast = x => x) => $(id).addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return;
+  $$(id + ' .chip').forEach(x => x.setAttribute('aria-pressed', x === b)); state[key] = cast(b.dataset.v); state.limit = 18; render(); });
+bindGroup('#fCat', 'cat'); bindGroup('#fWater', 'w', Number); bindGroup('#fH', 'h');
+let qt; $('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { state.q = e.target.value; state.limit = 18; render(); }, 120); });
+$('#moreBtn').addEventListener('click', () => { state.limit += 24; render(); });
+
+const drops = w => `<span class="drops" aria-hidden="true">${[1, 2, 3].map(i => `<i class="${i <= w ? 'f' : ''}"></i>`).join('')}</span>`;
+function render() {
+  const q = norm(state.q.trim()), hb = HB.find(b => b.k === state.h);
+  const list = DATA.filter(d => (state.cat === 'الكل' || d.cat === state.cat) && (!state.w || d.w === state.w) && (!hb.f || hb.f(d.h)) && (!q || norm(d.ar + ' ' + d.sci + ' ' + d.cat).includes(q)));
+  $('#count').textContent = list.length + ' صنف';
+  const shown = list.slice(0, state.limit);
+  $('#tags').innerHTML = shown.length ? shown.map(d => `
+    <article class="tag${d.special ? ' special' : ''}${picked.has(d.id) ? ' picked' : ''}" data-id="${d.id}">
+      <span class="kind">${d.cat}</span>
+      <h3>${d.ar}</h3>${d.sci ? `<span class="lat">${d.sci}</span>` : ''}
+      <dl><dt>الري</dt><dd>${drops(d.w)}${W[d.w]}</dd><dt>الارتفاع</dt><dd>${fmtH(d.h)}</dd></dl>
+      <p class="note">${d.note}</p>
+      <button type="button" class="add" aria-pressed="${picked.has(d.id)}">${picked.has(d.id) ? 'مضاف للطلب' : 'أضف للطلب'}</button>
+    </article>`).join('') : `<div class="empty"><p>ما لقينا صنف بهذا البحث. جرّب اسماً آخر، أو اكتبه مباشرة في طلب عرض السعر ونوفره لك إذا متاح.</p><p style="margin-top:14px"><a class="gbtn gbtn-line" href="#quote">اكتب الصنف في الطلب</a></p></div>`;
+  $('#moreBtn').hidden = list.length <= state.limit;
+}
+$('#tags').addEventListener('click', e => { const b = e.target.closest('.add'); if (!b) return; toggle(b.closest('.tag').dataset.id); });
+$$('[data-pick]').forEach(b => b.addEventListener('click', () => { b.dataset.pick.split(' ').forEach(id => { if (!picked.has(id)) toggle(id); }); $('#quote').scrollIntoView({behavior: 'smooth'}); }));
+
+/* quote rows mirror the picked set */
+const items = $('#items'); let n = 0;
+function addRow(d) {
+  n++; const r = document.createElement('div'); r.className = 'item'; if (d) r.dataset.id = d.id;
+  r.innerHTML = `<div class="wide"><label for="c${n}">الفئة</label><select id="c${n}"><option value="">اختر</option>${CATS.slice(1).map(c => `<option${d && c === d.cat ? ' selected' : ''}>${c}</option>`).join('')}<option>غير متأكد</option></select></div>
+  <div class="wide"><label for="n${n}">الصنف <span class="req">*</span></label><input id="n${n}" data-k="item" list="catalogList" value="${d ? d.ar : ''}" placeholder="مثال: كونوكاربس"></div>
+  <div><label for="q${n}">الكمية <span class="req">*</span></label><input id="q${n}" data-k="qty" inputmode="numeric" placeholder="500" dir="ltr" style="text-align:right"></div>
+  <div><label for="s${n}">الحجم أو الارتفاع</label><input id="s${n}" data-k="size" placeholder="مثال: 2 م"></div>
+  <button type="button" class="del" aria-label="احذف الصنف">×</button>`;
+  r.querySelector('.del').onclick = () => { if (r.dataset.id) { picked.delete(r.dataset.id); syncPicked(); render(); } if (items.children.length > 1) r.remove(); else r.querySelectorAll('input').forEach(i => i.value = ''); };
+  // replace the empty starter row when the first picked item arrives
+  const blank = [...items.children].find(x => !x.dataset.id && ![...x.querySelectorAll('input')].some(i => i.value));
+  if (d && blank) blank.replaceWith(r); else items.append(r);
+  return r;
+}
+function toggle(id) { const d = DATA.find(x => x.id === id); if (!d) return;
+  if (picked.has(id)) { picked.delete(id); const r = items.querySelector(`[data-id="${id}"]`); if (r) { if (items.children.length > 1) r.remove(); else { r.removeAttribute('data-id'); r.querySelectorAll('input').forEach(i => i.value = ''); } } }
+  else { picked.add(id); addRow(d); }
+  syncPicked(); render(); }
+function syncPicked() { const b = $('#bCount'); b.textContent = picked.size || ''; b.classList.toggle('on', picked.size > 0); }
+addRow();
+$('#addItem').onclick = () => addRow().querySelector('[data-k=item]').focus();
+$('#catalogList').innerHTML = DATA.map(d => `<option value="${d.ar}">`).join('');
+render();
+
+/* submit: email copy + WhatsApp message */
+(() => {
+  const WA = '966505111291', EMAIL = 'https://formsubmit.co/ajax/info@green-riyadh.com';
+  $('#date').min = new Date().toISOString().slice(0, 10);
+  const latin = s => s.replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c));
+  const form = $('#qform'), err = $('#err');
+  form.addEventListener('submit', e => {
+    e.preventDefault(); err.style.display = 'none';
+    if (form._honey.value) return;
+    const v = id => $('#' + id).value.trim();
+    const rows = [...items.querySelectorAll('.item')].map(r => ({cat: r.querySelector('select').value, item: r.querySelector('[data-k=item]').value.trim(), qty: latin(r.querySelector('[data-k=qty]').value.trim()), size: r.querySelector('[data-k=size]').value.trim()})).filter(r => r.item || r.qty);
+    const phone = latin(v('phone')), miss = [];
+    if (!rows.length || rows.some(r => !r.item || !r.qty)) miss.push('الكمية لكل صنف');
+    if (!v('city')) miss.push('موقع المشروع');
+    if (!v('name')) miss.push('الاسم');
+    if (phone.replace(/\D/g, '').length < 9) miss.push('رقم جوال صحيح');
+    if (miss.length) { err.textContent = 'ناقص: ' + miss.join('، '); err.style.display = 'block'; return; }
+    const ptype = (form.querySelector('[name=ptype]:checked') || {}).value || '';
+    const list = rows.map((r, k) => `${k + 1}) ${r.item}${r.cat ? ' [' + r.cat + ']' : ''}: ${r.qty}${r.size ? '، ' + r.size : ''}`).join('\n');
+    const f = (l, x) => x ? l + x : null;
+    const msg = ['السلام عليكم، طلب عرض سعر من الموقع:', '', 'الأصناف:', list, '', 'الموقع: ' + v('city'), f('موعد التوريد: ', v('date')), f('نوع المشروع: ', ptype), '', 'الاسم: ' + v('name'), f('الجهة: ', v('company')), f('الصفة: ', v('sector')), 'الجوال: ' + phone, f('الإيميل: ', v('email')), f('ملاحظات: ', v('notes'))].filter(x => x !== null).join('\n');
+    const wa = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+    $('#waDone').href = wa;
+    try { fetch(EMAIL, {method: 'POST', keepalive: true, headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify({_subject: `طلب عرض سعر: ${v('company') || v('name')}، ${v('city')}`, _template: 'table', _captcha: 'false', _replyto: v('email') || undefined,
+        'الأصناف والكميات': list, 'موقع المشروع': v('city'), 'موعد التوريد': v('date'), 'نوع المشروع': ptype, 'الاسم': v('name'), 'الجهة': v('company'), 'الصفة': v('sector'), 'الجوال': phone, 'الإيميل': v('email'), 'ملاحظات': v('notes')})}).catch(() => {}); } catch (_) {}
+    form.classList.add('sent');
+    window.open(wa, '_blank', 'noopener');
+  });
+  $('#yr').textContent = new Date().getFullYear();
+})();
+</script>
+
+
+<script>
+(() => { const nav = document.getElementById('nav'); const f = () => nav.classList.toggle('solid', scrollY > innerHeight * .6); addEventListener('scroll', f, {passive: true}); f(); })();
+</script>
+<script type="module" src="kit/motion/motion.js"></script>
+<script type="module" src="kit/scenes/scenes.js"></script>
+<script type="module" src="kit/moments/moments.js"></script>
+</body>
+</html>

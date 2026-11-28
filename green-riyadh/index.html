@@ -1,98 +1,191 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-type="product" data-radius="soft" data-buttons="solid" data-motion>
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>الرياض الخضراء الزراعية | شتلات وأشجار بالجملة لمشاريع التشجير</title>
 <meta name="description" content="مورد شتلات وأشجار بالجملة للمقاولين والمطورين العقاريين ومشاريع البنية التحتية والجهات الحكومية في المملكة. ابحث في الأصناف وأرسل طلب عرض السعر.">
-<meta name="site-kind" content="other"><meta name="page-type" content="product">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_SA">
 <meta property="og:title" content="الرياض الخضراء الزراعية">
 <meta property="og:description" content="من مئات الشتلات إلى مئات الآلاف، لمشاريع التشجير في المملكة.">
-<meta property="og:image" content="ph/above.webp">
+<meta property="og:image" content="seq/grow/59.webp">
 <link rel="icon" href="img/logo.png">
-<meta name="theme-color" content="#eef1e7">
+<meta name="theme-color" content="#0b0e0a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="seq/grow/00.webp">
 <link rel="stylesheet" href="kit/system.css">
-<link rel="stylesheet" href="kit/motion/motion.css">
 <link rel="stylesheet" href="kit/scenes/scenes.css">
-<link rel="stylesheet" href="kit/scenes/descend-through-weather/scene.css">
 <link rel="stylesheet" href="kit/scenes/fly-into-the-shape/scene.css">
 <style>
 :root {
-  --p-bg: #eef1e7; --p-surface: #e1e8d6; --p-ink: #14261c; --p-muted: #4d5d51;
-  --p-accent: #3f6f22; --p-accent-ink: #ffffff; --p-action: #14261c; --p-action-ink: #eef1e7;
-  --p-inv-bg: #10261a; --p-inv-surface: #173424; --p-inv-ink: #eef3e6; --p-inv-muted: #a9bba9;
-  --p-inv-accent: #a6cf6a; --p-inv-accent-ink: #10261a; --p-inv-action: #eef3e6; --p-inv-action-ink: #10261a;
+  /* the kit's tokens, set dark for this page */
+  --p-bg: #0b0e0a; --p-surface: #141a13; --p-ink: #f1ede2; --p-muted: #a7a493;
+  --p-accent: #cdb07a; --p-accent-ink: #0b0e0a; --p-action: #cdb07a; --p-action-ink: #0b0e0a;
+  --p-inv-bg: #0b0e0a; --p-inv-surface: #141a13; --p-inv-ink: #f1ede2; --p-inv-muted: #a7a493;
+  --p-inv-accent: #cdb07a; --p-inv-accent-ink: #0b0e0a; --p-inv-action: #cdb07a; --p-inv-action-ink: #0b0e0a;
   --font-display: "Reem Kufi", "IBM Plex Sans Arabic", sans-serif; --font-text: "IBM Plex Sans Arabic", system-ui, sans-serif;
-  --display-weight: 600; --display-tracking: 0; --display-tracking-xl: 0;
-  --nav-h: 72px;
-  /* the catalogue and form keep their own small set */
-  --sage: #eef1e7; --sage2: #e1e8d6; --paper: #f7f9f3; --g-ink: #14261c; --g-ink2: #3f5246; --dim: #66776a;
-  --net: #10261a; --leaf: #5f9530; --leafd: #4a7a22; --tag: #f2cf45; --soil: #6b4a33;
-  --g-line: rgba(20,38,28,.14); --g-line2: rgba(20,38,28,.24); --g-r: 8px; --g-ease: cubic-bezier(.22,1,.36,1); --head: var(--font-display);
+  --display-weight: 500; --display-tracking: 0; --nav-h: 76px;
+  /* this page */
+  --soil: #0b0e0a; --soil2: #141a13; --soil3: #1b2319; --ivory: #f1ede2; --mute: #a7a493; --gold: #cdb07a; --gold2: #e6cf9d; --leaf: #9ccc5a;
+  --rule: rgba(241,237,226,.13); --rule2: rgba(241,237,226,.24);
+  --e: cubic-bezier(.22,1,.36,1);
+  /* catalogue and form, dark */
+  --sage: #0b0e0a; --sage2: #1b2319; --paper: #141a13; --g-ink: #f1ede2; --g-ink2: #c9c4b3; --dim: #8f8c7d;
+  --net: #cdb07a; --leafd: #cdb07a; --tag: #e6cf9d; --g-line: rgba(241,237,226,.13); --g-line2: rgba(241,237,226,.24); --g-r: 10px; --g-ease: var(--e); --head: var(--font-display);
 }
-body { background: var(--p-bg); color: var(--p-ink); font-family: var(--font-text); }
-:focus-visible { outline: 3px solid var(--tag); outline-offset: 2px; }
+html { background: var(--soil); }
+body { background: var(--soil); color: var(--ivory); font-family: var(--font-text); font-weight: 300; overflow-x: hidden; }
+::selection { background: var(--gold); color: var(--soil); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .lat { direction: ltr; unicode-bidi: isolate; }
 .hp { position: absolute !important; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip-path: inset(50%); pointer-events: none; }
+.gwrap { width: min(1240px, 100% - 32px); margin-inline: auto; }
+.disp { font-family: var(--font-display); font-weight: 500; line-height: 1.15; letter-spacing: 0; }
 
-/* top bar: sits over the first scene, solid once the page moves */
-.gr-nav { position: fixed; inset-inline: 0; top: 0; z-index: 60; height: var(--nav-h); transition: background .4s, box-shadow .4s; }
-.gr-nav.solid { background: rgba(238,241,231,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--g-line); }
-.gr-nav .in { height: 100%; width: min(1240px, 100% - 32px); margin-inline: auto; display: flex; align-items: center; gap: 26px; }
-.gr-nav .logo img { height: 46px; width: auto; display: block; }
-.gr-nav .logo .on-dark { display: block; } .gr-nav .logo .on-light { display: none; }
-.gr-nav.solid .logo .on-dark { display: none; } .gr-nav.solid .logo .on-light { display: block; }
-.gr-nav nav { display: flex; gap: 24px; margin-inline-start: auto; font-size: 15px; }
-.gr-nav nav a { text-decoration: none; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.4); }
-.gr-nav.solid nav a { color: var(--g-ink2); text-shadow: none; }
-.gr-nav nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+/* loader */
+.ld { position: fixed; inset: 0; z-index: 200; background: var(--soil); display: grid; place-items: center; transition: opacity .9s var(--e), visibility 0s 1s; }
+.ld.done { opacity: 0; visibility: hidden; }
+.ld .in { display: grid; justify-items: center; gap: 26px; }
+.ld img { height: 70px; }
+.ld .bar { width: 160px; height: 1px; background: var(--rule); overflow: hidden; }
+.ld .bar i { display: block; height: 100%; background: var(--gold); transform-origin: right; transform: scaleX(0); transition: transform .3s; }
+
+/* cursor */
+.cur, .cur-dot { position: fixed; top: 0; left: 0; z-index: 150; pointer-events: none; border-radius: 50%; transform: translate3d(-100px,-100px,0); }
+.cur { width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 1px solid rgba(230,207,157,.7); display: grid; place-items: center; transition: width .35s var(--e), height .35s var(--e), margin .35s var(--e), background .35s, border-color .35s; }
+.cur span { font-size: 12px; color: var(--soil); opacity: 0; transition: opacity .2s; white-space: nowrap; font-weight: 500; }
+.cur.big { width: 84px; height: 84px; margin: -42px 0 0 -42px; background: var(--gold); border-color: var(--gold); }
+.cur.big span { opacity: 1; }
+.cur.link { width: 60px; height: 60px; margin: -30px 0 0 -30px; background: rgba(230,207,157,.12); }
+.cur-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--gold2); }
+@media (hover: none), (pointer: coarse) { .cur, .cur-dot { display: none; } }
+@media (hover: hover) and (pointer: fine) { body.has-cur, body.has-cur a, body.has-cur button, body.has-cur label { cursor: none; } body.has-cur input, body.has-cur select { cursor: text; } }
+
+/* nav */
+.nav7 { position: fixed; inset-inline: 0; top: 0; z-index: 90; height: var(--nav-h); transition: background .5s var(--e), border-color .5s; border-bottom: 1px solid transparent; }
+.nav7.solid { background: rgba(11,14,10,.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--rule); }
+.nav7 .in { height: 100%; width: min(1240px, 100% - 32px); margin-inline: auto; display: flex; align-items: center; gap: 30px; }
+.nav7 .logo img { height: 48px; display: block; }
+.nav7 nav { display: flex; gap: 28px; margin-inline-start: auto; font-size: 14px; }
+.nav7 nav a { text-decoration: none; color: var(--mute); position: relative; padding-block: 6px; transition: color .3s; }
+.nav7 nav a::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--e); }
+.nav7 nav a:hover { color: var(--ivory); }
+.nav7 nav a:hover::after { transform: scaleX(1); transform-origin: right; }
+.pill { white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 24px; border-radius: 999px; border: 1px solid var(--gold); background: var(--gold); color: var(--soil); font: inherit; font-size: 15px; font-weight: 500; text-decoration: none; cursor: pointer; transition: background .3s, color .3s, border-color .3s; will-change: transform; }
+.pill:hover { background: var(--gold2); border-color: var(--gold2); }
+.pill.ghost { background: transparent; color: var(--ivory); border-color: var(--rule2); }
+.pill.ghost:hover { border-color: var(--gold); color: var(--gold2); }
+.pill .lbl { display: inline-block; pointer-events: none; }
 .basket { position: relative; }
-.basket b { position: absolute; top: -8px; inset-inline-start: -8px; min-width: 22px; height: 22px; border-radius: 11px; background: var(--tag); color: var(--g-ink); font-size: 12px; display: grid; place-items: center; padding-inline: 5px; transform: scale(0); transition: transform .3s var(--g-ease); }
+.basket b { position: absolute; top: -6px; inset-inline-start: -6px; min-width: 22px; height: 22px; border-radius: 11px; background: var(--leaf); color: var(--soil); font-size: 12px; display: grid; place-items: center; padding-inline: 5px; transform: scale(0); transition: transform .3s var(--e); }
 .basket b.on { transform: scale(1); }
-@media (max-width: 900px) { .gr-nav nav { display: none; } .gr-nav .in { justify-content: space-between; } }
-@media (max-width: 760px) { .gr-nav .logo .on-dark { display: none; } .gr-nav .logo .on-light { display: block; } .gr-nav { background: rgba(238,241,231,.94); } }
-@media (max-width: 480px) { .gr-nav .logo img { height: 38px; } }
+@media (max-width: 900px) { .nav7 nav { display: none; } .nav7 .in { justify-content: space-between; } }
+@media (max-width: 480px) { .nav7 .logo img { height: 40px; } .nav7 .pill { padding: 10px 16px; font-size: 14px; min-height: 44px; } }
 
-/* scene words in Arabic: a little more line height for the Kufi */
-.wx__title { font-family: var(--font-display); }
-.wx__tagline, .fis__sub { font-family: var(--font-text); }
-[data-big-scene] h1, [data-big-scene] h2 { line-height: 1.25; }
+/* scroll-scrubbed footage */
+.seq { position: relative; }
+.seq .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.seq canvas { position: absolute; inset: -3%; width: 106%; height: 106%; display: block; }
+.seq .veil { position: absolute; inset: 0; pointer-events: none; }
+.seq .prog { position: absolute; bottom: 28px; inset-inline-start: max(16px, calc((100vw - 1240px) / 2)); width: 140px; height: 1px; background: var(--rule2); }
+.seq .prog i { position: absolute; inset-block: 0; right: 0; width: 100%; background: var(--gold); transform-origin: right; transform: scaleX(0); }
+.beat { position: absolute; inset-inline: 0; opacity: 0; transform: translateY(30px); transition: opacity .9s var(--e), transform .9s var(--e); pointer-events: none; }
+.beat.on { opacity: 1; transform: none; pointer-events: auto; }
+.beat .gwrap { display: flex; flex-direction: column; }
 
-/* olive spec block after the fly-in */
-.olive-spec { padding-block: clamp(64px, 9vw, 110px); }
-.olive-spec .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
-.olive-spec figure { margin: 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 3; }
-.olive-spec figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.vars { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 26px; border-top: 1px solid var(--g-line2); }
-.vars > div { padding: 18px 0 0; padding-inline-end: 18px; }
-.vars > div + div { border-inline-start: 1px solid var(--g-line2); padding-inline-start: 18px; }
-.vars h3 { font-family: var(--font-display); font-size: 1.7rem; }
-.vars .lat { display: block; font-size: 13px; color: var(--dim); text-align: right; font-style: italic; }
-.vars ul { list-style: none; margin: 10px 0 0; padding: 0; font-size: 15px; color: var(--g-ink2); line-height: 2; }
-.olive-spec .btn { margin-top: 26px; }
-@media (max-width: 860px) { .olive-spec .grid2 { grid-template-columns: 1fr; } }
-@media (max-width: 480px) { .vars { grid-template-columns: 1fr; } .vars > div + div { border-inline-start: 0; padding-inline-start: 0; border-top: 1px solid var(--g-line2); margin-top: 14px; } }
+/* hero */
+#hero { height: 420vh; }
+#hero .veil { background: radial-gradient(70% 55% at 50% 100%, transparent 30%, rgba(11,14,10,.55)), linear-gradient(rgba(11,14,10,.55), transparent 30%, transparent 70%, rgba(11,14,10,.8)); }
+#hero .beat { top: calc(var(--nav-h) + 6vh); }
+#hero .eyebrow { font-size: 14px; color: var(--gold2); letter-spacing: .02em; }
+#hero h1 { font-size: clamp(2.6rem, 7.4vw, 7rem); margin-top: 14px; max-width: 13ch; }
+#hero .beat .w, .split .w { display: inline-block; opacity: 0; transform: translateY(.45em) rotate(2deg); filter: blur(6px); transition: opacity .9s var(--e), transform .9s var(--e), filter .9s var(--e); transition-delay: calc(var(--i) * 70ms); }
+#hero .beat.on .w, .split.on .w { opacity: 1; transform: none; filter: none; }
+#hero .b2 h2, #hero .b3 h2 { font-size: clamp(2.2rem, 6vw, 5.4rem); max-width: 14ch; }
+#hero .b3 p { color: var(--mute); font-size: clamp(1rem, 1.5vw, 1.2rem); max-width: 42ch; margin-top: 18px; }
+#hero .b3 .acts { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+.cue { position: absolute; bottom: 24px; inset-inline-end: max(16px, calc((100vw - 1240px) / 2)); font-size: 12px; color: var(--mute); display: flex; align-items: center; gap: 12px; letter-spacing: .1em; }
+.cue i { width: 1px; height: 36px; background: linear-gradient(var(--gold), transparent); animation: cue 2.2s var(--e) infinite; transform-origin: top; }
+@keyframes cue { 0% { transform: scaleY(0) } 50% { transform: scaleY(1) } 100% { transform: scaleY(1); opacity: 0 } }
 
-/* how supply works: pinned chapters */
-#how h2 { font-family: var(--font-display); }
-#how .mo-pc__visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* facts */
+.facts { border-block: 1px solid var(--rule); }
+.facts .gwrap { display: grid; grid-template-columns: repeat(3, 1fr); }
+.facts .f { padding: clamp(28px, 5vw, 56px) 24px; border-inline-start: 1px solid var(--rule); }
+.facts .f:first-child { border-inline-start: 0; }
+.facts b { display: block; font-family: var(--font-display); font-weight: 400; font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1; color: var(--ivory); }
+.facts b small { font-size: .38em; color: var(--gold); margin-inline-start: 6px; }
+.facts span { display: block; margin-top: 12px; color: var(--mute); font-size: 15px; max-width: 26ch; }
+@media (max-width: 760px) { .facts .gwrap { grid-template-columns: 1fr; } .facts .f { border-inline-start: 0; border-top: 1px solid var(--rule); } .facts .f:first-child { border-top: 0; } }
+
+/* what the nurseries grow: footage on one half, list on the other */
+#grow2 { height: 340vh; }
+#grow2 .pin { display: grid; grid-template-columns: 1fr 1fr; }
+#grow2 .media { position: relative; overflow: hidden; }
+#grow2 .media canvas { inset: -3%; }
+#grow2 .side { display: flex; flex-direction: column; justify-content: center; padding: calc(var(--nav-h) + 20px) max(16px, calc((100vw - 1240px) / 2)) 40px; padding-inline-end: clamp(24px, 5vw, 80px); }
+#grow2 h2 { font-size: clamp(2rem, 4.4vw, 3.8rem); max-width: 12ch; }
+#grow2 ol { list-style: none; margin: 34px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+#grow2 li { display: flex; gap: 18px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--rule); color: var(--mute); transition: color .6s var(--e); font-size: clamp(1.05rem, 1.6vw, 1.35rem); }
+#grow2 li em { font-style: normal; font-family: var(--font-display); color: var(--rule2); min-width: 2ch; transition: color .6s; font-size: .9em; }
+#grow2 li.on { color: var(--ivory); }
+#grow2 li.on em { color: var(--gold); }
+@media (max-width: 860px) { #grow2 .pin { grid-template-columns: 1fr; grid-template-rows: 45% 55%; } #grow2 .side { padding-top: 24px; justify-content: flex-start; } #grow2 ol { margin-top: 18px; } #grow2 li { padding: 11px 0; } }
+
+/* olive footage with variety cards */
+#olivefilm { height: 320vh; }
+#olivefilm .veil { background: linear-gradient(90deg, rgba(11,14,10,.15), rgba(11,14,10,.75)), linear-gradient(transparent 60%, rgba(11,14,10,.85)); }
+#olivefilm .beat { top: 50%; transform: translateY(-40%); }
+#olivefilm .beat.on { transform: translateY(-50%); }
+#olivefilm h2 { font-size: clamp(2.2rem, 5.6vw, 5rem); max-width: 12ch; }
+#olivefilm p.lead { color: #ddd8ca; max-width: 40ch; margin-top: 14px; font-size: clamp(1rem, 1.4vw, 1.15rem); }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); gap: 18px; margin-top: 34px; perspective: 900px; }
+.vcard { position: relative; padding: 24px; border-radius: 16px; background: rgba(20,26,19,.62); border: 1px solid var(--rule2); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); transform-style: preserve-3d; transition: transform .25s ease-out; overflow: hidden; }
+.vcard::after { content: ""; position: absolute; inset: 0; background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 0%), rgba(230,207,157,.18), transparent 60%); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.vcard:hover::after { opacity: 1; }
+.vcard h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.9rem; }
+.vcard .lat { display: block; font-size: 12px; color: var(--gold2); margin-top: 2px; text-align: right; letter-spacing: .04em; }
+.vcard ul { list-style: none; margin: 14px 0 0; padding: 0; color: #d6d1c2; font-size: 15px; line-height: 2; }
+.vcard ul li::before { content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--leaf); margin-inline-end: 10px; vertical-align: 3px; }
+#olivefilm .acts { margin-top: 26px; }
+@media (max-width: 640px) { .cards { grid-template-columns: 1fr; } .vcard { padding: 18px; } .vcard ul { line-height: 1.8; } }
+
+/* supply footage with steps */
+#supply { height: 380vh; }
+#supply .veil { background: linear-gradient(rgba(11,14,10,.6), rgba(11,14,10,.25) 40%, rgba(11,14,10,.85)); }
+#supply .head { position: absolute; top: calc(var(--nav-h) + 4vh); inset-inline: 0; }
+#supply h2 { font-size: clamp(2rem, 4.6vw, 4rem); }
+#supply .steps { position: absolute; bottom: 9vh; inset-inline: 0; }
+#supply .steps .gwrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--rule2); }
+#supply .st { padding: 22px 18px 0 0; padding-inline: 0 22px; opacity: .32; transition: opacity .6s var(--e); }
+#supply .st.on { opacity: 1; }
+#supply .st b { display: block; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.2rem, 1.8vw, 1.6rem); }
+#supply .st span { display: block; color: #d6d1c2; font-size: 14px; margin-top: 6px; line-height: 1.7; }
+#supply .st i { display: block; width: 100%; height: 2px; margin-top: -23px; margin-bottom: 21px; background: var(--gold); transform-origin: right; transform: scaleX(0); }
+@media (max-width: 860px) { #supply .steps .gwrap { grid-template-columns: 1fr 1fr; row-gap: 18px; } #supply .st span { font-size: 13px; } }
+
+/* the fly-in scene, on this page's dark ground */
+[data-big-scene="fly-into-the-shape"] .fis__title { font-family: var(--font-display); font-weight: 500; }
+[data-big-scene="fly-into-the-shape"] .fis__sub { font-family: var(--font-text); color: var(--mute); }
+
+/* section heads */
+.cat-wrap { padding-block: clamp(80px, 11vw, 140px); }
+.split { font-family: var(--font-display); font-weight: 500; }
 
 /* footer */
-.gr-foot { background: var(--net); color: #b9c8b8; padding-block: 40px 100px; font-size: 14px; }
-.gr-foot .in { width: min(1200px, 100% - 32px); margin-inline: auto; display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
-.gr-foot a { color: inherit; text-decoration: none; }
-.gr-foot a:hover { color: #fff; }
-.gr-foot .ct { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 12px; }
-.gr-foot .ct a { direction: ltr; unicode-bidi: isolate; }
-.gr-foot .credit { font-size: 12px; color: #8ea290; margin-top: 4px; }
-.gr-foot details { width: 100%; font-size: 12px; color: #8ea290; margin-top: 10px; }
-.gr-foot details summary { cursor: pointer; }
-.gr-foot details li { direction: ltr; text-align: left; }
-.wa { position: fixed; z-index: 70; bottom: max(16px, env(safe-area-inset-bottom)); inset-inline-end: 16px; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #25D366; color: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+.foot7 { border-top: 1px solid var(--rule); padding-block: 48px 100px; color: var(--mute); font-size: 14px; }
+.foot7 .gwrap { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+.foot7 a { text-decoration: none; }
+.foot7 a:hover { color: var(--ivory); }
+.foot7 .ct { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 14px; }
+.foot7 .ct a { direction: ltr; unicode-bidi: isolate; }
+.foot7 .credit { font-size: 12px; color: #6f6c60; margin-top: 4px; }
+.foot7 details { width: 100%; font-size: 12px; color: #6f6c60; }
+.foot7 details li { direction: ltr; text-align: left; }
+.wa { position: fixed; z-index: 95; bottom: max(16px, env(safe-area-inset-bottom)); inset-inline-end: 16px; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #25D366; color: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
 .wa svg { width: 30px; height: 30px; }
 
 /* buttons */
@@ -190,45 +283,132 @@ form.sent .done{display:block}
 @media(max-width:640px){.row{grid-template-columns:1fr}.item{grid-template-columns:1fr 1fr}.item .wide{grid-column:span 2}.del{grid-column:span 2}}
 
 
-.catalog, .quote { --sage: var(--p-bg); }
-.gwrap { width: min(1200px, 100% - 32px); margin-inline: auto; }
-.olive-spec figure { width: 100%; }
-.catalog h2, .quote h2 { font-family: var(--font-display); font-size: clamp(1.9rem, 3.6vw, 2.9rem); }
+/* catalogue and form, dark adjustments */
+.tag { background: var(--soil2); border-color: var(--rule); transform-style: preserve-3d; will-change: transform; }
+.tag::before { background: var(--soil); box-shadow: inset 0 1px 2px rgba(0,0,0,.6); }
+.tag::after { background: var(--gold); opacity: .5; }
+.tag.special { background: linear-gradient(160deg, rgba(205,176,122,.14), transparent 60%), var(--soil2); border-color: rgba(205,176,122,.35); }
+.tag:hover { box-shadow: 0 20px 40px -20px rgba(0,0,0,.8); border-color: var(--rule2); animation: none; }
+.tag .glare { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(240px circle at var(--gx, 50%) var(--gy, 0%), rgba(230,207,157,.14), transparent 60%); opacity: 0; transition: opacity .3s; }
+.tag:hover .glare { opacity: 1; }
+.tag .add { border-color: var(--gold); color: var(--gold2); }
+.tag .add:hover { background: rgba(205,176,122,.12); }
+.tag.picked { border-color: var(--leaf); box-shadow: 0 0 0 1px var(--leaf); }
+.tag.picked .add { background: var(--leaf); border-color: var(--leaf); color: var(--soil); }
+.drops i { background: #5b7c8e; } .drops i.f { background: #8fc3e2; }
+.chip[aria-pressed=true] { color: var(--soil); }
+.chips2 input:checked + label { color: var(--soil); }
+.gbtn-main { background: var(--gold); color: var(--soil); } .gbtn-main:hover { background: var(--gold2); }
+.gbtn-line { color: var(--ivory); }
+.tools { background: var(--soil); }
+.search input { background: var(--soil2); color: var(--ivory); }
+form { background: var(--soil2); border-color: var(--rule); }
+input, select { background: var(--soil); color: var(--ivory); border-color: var(--rule2); }
+select option { background: var(--soil2); }
+input[type=date] { color-scheme: dark; }
+.item { background: var(--soil); }
+.del { background: var(--soil2); }
+.quote { background: radial-gradient(70% 50% at 50% 0%, rgba(205,176,122,.08), transparent 70%), var(--soil); border-color: var(--rule); }
+.contact a { background: var(--soil2); }
+.catalog h2, .quote h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.2rem, 5vw, 4.2rem); }
+.catalog, .quote { --sage: var(--soil); }
+@media (prefers-reduced-motion: reduce) { .beat, .w { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; } .cue i { animation: none; } }
 </style>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('sc-js');setTimeout(()=>document.documentElement.classList.add('sc-safe'),2500)</script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="kit/moments/moments.js"><link rel="modulepreload" href="kit/moments/lib.js">
 </head>
 <body>
-<header class="gr-nav" id="nav">
+<div class="ld" id="ld" aria-hidden="true"><div class="in"><img src="img/logo.webp" alt=""><div class="bar"><i id="ldBar"></i></div></div></div>
+<div class="cur" id="cur" aria-hidden="true"><span id="curLbl"></span></div><div class="cur-dot" id="curDot" aria-hidden="true"></div>
+
+<header class="nav7" id="nav">
   <div class="in">
-    <a class="logo" href="#top" aria-label="الرياض الخضراء الزراعية"><img class="on-dark" src="img/logo.webp" alt="شعار شركة الرياض الخضراء الزراعية" width="390" height="136"><img class="on-light" src="img/logo-dark.webp" alt="" width="390" height="136"></a>
+    <a class="logo" href="#top" aria-label="الرياض الخضراء الزراعية"><img src="img/logo.webp" alt="شعار شركة الرياض الخضراء الزراعية" width="390" height="136"></a>
     <nav aria-label="أقسام الموقع">
+      <a href="#grow2">المشاتل</a>
+      <a href="#olivefilm">الزيتون</a>
       <a href="#catalog">الأصناف</a>
-      <a href="#olive">الزيتون</a>
-      <a href="#how">طريقة التوريد</a>
+      <a href="#supply">التوريد</a>
     </nav>
-    <a class="gbtn gbtn-main basket" href="#quote">اطلب عرض سعر <b id="bCount" aria-live="polite"></b></a>
+    <a class="pill basket mag" href="#quote"><span class="lbl">اطلب عرض سعر</span><b id="bCount" aria-live="polite"></b></a>
   </div>
 </header>
 
 <main id="top">
-  <section class="sc" data-big-scene="descend-through-weather" style="--h: 2" aria-labelledby="wx-h">
+  <div class="seq" id="hero" data-seq="grow" data-frames="60" role="region" aria-label="البداية">
+    <div class="pin">
+      <canvas aria-hidden="true"></canvas>
+      <div class="veil"></div>
+      <div class="beat b1" data-from="0" data-to=".3"><div class="gwrap">
+        <span class="eyebrow">الرياض الخضراء الزراعية</span>
+        <h1 class="disp">كل مشروع تشجير يبدأ من شتلة.</h1>
+      </div></div>
+      <div class="beat b2" data-from=".34" data-to=".62"><div class="gwrap">
+        <h2 class="disp">نزرعها ونربّيها في ثلاثة مشاتل.</h2>
+      </div></div>
+      <div class="beat b3" data-from=".68" data-to="1.01"><div class="gwrap">
+        <h2 class="disp">ونورّدها بالجملة لمشروعك.</h2>
+        <p>للمقاولين والمطورين العقاريين ومشاريع البنية التحتية والجهات الحكومية، من مئات الشتلات إلى مئات الآلاف.</p>
+        <div class="acts"><a class="pill mag" href="#catalog"><span class="lbl">ابحث في الأصناف</span></a><a class="pill ghost mag" href="#quote"><span class="lbl">أرسل جدول الكميات</span></a></div>
+      </div></div>
+      <div class="prog"><i></i></div>
+      <div class="cue" aria-hidden="true">مرّر<i></i></div>
+    </div>
+  </div>
+
+  <div class="facts" role="region" aria-label="وعودنا">
+    <div class="gwrap">
+      <div class="f"><b data-count="98">98<small>٪</small></b><span>مطابقة جودة على الأقل، مع فحص قبل التسليم</span></div>
+      <div class="f"><b data-count="24">24<small>ساعة</small></b><span>للرد بالاستشارة الفنية من وقت طلبك</span></div>
+      <div class="f"><b data-count="3">3<small>مشاتل</small></b><span>الساقية والخيف والبخرا في الجموم</span></div>
+    </div>
+  </div>
+
+  <div class="seq" id="grow2" data-seq="sprout" data-frames="60" role="region" aria-labelledby="g2-h">
+    <div class="pin">
+      <div class="media"><canvas aria-hidden="true"></canvas></div>
+      <div class="side">
+        <h2 class="disp" id="g2-h">من مشاتلنا، كل ما يحتاجه مشروعك.</h2>
+        <ol>
+          <li data-at="0"><em>١</em>أشجار بأحجام كبيرة للمشاريع</li>
+          <li data-at=".2"><em>٢</em>نجيلة مقاومة للأملاح ومناخ الخليج</li>
+          <li data-at=".4"><em>٣</em>مجموعة واسعة من نخيل الزينة</li>
+          <li data-at=".6"><em>٤</em>شتلات زيتون مستوردة ومنتجة محلياً</li>
+          <li data-at=".8"><em>٥</em>شجيرات ومتسلقات وزهور موسمية ونباتات داخلية</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <section class="sc ground-inverse" id="olive" data-big-scene="fly-into-the-shape" data-big-scene-opts='{"hold":1,"centre":[55.4,50.6],"rin":26.8,"path":"M47.2 0.0 L50.3 0.0 L55.9 4.1 L57.9 6.1 L64.3 10.6 L66.2 11.0 L68.7 10.6 L70.1 10.8 L72.5 13.4 L76.2 15.1 L76.9 16.6 L76.5 24.4 L75.8 27.6 L76.3 32.4 L76.9 33.7 L78.5 35.8 L81.6 38.8 L84.3 40.6 L84.3 55.0 L83.5 57.8 L83.5 59.6 L81.5 72.0 L80.2 84.0 L79.4 89.2 L78.7 91.0 L76.0 93.7 L72.1 95.7 L69.4 96.7 L57.2 99.5 L50.6 99.9 L46.1 99.9 L42.3 95.2 L37.9 92.7 L37.3 91.7 L37.3 90.6 L38.4 87.9 L38.3 86.4 L33.7 81.5 L31.6 77.4 L30.8 74.5 L30.8 72.6 L32.2 67.6 L32.1 64.4 L31.0 63.5 L29.0 63.5 L27.0 62.9 L26.1 62.0 L25.8 59.6 L25.4 59.0 L22.5 58.6 L21.1 57.9 L19.7 56.3 L15.6 48.0 L15.6 38.7 L16.4 36.0 L17.2 34.8 L18.4 34.2 L19.6 34.4 L22.5 36.8 L24.3 37.7 L27.6 37.1 L28.6 35.9 L28.7 32.4 L30.0 30.1 L31.4 28.3 L42.1 24.6 L45.5 22.5 L45.5 21.3 L43.6 16.4 L42.8 13.1 L43.3 11.9 L44.8 9.9 L43.9 6.3 L44.0 4.3 Z"}' aria-labelledby="fis-h">
     <div class="sc__stage">
-      <figure class="wx__above"><img src="ph/above.webp" alt="بساتين زيتون من الأعلى تقطعها الطرق" width="2000" height="1332"></figure>
-      <header class="wx__hero">
-        <h1 class="wx__title" id="wx-h">الرياض الخضراء</h1>
-        <p class="wx__tagline">شتلات وأشجار بالجملة للمقاولين والمطورين والجهات الحكومية، من مئات الشتلات إلى مئات الآلاف.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="#catalog">ابحث في الأصناف</a><a class="btn btn--secondary" href="#quote">أرسل جدول الكميات</a></div>
-      </header>
-      <p class="wx__note">تحت السحاب، ثلاثة مشاتل</p>
-      <figure class="wx__below"><img src="ph/below.webp" alt="صفوف نخيل في ضوء الغروب" width="2000" height="1500"></figure>
-      <h2 class="wx__statement"><span>من مشاتلنا في الساقية والخيف والبخرا،</span><span>إلى موقع مشروعك.</span></h2>
+      <div class="fis__outside"><p class="fis__aside">تخصّصنا</p></div>
+      <div class="fis__world"><img class="fis__media" src="ph/hedge.webp" alt="صفوف زيتون مكثف مزروعة كسياج أخضر" width="1600" height="1062"></div>
+      <div class="fis__band">
+        <h2 class="fis__title" id="fis-h"><span>زيتون</span><span>الزراعة المكثفة</span></h2>
+        <p class="fis__sub">ننتج شتلات الزيتون للإنتاج المكثف، ونربّي الشتلات المستوردة ونؤقلمها لمزارع المملكة.</p>
+      </div>
+      <svg class="fis__mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M47.2 0.0 L50.3 0.0 L55.9 4.1 L57.9 6.1 L64.3 10.6 L66.2 11.0 L68.7 10.6 L70.1 10.8 L72.5 13.4 L76.2 15.1 L76.9 16.6 L76.5 24.4 L75.8 27.6 L76.3 32.4 L76.9 33.7 L78.5 35.8 L81.6 38.8 L84.3 40.6 L84.3 55.0 L83.5 57.8 L83.5 59.6 L81.5 72.0 L80.2 84.0 L79.4 89.2 L78.7 91.0 L76.0 93.7 L72.1 95.7 L69.4 96.7 L57.2 99.5 L50.6 99.9 L46.1 99.9 L42.3 95.2 L37.9 92.7 L37.3 91.7 L37.3 90.6 L38.4 87.9 L38.3 86.4 L33.7 81.5 L31.6 77.4 L30.8 74.5 L30.8 72.6 L32.2 67.6 L32.1 64.4 L31.0 63.5 L29.0 63.5 L27.0 62.9 L26.1 62.0 L25.8 59.6 L25.4 59.0 L22.5 58.6 L21.1 57.9 L19.7 56.3 L15.6 48.0 L15.6 38.7 L16.4 36.0 L17.2 34.8 L18.4 34.2 L19.6 34.4 L22.5 36.8 L24.3 37.7 L27.6 37.1 L28.6 35.9 L28.7 32.4 L30.0 30.1 L31.4 28.3 L42.1 24.6 L45.5 22.5 L45.5 21.3 L43.6 16.4 L42.8 13.1 L43.3 11.9 L44.8 9.9 L43.9 6.3 L44.0 4.3 Z"/></svg>
     </div>
   </section>
 
-<div class="catalog" id="catalog" role="region" aria-label="الأصناف">
+  <div class="seq" id="olivefilm" data-seq="olive" data-frames="60" role="region" aria-labelledby="of-h">
+    <div class="pin">
+      <canvas aria-hidden="true"></canvas>
+      <div class="veil"></div>
+      <div class="beat" data-from=".12" data-to="1.01"><div class="gwrap">
+        <h2 class="disp" id="of-h">صنفان للمزارع المكثفة.</h2>
+        <p class="lead">نجهّز الشتلات بمواصفات مزرعتك في أي منطقة بالمملكة. ولدينا أشجار زيتون معمّرة للمداخل والساحات.</p>
+        <div class="cards">
+          <article class="vcard tilt"><h3>أربيكينا</h3><span class="lat">ARBEQUINA</span><ul><li>ذاتي التلقيح ومبكر النضج</li><li>إنتاجية ونسبة زيت عالية</li><li>مقاوم للأمراض والصقيع</li></ul></article>
+          <article class="vcard tilt"><h3>أربوسانا</h3><span class="lat">ARBOSANA</span><ul><li>إنتاجية عالية ومستمرة</li><li>مبكر في الإنتاج</li><li>نسبة زيت حوالي 20٪</li></ul></article>
+        </div>
+        <div class="acts"><button class="pill mag" data-pick="arbequina arbosana"><span class="lbl">أضف الصنفين للطلب</span></button></div>
+      </div></div>
+      <div class="prog"><i></i></div>
+    </div>
+  </div>
+
+<div class="catalog cat-wrap" id="catalog" role="region" aria-label="الأصناف">
   <div class="gwrap">
     <div class="cat-head">
       <h2>الأصناف</h2>
@@ -252,65 +432,20 @@ form.sent .done{display:block}
 </div>
 
 
-  <section class="sc ground-inverse" id="olive" data-big-scene="fly-into-the-shape" data-big-scene-opts='{"hold":1,"centre":[55.4,50.6],"rin":26.8,"path":"M47.2 0.0 L50.3 0.0 L55.9 4.1 L57.9 6.1 L64.3 10.6 L66.2 11.0 L68.7 10.6 L70.1 10.8 L72.5 13.4 L76.2 15.1 L76.9 16.6 L76.5 24.4 L75.8 27.6 L76.3 32.4 L76.9 33.7 L78.5 35.8 L81.6 38.8 L84.3 40.6 L84.3 55.0 L83.5 57.8 L83.5 59.6 L81.5 72.0 L80.2 84.0 L79.4 89.2 L78.7 91.0 L76.0 93.7 L72.1 95.7 L69.4 96.7 L57.2 99.5 L50.6 99.9 L46.1 99.9 L42.3 95.2 L37.9 92.7 L37.3 91.7 L37.3 90.6 L38.4 87.9 L38.3 86.4 L33.7 81.5 L31.6 77.4 L30.8 74.5 L30.8 72.6 L32.2 67.6 L32.1 64.4 L31.0 63.5 L29.0 63.5 L27.0 62.9 L26.1 62.0 L25.8 59.6 L25.4 59.0 L22.5 58.6 L21.1 57.9 L19.7 56.3 L15.6 48.0 L15.6 38.7 L16.4 36.0 L17.2 34.8 L18.4 34.2 L19.6 34.4 L22.5 36.8 L24.3 37.7 L27.6 37.1 L28.6 35.9 L28.7 32.4 L30.0 30.1 L31.4 28.3 L42.1 24.6 L45.5 22.5 L45.5 21.3 L43.6 16.4 L42.8 13.1 L43.3 11.9 L44.8 9.9 L43.9 6.3 L44.0 4.3 Z"}' aria-labelledby="fis-h">
-    <div class="sc__stage">
-      <div class="fis__outside"><p class="fis__aside">تخصّصنا منذ البداية</p></div>
-      <div class="fis__world">
-        <img class="fis__media" src="ph/hedge.webp" alt="صفوف زيتون مكثف مزروعة كسياج أخضر" width="1600" height="1062">
-      </div>
-      <div class="fis__band">
-        <h2 class="fis__title" id="fis-h"><span>زيتون</span><span>الزراعة المكثفة</span></h2>
-        <p class="fis__sub">ننتج شتلات الزيتون للإنتاج المكثف، ونربّي الشتلات المستوردة ونؤقلمها لمزارع المملكة.</p>
-      </div>
-      <svg class="fis__mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M47.2 0.0 L50.3 0.0 L55.9 4.1 L57.9 6.1 L64.3 10.6 L66.2 11.0 L68.7 10.6 L70.1 10.8 L72.5 13.4 L76.2 15.1 L76.9 16.6 L76.5 24.4 L75.8 27.6 L76.3 32.4 L76.9 33.7 L78.5 35.8 L81.6 38.8 L84.3 40.6 L84.3 55.0 L83.5 57.8 L83.5 59.6 L81.5 72.0 L80.2 84.0 L79.4 89.2 L78.7 91.0 L76.0 93.7 L72.1 95.7 L69.4 96.7 L57.2 99.5 L50.6 99.9 L46.1 99.9 L42.3 95.2 L37.9 92.7 L37.3 91.7 L37.3 90.6 L38.4 87.9 L38.3 86.4 L33.7 81.5 L31.6 77.4 L30.8 74.5 L30.8 72.6 L32.2 67.6 L32.1 64.4 L31.0 63.5 L29.0 63.5 L27.0 62.9 L26.1 62.0 L25.8 59.6 L25.4 59.0 L22.5 58.6 L21.1 57.9 L19.7 56.3 L15.6 48.0 L15.6 38.7 L16.4 36.0 L17.2 34.8 L18.4 34.2 L19.6 34.4 L22.5 36.8 L24.3 37.7 L27.6 37.1 L28.6 35.9 L28.7 32.4 L30.0 30.1 L31.4 28.3 L42.1 24.6 L45.5 22.5 L45.5 21.3 L43.6 16.4 L42.8 13.1 L43.3 11.9 L44.8 9.9 L43.9 6.3 L44.0 4.3 Z"/></svg>
-    </div>
-  </section>
 
-  <div class="olive-spec" role="region" aria-labelledby="ol-h">
-    <div class="gwrap grid2">
-      <div>
-        <h2 id="ol-h" style="font-family:var(--font-display)">صنفان معتمدان للمزارع المكثفة</h2>
-        <p class="t-lead" style="margin-top:12px;color:var(--g-ink2)">نجهّز الشتلات بمواصفات مزرعتك في أي منطقة بالمملكة، ولدينا أشجار زيتون معمّرة للمداخل والساحات.</p>
-        <div class="vars">
-          <div><h3>أربيكينا</h3><span class="lat">Olea europaea 'Arbequina'</span><ul><li>ذاتي التلقيح ومبكر النضج</li><li>إنتاجية ونسبة زيت عالية</li><li>مقاوم للأمراض والصقيع</li></ul></div>
-          <div><h3>أربوسانا</h3><span class="lat">Olea europaea 'Arbosana'</span><ul><li>إنتاجية عالية ومستمرة</li><li>مبكر في الإنتاج</li><li>نسبة زيت حوالي 20٪</li></ul></div>
-        </div>
-        <button class="btn btn--primary" data-pick="arbequina arbosana">أضف الصنفين للطلب</button>
-      </div>
-      <figure data-moment="liquid-hover" data-moment-opts='{"strength": 0.7}'><img src="ph/young.webp" alt="صفوف شتلات زيتون صغيرة في مزرعة" width="1600" height="1062"></figure>
+  <div class="seq" id="supply" data-seq="palms" data-frames="60" role="region" aria-labelledby="sp-h">
+    <div class="pin">
+      <canvas aria-hidden="true"></canvas>
+      <div class="veil"></div>
+      <div class="head"><div class="gwrap"><h2 class="disp split" id="sp-h">من المشتل، إلى موقع مشروعك.</h2></div></div>
+      <div class="steps"><div class="gwrap">
+        <div class="st" data-at="0"><i></i><b>نختار معك</b><span>استشارة خلال 24 ساعة: الأنسب لمناخ المنطقة وميزانيتك ومخططك.</span></div>
+        <div class="st" data-at=".25"><i></i><b>نحجز الكمية</b><span>الكميات الكبيرة تنحجز مسبقاً، جاهزة قبل بدء المشروع.</span></div>
+        <div class="st" data-at=".5"><i></i><b>نفحص كل دفعة</b><span>مطابقة جودة لا تقل عن 98٪ قبل التسليم.</span></div>
+        <div class="st" data-at=".75"><i></i><b>نوصلها لموقعك</b><span>نقل وتفريغ حسب الجدول الزمني لمشروعك.</span></div>
+      </div></div>
     </div>
   </div>
-
-  <section class="section" id="how" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="how-h">
-    <div class="wrap mo-pc__grid">
-      <div class="mo-pc__text">
-        <h2 id="how-h">طريقة التوريد</h2>
-        <ol class="mo-pc__steps">
-          <li class="mo-pc__step">
-            <h3>نختار معك خلال 24 ساعة</h3>
-            <p>ترسل الأصناف والكميات وموقع المشروع، ونساعدك تختار الأنسب لمناخ المنطقة وميزانيتك ومخططك.</p>
-            <figure class="mo-pc__visual"><img src="ph/trays.webp" alt="صواني شتلات في مشتل مغطى" width="1600" height="1200"></figure>
-          </li>
-          <li class="mo-pc__step">
-            <h3>نحجز الكمية في المشتل</h3>
-            <p>الكميات الكبيرة تنحجز مسبقاً، لتكون جاهزة قبل أن يبدأ مشروعك.</p>
-            <figure class="mo-pc__visual"><img src="ph/pots.webp" alt="شتلات في أوعية داخل بيت محمي" width="1600" height="1067"></figure>
-          </li>
-          <li class="mo-pc__step">
-            <h3>نفحص قبل التسليم</h3>
-            <p>كل دفعة تُفحص، ونلتزم بمطابقة جودة لا تقل عن 98٪.</p>
-            <figure class="mo-pc__visual"><img src="ph/acacia.webp" alt="شجرة أكاسيا في سهل مفتوح" width="1600" height="738"></figure>
-          </li>
-          <li class="mo-pc__step">
-            <h3>نوصلها لموقعك</h3>
-            <p>ننظم النقل والتفريغ حسب الجدول الزمني لمشروعك.</p>
-            <figure class="mo-pc__visual"><img src="ph/palms.webp" alt="صفوف نخيل في مزرعة" width="1600" height="1067"></figure>
-          </li>
-        </ol>
-      </div>
-      <div class="mo-pc__visuals frame"></div>
-    </div>
-  </section>
 
 <div class="quote" id="quote" role="region" aria-label="طلب عرض سعر">
   <div class="gwrap">
@@ -379,10 +514,10 @@ form.sent .done{display:block}
 
 </main>
 
-<footer class="gr-foot">
-  <div class="in">
+<footer class="foot7">
+  <div class="gwrap">
     <div>
-      <img src="img/logo.webp" alt="شركة الرياض الخضراء الزراعية" style="height:44px;width:auto">
+      <img src="img/logo.webp" alt="شركة الرياض الخضراء الزراعية" style="height:46px;width:auto">
       <div class="ct">
         <a href="tel:+966505111291">+966 50 511 1291</a>
         <a href="mailto:info@green-riyadh.com">info@green-riyadh.com</a>
@@ -393,7 +528,7 @@ form.sent .done{display:block}
       <div>© <span id="yr">2026</span> شركة الرياض الخضراء الزراعية</div>
       <div class="credit">تصميم وتنفيذ <a href="https://wa.me/966501444443" target="_blank" rel="noopener">فيجل</a></div>
     </div>
-    <details><summary>الصور عبر Wikimedia Commons</summary><ul><li>Roads crossing the Andalusian olive groves (49463059508).jpg: Andrés Martín Rodríguez, CC BY-SA 2.0, <a href="https://commons.wikimedia.org/wiki/File:Roads_crossing_the_Andalusian_olive_groves_(49463059508).jpg" target="_blank" rel="noopener">source</a></li><li>Date Palm Orchard in Vista Santa Rosa, California.jpg: Z3lvs, CC0, <a href="https://commons.wikimedia.org/wiki/File:Date_Palm_Orchard_in_Vista_Santa_Rosa,_California.jpg" target="_blank" rel="noopener">source</a></li><li>San Martín de Montalbán (2023) 16.jpg: LBM1948, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:San_Mart%C3%ADn_de_Montalb%C3%A1n_(2023)_16.jpg" target="_blank" rel="noopener">source</a></li><li>5904Farm Ready Seedling Facility East West Seed Philippines 21.jpg: Judgefloro, CC0, <a href="https://commons.wikimedia.org/wiki/File:5904Farm_Ready_Seedling_Facility_East_West_Seed_Philippines_21.jpg" target="_blank" rel="noopener">source</a></li><li>Plant Nursery Things (55202357002).jpg: Joshua Tree National Park, Public domain, <a href="https://commons.wikimedia.org/wiki/File:Plant_Nursery_Things_(55202357002).jpg" target="_blank" rel="noopener">source</a></li><li>Date palm plantation - north of the dead sea - Flickr - Mussi Katz.jpg: Mussi Katz from Israel, CC0, <a href="https://commons.wikimedia.org/wiki/File:Date_palm_plantation_-_north_of_the_dead_sea_-_Flickr_-_Mussi_Katz.jpg" target="_blank" rel="noopener">source</a></li><li>Acacia (Vachellia tortilis), parque nacional de Amboseli, Kenia, 2024-05-22, DD 98.jpg: Diego Delso, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Acacia_(Vachellia_tortilis),_parque_nacional_de_Amboseli,_Kenia,_2024-05-22,_DD_98.jpg" target="_blank" rel="noopener">source</a></li><li>Malpica de Tajo (2024) 01.jpg: LBM1948, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Malpica_de_Tajo_(2024)_01.jpg" target="_blank" rel="noopener">source</a></li></ul></details>
+    <details><summary>مصادر الصور والفيديو</summary><ul><li>San Martín de Montalbán (2023) 16.jpg: LBM1948, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:San_Mart%C3%ADn_de_Montalb%C3%A1n_(2023)_16.jpg" target="_blank" rel="noopener">source</a></li><li>Time-lapse and nature footage: Mixkit (mixkit.co), Mixkit Stock Video Free License</li></ul></details>
   </div>
 </footer>
 
@@ -574,10 +709,100 @@ render();
 
 
 <script>
-(() => { const nav = document.getElementById('nav'); const f = () => nav.classList.toggle('solid', scrollY > innerHeight * .6); addEventListener('scroll', f, {passive: true}); f(); })();
+/* ---------- the motion layer: scrubbed footage, cursor, magnetic buttons, tilt ---------- */
+(() => {
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+  /* split headings into words for the reveal */
+  $$('#hero h1, #hero h2, .split').forEach(h => { let i = 0; h.innerHTML = h.textContent.split(/(\s+)/).map(t => t.trim() ? `<span class="w" style="--i:${i++}">${t}</span>` : t).join(''); });
+
+  /* loader: the first frames of the hero */
+  const ld = $('#ld'), bar = $('#ldBar'); const done = () => ld.classList.add('done'); setTimeout(done, 5000);
+
+  /* sequences */
+  const seqs = $$('[data-seq]').map(el => {
+    const n = +el.dataset.frames, name = el.dataset.seq, imgs = new Array(n), cv = el.querySelector('canvas'), cx = cv.getContext('2d');
+    return { el, n, name, imgs, cv, cx, loaded: 0, started: false, p: 0, tp: 0, beats: [...el.querySelectorAll('.beat')], items: [...el.querySelectorAll('[data-at]')], bar: el.querySelector('.prog i') };
+  });
+  const load = (s, first) => { if (s.started) return; s.started = true;
+    const order = []; for (let k = 0; k < s.n; k += 6) order.push(k); for (let k = 0; k < s.n; k++) if (k % 6) order.push(k);
+    order.forEach(k => { const im = new Image(); im.decoding = 'async'; im.src = `seq/${s.name}/${String(k).padStart(2, '0')}.webp`;
+      im.onload = () => { s.imgs[k] = im; s.loaded++; if (first) { bar.style.transform = `scaleX(${Math.min(1, s.loaded / 12)})`; if (s.loaded >= 12) done(); } draw(s, true); }; }); };
+  const near = (k, s) => { for (let d = 0; d < s.n; d++) { if (s.imgs[k - d]) return s.imgs[k - d]; if (s.imgs[k + d]) return s.imgs[k + d]; } return null; };
+  let mx = 0, my = 0, tmx = 0, tmy = 0;
+  const size = s => { const r = s.cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 1.5); s.cv.width = r.width * dpr; s.cv.height = r.height * dpr; s.w = s.cv.width; s.h = s.cv.height; };
+  const cover = (s, im, a) => { const ir = im.width / im.height, cr = s.w / s.h; let w, h; if (ir > cr) { h = s.h; w = h * ir; } else { w = s.w; h = w / ir; }
+    const z = 1.07 + s.p * .06; w *= z; h *= z; s.cx.globalAlpha = a; s.cx.drawImage(im, (s.w - w) / 2 + mx * 14, (s.h - h) / 2 + my * 10, w, h); };
+  const draw = (s, force) => { if (!s.w) size(s); const f = s.p * (s.n - 1), k = Math.floor(f), t = f - k;
+    const a = near(k, s), b = s.imgs[Math.min(s.n - 1, k + 1)]; if (!a) return;
+    s.cx.fillStyle = '#0b0e0a'; s.cx.fillRect(0, 0, s.w, s.h); cover(s, a, 1); if (b && t > .01 && b !== a) cover(s, b, t); s.cx.globalAlpha = 1; };
+  addEventListener('resize', () => seqs.forEach(s => { size(s); draw(s); }));
+  load(seqs[0], true);
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) load(seqs.find(s => s.el === e.target)); }), {rootMargin: '150% 0px'});
+  seqs.slice(1).forEach(s => io.observe(s.el));
+
+  const step = () => {
+    mx += (tmx - mx) * .06; my += (tmy - my) * .06;
+    seqs.forEach(s => {
+      const r = s.el.getBoundingClientRect(), span = r.height - innerHeight;
+      if (r.bottom < -50 || r.top > innerHeight + 50) return;
+      s.tp = RM ? 1 : clamp(-r.top / span);
+      const prev = s.p; s.p += (s.tp - s.p) * .14; if (Math.abs(s.p - s.tp) < .0005) s.p = s.tp;
+      draw(s);
+      if (s.bar) s.bar.style.transform = `scaleX(${s.p})`;
+      s.beats.forEach(b => b.classList.toggle('on', s.tp >= +b.dataset.from && s.tp < +b.dataset.to));
+      s.items.forEach((it, i) => { const at = +it.dataset.at, nx = s.items[i + 1] ? +s.items[i + 1].dataset.at : 1.01;
+        it.classList.toggle('on', s.tp >= at); const line = it.querySelector('i'); if (line) line.style.transform = `scaleX(${clamp((s.tp - at) / (nx - at))})`; });
+    });
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+
+  /* nav */
+  const nav = $('#nav'); addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 40), {passive: true});
+
+  /* headings that split outside the pinned beats */
+  const sio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('on')), {threshold: .4});
+  $$('.split').forEach(el => sio.observe(el));
+
+  /* counters */
+  const cio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; cio.unobserve(e.target);
+    const b = e.target, end = +b.dataset.count, sm = b.querySelector('small').outerHTML, t0 = performance.now();
+    const tick = t => { const q = Math.min(1, (t - t0) / 1400); b.innerHTML = Math.round(end * (1 - Math.pow(1 - q, 4))) + sm; if (q < 1) requestAnimationFrame(tick); };
+    if (!RM) requestAnimationFrame(tick); }), {threshold: .6});
+  $$('[data-count]').forEach(b => cio.observe(b));
+
+  if (!FINE || RM) return;
+  document.body.classList.add('has-cur');
+  addEventListener('pointermove', e => { tmx = e.clientX / innerWidth - .5; tmy = e.clientY / innerHeight - .5; }, {passive: true});
+
+  /* cursor */
+  const cur = $('#cur'), dot = $('#curDot'), lbl = $('#curLbl'); let cxp = -100, cyp = -100, px = -100, py = -100;
+  addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; dot.style.transform = `translate3d(${px}px,${py}px,0)`; }, {passive: true});
+  const loop = () => { cxp += (px - cxp) * .18; cyp += (py - cyp) * .18; cur.style.transform = `translate3d(${cxp}px,${cyp}px,0)`; requestAnimationFrame(loop); }; loop();
+  document.addEventListener('pointerover', e => { const t = e.target.closest('.tag, .vcard, a, button, .chip, label, input, select');
+    cur.classList.remove('big', 'link'); lbl.textContent = '';
+    if (!t) return;
+    if (t.matches('.tag')) { cur.classList.add('big'); lbl.textContent = t.classList.contains('picked') ? 'مضاف' : 'أضف'; }
+    else if (t.matches('.vcard')) { cur.classList.add('big'); lbl.textContent = 'زيتون'; }
+    else if (!t.matches('input, select')) cur.classList.add('link'); });
+
+  /* magnetic buttons */
+  document.addEventListener('pointermove', e => { $$('.mag').forEach(m => { const r = m.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, dx = e.clientX - cx, dy = e.clientY - cy, d = Math.hypot(dx, dy), R = Math.max(r.width, r.height) * .9;
+    if (d < R) { m.style.transform = `translate(${dx * .28}px,${dy * .35}px)`; m.querySelector('.lbl') && (m.querySelector('.lbl').style.transform = `translate(${dx * .12}px,${dy * .12}px)`); }
+    else if (m.style.transform) { m.style.transform = ''; m.querySelector('.lbl') && (m.querySelector('.lbl').style.transform = ''); } }); }, {passive: true});
+  $$('.mag').forEach(m => m.style.transition = 'transform .35s cubic-bezier(.22,1,.36,1), background .3s, color .3s, border-color .3s');
+
+  /* tilt with glare: variety cards and catalogue tags */
+  const tilt = (el, e) => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    el.style.transform = `perspective(800px) rotateX(${(0.5 - y) * 9}deg) rotateY(${(x - 0.5) * 11}deg) translateZ(0)`; el.style.setProperty('--gx', x * 100 + '%'); el.style.setProperty('--gy', y * 100 + '%'); };
+  document.addEventListener('pointermove', e => { const el = e.target.closest('.tilt, .tag'); if (el) { if (el.tagName === 'ARTICLE' && el.classList.contains('tag') && !el.querySelector('.glare')) el.insertAdjacentHTML('afterbegin', '<span class="glare"></span>'); tilt(el, e); } }, {passive: true});
+  document.addEventListener('pointerout', e => { const el = e.target.closest('.tilt, .tag'); if (el && !el.contains(e.relatedTarget)) el.style.transform = ''; });
+})();
 </script>
-<script type="module" src="kit/motion/motion.js"></script>
 <script type="module" src="kit/scenes/scenes.js"></script>
-<script type="module" src="kit/moments/moments.js"></script>
 </body>
 </html>
