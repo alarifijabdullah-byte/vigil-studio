@@ -42,12 +42,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .stage{position:absolute;left:0;top:0;width:1835px;height:770px;transform-origin:0 0}
 .stage>img{width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
 
-/* the name lives on the glowing screen */
-.screen{position:absolute;left:281px;top:290px;width:158px;height:192px;border-radius:26px/30px;overflow:hidden;pointer-events:none;
-  background:radial-gradient(120% 95% at 45% 40%,#ff6a22,#e73d00 55%,#b82c00 100%);
-  box-shadow:inset 0 0 18px rgba(60,10,0,.55);display:grid;place-items:center}
-.screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,rgba(40,6,0,.16) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
-.screen b{font-family:var(--mark);font-weight:800;font-size:58px;line-height:1;color:#2a0b02;transform:translateY(-4px)}
+/* the name lives on the glowing screen, mapped to its perspective */
+.screen{position:absolute;left:0;top:0;width:140px;height:166px;transform-origin:0 0;pointer-events:none;display:grid;place-items:center;
+  transform:matrix3d(0.646071,-0.229998,0,-0.000427,-0.031726,0.756987,0,-0.000156,0,0,1,0,299.730011,322.429993,0,1)}
+.screen b{font-family:var(--mark);font-weight:800;font-size:74px;line-height:1;color:#2b0c02;opacity:.92;
+  text-shadow:0 0 6px rgba(255,120,40,.35);filter:blur(.25px)}
 
 /* hit areas cover the real object; the label sits beside it, never on the screen */
 .hit{position:absolute;border-radius:18px;transition:box-shadow .2s,background .2s}
@@ -67,7 +66,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pieces{display:flex;gap:8px;flex-wrap:wrap}
 .pieces button,.pieces a{height:44px;padding-inline:16px;border-radius:999px;border:1px solid rgba(241,230,210,.28);font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:6px;transition:background .2s,border-color .2s}
 .pieces button:hover{border-color:var(--orange-hi);background:rgba(255,90,26,.08)}
-.pieces button small{font-size:13px;color:var(--ivory-dim)}
 .pieces .wa{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
 .pieces .wa:hover{background:var(--orange-hi)}
 .swipe{display:none}
@@ -130,8 +128,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .panel{inset-block:auto 0;inset-inline:0;width:auto;height:58svh;border-right:0;border-top:1px solid rgba(241,230,210,.14);border-radius:20px 20px 0 0;transform:translateY(104%)}
   .bar{padding-top:34px}
   .intro,.pieces{width:100%}
-  .pieces button{flex:1;padding-inline:6px;flex-direction:column;gap:0;height:52px;border-radius:14px;line-height:1.25}
-  .pieces button small{font-size:12px}
+  .pieces button{flex:1;padding-inline:6px}
   .pieces .wa{flex:1 0 100%}
   .swipe{display:block}
   .intro .hint{display:none}
@@ -150,7 +147,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <div class="screen" aria-hidden="true"><b class="en">vigil</b></div>
 
       <button class="hit" data-piece="work" style="left:262px;top:262px;width:200px;height:236px" aria-label="الشاشة: أعمالنا"></button>
-      <div class="pin" style="left:520px;top:252px">أعمالنا</div>
+      <div class="pin" style="left:478px;top:248px">أعمالنا</div>
       <button class="hit" data-piece="services" style="left:425px;top:455px;width:410px;height:190px" aria-label="المطبوعات: خدماتنا"></button>
       <div class="pin" style="left:648px;top:476px">خدماتنا</div>
       <button class="hit" data-piece="contact" style="left:925px;top:372px;width:140px;height:92px" aria-label="الكاميرا: تواصل"></button>
@@ -166,10 +163,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <p class="swipe">المس أي قطعة، أو اسحب عشان تشوف الطاولة كاملة.</p>
   </div>
   <div class="pieces">
-    <button data-piece="work">الشاشة <small>أعمالنا</small></button>
-    <button data-piece="services">المطبوعات <small>خدماتنا</small></button>
-    <button data-piece="contact">الكاميرا <small>تواصل</small></button>
-    <a class="wa" href="https://wa.me/966501444443" target="_blank" rel="noopener">كلّمنا واتساب</a>
+    <button data-piece="work">أعمالنا</button>
+    <button data-piece="services">خدماتنا</button>
+    <button data-piece="contact">تواصل</button>
+    <a class="wa" href="https://wa.me/966501444443" target="_blank" rel="noopener">كلّمنا على الواتساب</a>
   </div>
 </div>
 
@@ -240,7 +237,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     stage.style.transform=`translate(0px,${y0}px) scale(${s})`;
     pins.forEach(p=>p.style.scale=String(Math.max(1,1/s)));
     if(open){zoomTo(open);return}
-    const focus=vw<760?385:720; // a phone opens on the glowing screen
+    const focus=vw/vh<1.25?385:720; // portrait screens open on the glowing screen
     room.scrollLeft=Math.max(0,Math.min(W*s-vw,focus*s-vw/2));
   };
 
@@ -249,7 +246,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     const area=narrow?{x:0,y:0,w:vw,h:vh*.42}:{x:panel.offsetWidth,y:0,w:vw-panel.offsetWidth,h:vh};
     const k=Math.min(3.2,Math.max(1.2,Math.min(area.w*.6/(b.w*s),area.h*.6/(b.h*s))));
     const cx=(b.x+b.w/2)*s, cy=y0+(b.y+b.h/2)*s;
-    cam.style.transform=`translate(${area.x+area.w/2+room.scrollLeft-k*cx}px,${area.y+area.h/2-k*cy}px) scale(${k})`;
+    const sl=room.scrollLeft, clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
+    // keep the photo covering the whole viewport: no empty edges after zooming
+    const tx=clamp(area.x+area.w/2+sl-k*cx, vw+sl-k*W*s, sl);
+    const ty=clamp(area.y+area.h/2-k*cy, vh-k*(y0+H*s), -k*y0);
+    cam.style.transform=`translate(${tx}px,${ty}px) scale(${k})`;
   };
 
   const show=(id,push=true)=>{
