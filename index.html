@@ -2,277 +2,312 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vigil Studio</title>
-<meta name="description" content="Vigil استوديو في الرياض لإنتاج الفيديو، والهوية البصرية، والمواقع والمنصات، والمساعد الذكي، وتجهيز ملفات التراخيص.">
-<meta property="og:title" content="Vigil Studio — الرياض">
-<meta property="og:description" content="إنتاج، تصميم، مواقع، وحلول ذكاء اصطناعي.">
+<meta name="description" content="فيجل استوديو تصميم في الرياض: فيديو، هوية بصرية، مواقع ومنصات، مساعد ذكي، تجهيز ملفات التراخيص، ودراسة مواقع.">
+<meta property="og:title" content="Vigil — استوديو تصميم في الرياض">
 <meta property="og:image" content="assets/vigil-og.png">
-<meta name="theme-color" content="#0b0807">
+<meta name="theme-color" content="#140b07">
 <link rel="icon" href="assets/vigil-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;800&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Grenze+Gotisch:wght@800&display=swap" rel="stylesheet">
 <style>
 /*
-VOICE: formal studio, one screen, no scroll
-IDEA: the site is the Vigil studio room; objects open pixel windows
-PICTURE: the night studio fills the screen, hotspots on camera, CRT, Riyadh window
-COLOUR: warm night from the scene, one pixel gold accent
-TYPE: Press Start 2P / VT323 for pixel labels, Noto Kufi Arabic for Arabic
+VOICE: a designer's desk in Riyadh at night; short Saudi lines
+IDEA: the room is the site; the glowing screen carries the name, desk pieces open their samples
+PICTURE: the studio photo, tracked hit areas on the screen, the prints and the camera
+COLOUR: screen orange #e73d00, paper ivory #f1e6d2, desk brown #2a1409
+TYPE: IBM Plex Sans Arabic; the screen word in the Vigil wordmark face
 */
 :root{
-  --bg:#0b0807;--panel:#140f0c;--ink:#f4ece0;--soft:#c3b6a4;--dim:#8a7d6c;
-  --gold:#ffc861;--gold-d:#b9823a;--line:#3a2c20;
-  --px:"Press Start 2P",monospace;--vt:"VT323",monospace;--ar:"Noto Kufi Arabic",sans-serif;
+  --orange:#e73d00;--orange-hi:#ff5a1a;--ivory:#f1e6d2;--ivory-dim:#cdbda2;
+  --brown:#2a1409;--night:#140b07;--ink:#1d0e06;
+  --ar:"IBM Plex Sans Arabic",system-ui,sans-serif;--mark:"Grenze Gotisch",serif;
+  --ease:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--ar);-webkit-font-smoothing:antialiased}
+html,body{height:100%;overflow:hidden;background:var(--night);color:var(--ivory);font-family:var(--ar);-webkit-font-smoothing:antialiased}
+::selection{background:var(--orange);color:#fff}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+:focus-visible{outline:3px solid var(--orange-hi);outline-offset:3px;border-radius:8px}
 .en{direction:ltr;unicode-bidi:isolate}
 
-.room{position:fixed;inset:0;overflow:hidden}
+/* room pans sideways on narrow screens; .cam carries the zoom */
+.room{position:fixed;inset:0;overflow-x:auto;overflow-y:hidden;direction:ltr;scrollbar-width:none;overscroll-behavior:contain}
+.room::-webkit-scrollbar{display:none}
+.room.locked{overflow:hidden}
+.cam{position:relative;height:100%;transform-origin:0 0;transition:transform .45s var(--ease)}
 .stage{position:absolute;left:0;top:0;width:1835px;height:770px;transform-origin:0 0}
-.stage img{width:100%;height:100%;display:block}
-.room::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(to bottom,rgba(11,8,7,.75),transparent 18%,transparent 62%,rgba(11,8,7,.9)),
-  repeating-linear-gradient(to bottom,rgba(0,0,0,.14) 0 1px,transparent 1px 3px)}
+.stage>img{width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
 
-.hot{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px;z-index:2}
-.hot .dot{width:22px;height:22px;background:var(--gold);box-shadow:0 0 24px rgba(255,200,97,.8);
-  clip-path:polygon(30% 0,70% 0,70% 30%,100% 30%,100% 70%,70% 70%,70% 100%,30% 100%,30% 70%,0 70%,0 30%,30% 30%);animation:blink 1.6s steps(2) infinite}
-.hot .tag{font-family:var(--ar);font-size:20px;font-weight:600;background:var(--panel);border:3px solid var(--gold);padding:2px 14px;box-shadow:5px 5px 0 rgba(0,0,0,.6);white-space:nowrap}
-.hot:hover .tag,.hot:focus-visible .tag{background:var(--gold);color:#1b1208}
-@keyframes blink{50%{opacity:.45}}
+/* the name lives on the glowing screen */
+.screen{position:absolute;left:281px;top:290px;width:158px;height:192px;border-radius:26px/30px;overflow:hidden;pointer-events:none;
+  background:radial-gradient(120% 95% at 45% 40%,#ff6a22,#e73d00 55%,#b82c00 100%);
+  box-shadow:inset 0 0 18px rgba(60,10,0,.55);display:grid;place-items:center}
+.screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,rgba(40,6,0,.16) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+.screen b{font-family:var(--mark);font-weight:800;font-size:58px;line-height:1;color:#2a0b02;transform:translateY(-4px)}
 
-.bar{position:fixed;top:0;inset-inline:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,3vw,36px);gap:16px}
-.brand{display:flex;align-items:center;gap:10px;direction:ltr}
-.brand svg{width:28px;height:28px}
-.brand b{font-family:var(--px);font-size:16px;letter-spacing:1px}
-.bar-end{display:flex;align-items:center;gap:14px}
-.clock{font-family:var(--vt);font-size:28px;color:var(--gold);line-height:1}
-.chip{font-family:var(--px);font-size:10px;border:2px solid var(--line);padding:8px 10px;background:rgba(20,15,12,.7);transition:border-color .15s}
-.chip:hover{border-color:var(--gold);color:var(--gold)}
+/* hit areas cover the real object; the label sits beside it, never on the screen */
+.hit{position:absolute;border-radius:18px;transition:box-shadow .2s,background .2s}
+.hit:hover,.hit:focus-visible{background:rgba(255,90,26,.07);box-shadow:0 0 0 2px rgba(255,150,90,.75);outline:0}
+.pin{position:absolute;display:flex;align-items:center;gap:7px;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;
+  font-size:15px;font-weight:700;color:var(--ink);background:var(--ivory);padding:4px 12px 4px 10px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.pin::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.hit:hover+.pin,.hit:focus-visible+.pin{background:#fff}
+.zoomed .pin{opacity:0;transition:opacity .15s}
 
-.title{position:fixed;z-index:4;inset-inline-start:clamp(16px,3vw,36px);bottom:118px;max-width:min(560px,90vw)}
-.title .k{font-family:var(--px);font-size:10px;color:var(--gold);letter-spacing:1px;margin-bottom:14px}
-.title h1{font-size:clamp(28px,3.4vw,46px);font-weight:800;line-height:1.25;text-shadow:3px 3px 0 #000}
-.title p{color:var(--soft);font-size:clamp(14px,1.2vw,17px);margin-top:8px;text-shadow:2px 2px 0 #000}
+/* bottom bar */
+.bar{position:fixed;z-index:5;inset-inline:0;bottom:0;padding:44px clamp(16px,3vw,32px) max(16px,env(safe-area-inset-bottom));
+  background:linear-gradient(to top,rgba(20,11,7,.97) 55%,rgba(20,11,7,0));display:flex;align-items:flex-end;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;transition:opacity .25s,transform .3s var(--ease)}
+.zoomed .bar{opacity:0;transform:translateY(16px);pointer-events:none}
+.intro h1{font-size:clamp(18px,1.6vw,21px);font-weight:700}
+.intro p{font-size:14px;color:var(--ivory-dim);margin-top:2px}
+.pieces{display:flex;gap:8px;flex-wrap:wrap}
+.pieces button,.pieces a{height:44px;padding-inline:16px;border-radius:999px;border:1px solid rgba(241,230,210,.28);font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:6px;transition:background .2s,border-color .2s}
+.pieces button:hover{border-color:var(--orange-hi);background:rgba(255,90,26,.08)}
+.pieces button small{font-size:13px;color:var(--ivory-dim)}
+.pieces .wa{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.pieces .wa:hover{background:var(--orange-hi)}
+.swipe{display:none}
 
-.dock{position:fixed;z-index:5;bottom:clamp(16px,3vh,28px);inset-inline:0;margin-inline:auto;width:max-content;max-width:calc(100vw - 24px);display:flex;gap:8px;padding:8px;background:rgba(20,15,12,.88);border:3px solid var(--line);box-shadow:6px 6px 0 rgba(0,0,0,.55)}
-.dock button,.dock a{display:flex;align-items:center;gap:10px;height:48px;padding-inline:18px;font-weight:600;font-size:15px;border:2px solid transparent;transition:background .12s,border-color .12s}
-.dock button:hover,.dock a:hover,.dock .on{border-color:var(--gold);background:rgba(255,200,97,.08)}
-.dock .key{font-family:var(--px);font-size:9px;color:var(--gold)}
-.dock .wa{background:var(--gold);color:#1b1208}
-.dock .wa:hover{background:#ffd88a;border-color:#ffd88a}
+/* panel */
+.panel{position:fixed;z-index:8;inset-block:0;left:0;width:min(440px,40vw);background:var(--night);border-right:1px solid rgba(241,230,210,.12);
+  display:flex;flex-direction:column;transform:translateX(-104%);transition:transform .45s var(--ease);visibility:hidden}
+.panel.open{transform:none;visibility:visible}
+.p-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;border-bottom:1px solid rgba(241,230,210,.1)}
+.back{display:flex;align-items:center;gap:8px;height:44px;padding-inline:14px 18px;border-radius:999px;background:var(--ivory);color:var(--ink);font-weight:700;font-size:15px}
+.back:hover{background:#fff}
+.back svg{width:18px;height:18px}
+.p-head .where{font-size:14px;color:var(--ivory-dim)}
+.p-body{overflow:auto;padding:24px 22px 32px;flex:1;scrollbar-color:#5a3a26 transparent}
+.p-body h2{font-size:26px;font-weight:700;line-height:1.3;text-wrap:balance}
+.p-body .lede{color:var(--ivory-dim);margin-top:4px;font-size:16px;line-height:1.7}
+.view{display:none}.view.on{display:block}
 
-.scrim{position:fixed;inset:0;z-index:8;background:rgba(5,3,2,.55);opacity:0;pointer-events:none;transition:opacity .2s steps(4)}
-.scrim.show{opacity:1;pointer-events:auto}
-.win{position:fixed;z-index:9;left:50%;top:50%;width:min(860px,calc(100vw - 24px));max-height:calc(100svh - 120px);display:flex;flex-direction:column;
-  background:var(--panel);border:4px solid var(--gold);box-shadow:10px 10px 0 rgba(0,0,0,.65),inset 0 0 0 3px #000;
-  transform:translate(-50%,-46%);opacity:0;pointer-events:none;transition:opacity .18s steps(3),transform .18s steps(3)}
-.win.show{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
-.win-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;background:var(--gold);color:#1b1208}
-.win-h h2{font-size:18px;font-weight:800}
-.win-h .en{font-family:var(--px);font-size:9px;margin-inline-start:auto}
-.x{width:32px;height:32px;display:grid;place-items:center;font-family:var(--px);font-size:12px;background:#1b1208;color:var(--gold)}
-.x:hover{background:#000}
-.win-b{padding:clamp(16px,2.4vw,26px);overflow:auto;scrollbar-color:var(--gold-d) transparent}
+/* services: a printed sheet from the desk */
+.sheet{margin-top:22px;background:var(--ivory);color:var(--ink);border-radius:3px;padding:4px 20px;box-shadow:0 18px 40px rgba(0,0,0,.45);list-style:none}
+.sheet li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:15px 0;border-bottom:1px solid rgba(42,20,9,.16);align-items:start}
+.sheet li:last-child{border-bottom:0}
+.sheet h3{font-size:17px;font-weight:700}
+.sheet p{grid-column:1/-1;font-size:15px;line-height:1.65;color:#4f3626}
+.sheet .tag{font-size:12px;font-weight:700;color:#9a2a00;background:rgba(231,61,0,.1);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.sheet .fine{font-size:13px;color:#6e5040}
 
-.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.svc div{border:2px solid var(--line);padding:16px 16px 18px;background:#0f0b09}
-.svc .n{font-family:var(--px);font-size:9px;color:var(--gold)}
-.svc h3{font-size:17px;font-weight:700;margin-top:10px}
-.svc p{font-size:14px;color:var(--soft);margin-top:4px;line-height:1.7}
-.svc small{display:block;margin-top:8px;font-size:12px;color:var(--dim);line-height:1.6}
+/* work: channels on the old screen */
+.tv{margin-top:22px;background:#1d0f07;border:1px solid rgba(241,230,210,.12);border-radius:18px;padding:14px}
+.tv-scr{position:relative;border-radius:22px/26px;overflow:hidden;background:radial-gradient(120% 100% at 40% 35%,#ff6a22,#e73d00 60%,#a82800);color:#2a0b02;padding:22px 22px 24px;min-height:196px;box-shadow:inset 0 0 22px rgba(60,10,0,.5)}
+.tv-scr::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,rgba(40,6,0,.13) 0 1px,transparent 1px 3px);pointer-events:none}
+.tv-scr .ch{font-size:13px;font-weight:700;color:#4a1404}
+.tv-scr h3{font-size:21px;font-weight:700;margin-top:6px;line-height:1.35}
+.tv-scr p{font-size:15px;line-height:1.7;margin-top:6px;color:#2f0e03}
+.tv-scr .k{display:inline-block;margin-top:12px;font-size:12px;font-weight:700;border:1.5px solid #2a0b02;border-radius:999px;padding:1px 10px}
+.knobs{display:flex;gap:6px;margin-top:12px}
+.knobs button{flex:1 1 0;height:44px;border-radius:10px;border:1px solid rgba(241,230,210,.2);font-size:15px;font-weight:500;color:var(--ivory-dim);transition:background .15s}
+.knobs button:hover{background:rgba(241,230,210,.06)}
+.knobs button[aria-selected=true]{background:var(--ivory);color:var(--ink);border-color:var(--ivory);font-weight:700}
+.tv-note{font-size:14px;color:var(--ivory-dim);margin-top:14px}
 
-.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.work article{border:2px solid var(--line);background:#0f0b09}
-.thumb{aspect-ratio:16/9;position:relative;overflow:hidden;border-bottom:2px solid var(--line)}
-.thumb img{width:100%;height:100%;object-fit:cover}
-.ts{position:absolute;inset:0;padding:16px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,#1c140e,#0d0a08)}
-.ts .chips{display:flex;gap:6px;flex-wrap:wrap}
-.ts .chips i{font-style:normal;font-size:11px;border:2px solid var(--line);padding:2px 8px;color:var(--soft)}
-.ts .chips i.on{border-color:var(--gold);color:var(--gold)}
-.ts .bars{display:flex;flex-direction:column;gap:6px;width:55%}
-.ts .bars b{height:8px;background:#2a2019;position:relative}
-.ts .bars b::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:var(--v);background:repeating-linear-gradient(90deg,var(--gold) 0 8px,transparent 8px 10px)}
-.ts .t{font-weight:800;font-size:22px}
-.work .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px}
-.work h3{font-size:15px;font-weight:700}
-.work .meta span{font-family:var(--px);font-size:8px;color:var(--dim);white-space:nowrap}
-
-.contact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
-.contact h3{font-size:20px;font-weight:800}
-.contact p{color:var(--soft);font-size:15px;margin-top:6px}
-.num{font-family:var(--vt);font-size:34px;color:var(--gold);margin-top:14px;display:block;text-align:right}
-.big-wa{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;padding-inline:24px;background:var(--gold);color:#1b1208;font-weight:800;box-shadow:5px 5px 0 #000;transition:transform .1s,box-shadow .1s}
-.big-wa:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #000}
-.big-wa:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #000}
-.big-wa svg{width:22px;height:22px}
-.links{display:flex;flex-wrap:wrap;gap:18px;margin-top:22px;padding-top:16px;border-top:2px solid var(--line);font-size:13px;color:var(--dim)}
-.links a:hover{color:var(--gold)}
-
-.boot{position:fixed;inset:0;z-index:20;background:#000;display:grid;place-items:center;transition:opacity .3s steps(4),visibility 0s .4s}
-.boot.done{opacity:0;visibility:hidden}
-.boot p{font-family:var(--px);font-size:12px;color:var(--gold);direction:ltr}
-.boot p span{animation:blink .8s steps(2) infinite}
+/* contact: through the camera's viewfinder */
+.finder{margin-top:22px;position:relative;border-radius:18px;padding:30px 24px;background:#1d0f07;border:1px solid rgba(241,230,210,.12)}
+.finder .c{position:absolute;width:24px;height:24px;border-color:var(--orange-hi);border-style:solid;border-width:0}
+.finder .c1{top:12px;right:12px;border-top-width:3px;border-right-width:3px}
+.finder .c2{top:12px;left:12px;border-top-width:3px;border-left-width:3px}
+.finder .c3{bottom:12px;right:12px;border-bottom-width:3px;border-right-width:3px}
+.finder .c4{bottom:12px;left:12px;border-bottom-width:3px;border-left-width:3px}
+.finder h3{font-size:20px;font-weight:700}
+.finder p{color:var(--ivory-dim);margin-top:6px;line-height:1.7}
+.num{display:block;font-size:24px;font-weight:700;margin-top:16px;text-align:right}
+.go{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border-radius:999px;background:var(--orange);color:#fff;font-weight:700;font-size:16px;transition:background .2s}
+.go:hover{background:var(--orange-hi)}
+.go svg{width:22px;height:22px}
+.links{display:flex;gap:18px;margin-top:22px;font-size:14px;color:var(--ivory-dim)}
+.links a{text-underline-offset:4px}
+.links a:hover{color:var(--ivory);text-decoration:underline}
 
 @media (max-width:760px){
-  .title{bottom:96px}
-  .dock{gap:4px;padding:6px}
-  .dock button,.dock a{height:44px;padding-inline:12px;font-size:14px}
-  .dock .key{display:none}
-  .svc,.work{grid-template-columns:minmax(0,1fr)}
-  .contact{grid-template-columns:minmax(0,1fr)}
-  .hot .tag{display:none}
+  .panel{inset-block:auto 0;inset-inline:0;width:auto;height:58svh;border-right:0;border-top:1px solid rgba(241,230,210,.14);border-radius:20px 20px 0 0;transform:translateY(104%)}
+  .bar{padding-top:34px}
+  .intro,.pieces{width:100%}
+  .pieces button{flex:1;padding-inline:6px;flex-direction:column;gap:0;height:52px;border-radius:14px;line-height:1.25}
+  .pieces button small{font-size:12px}
+  .pieces .wa{flex:1 0 100%}
+  .swipe{display:block}
+  .intro .hint{display:none}
+  .p-body{padding-top:18px}
+  .p-body h2{font-size:22px}
 }
-@media (max-height:560px){.title{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<div class="boot" id="boot"><p>VIGIL STUDIO · LOADING<span>_</span></p></div>
-
 <div class="room" id="room">
-  <div class="stage" id="stage">
-    <img src="work/studio.webp" alt="استوديو Vigil">
-    <button class="hot" style="left:985px;top:405px" data-open="services" aria-label="الخدمات"><span class="dot"></span><span class="tag">الخدمات</span></button>
-    <button class="hot" style="left:360px;top:385px" data-open="work" aria-label="الأعمال"><span class="dot"></span><span class="tag">الأعمال</span></button>
-    <button class="hot" style="left:1150px;top:215px" data-open="contact" aria-label="تواصل"><span class="dot"></span><span class="tag">تواصل</span></button>
+  <div class="cam" id="cam">
+    <div class="stage" id="stage">
+      <img src="work/studio.webp" alt="طاولة مصمّم في استوديو فيجل بالرياض بالليل، عليها شاشة قديمة مضيئة ومطبوعات وكاميرا" draggable="false">
+      <div class="screen" aria-hidden="true"><b class="en">vigil</b></div>
+
+      <button class="hit" data-piece="work" style="left:262px;top:262px;width:200px;height:236px" aria-label="الشاشة: أعمالنا"></button>
+      <div class="pin" style="left:520px;top:252px">أعمالنا</div>
+      <button class="hit" data-piece="services" style="left:425px;top:455px;width:410px;height:190px" aria-label="المطبوعات: خدماتنا"></button>
+      <div class="pin" style="left:648px;top:476px">خدماتنا</div>
+      <button class="hit" data-piece="contact" style="left:925px;top:372px;width:140px;height:92px" aria-label="الكاميرا: تواصل"></button>
+      <div class="pin" style="left:995px;top:352px">تواصل</div>
+    </div>
   </div>
 </div>
 
-<header class="bar">
-  <a class="brand" href="./" aria-label="Vigil">
-    <svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#f4ece0" stroke-width="2.8" stroke-linecap="square"><path d="M8 8h6l10 28L34 8h6"/><path d="M14 8V5M34 8V5"/><path d="M19 22h-9M29 22h9"/></g><g fill="#f4ece0"><rect x="11.6" y="1.6" width="4.8" height="4.8"/><rect x="31.6" y="1.6" width="4.8" height="4.8"/><rect x="6.6" y="19.6" width="4.8" height="4.8"/><rect x="36.6" y="19.6" width="4.8" height="4.8"/></g><rect x="20.6" y="37.6" width="6.8" height="6.8" fill="#ffc861"/></svg>
-    <b>VIGIL</b>
-  </a>
-  <div class="bar-end">
-    <span class="clock en" id="clock" aria-label="توقيت الرياض">--:--</span>
-    <a class="chip en" href="en.html">EN</a>
+<div class="bar" id="bar">
+  <div class="intro">
+    <h1>استوديو فيجل · الرياض</h1>
+    <p class="hint">اضغط على أي قطعة على الطاولة.</p>
+    <p class="swipe">المس أي قطعة، أو اسحب عشان تشوف الطاولة كاملة.</p>
   </div>
-</header>
-
-<div class="title">
-  <div class="k en">RIYADH STUDIO</div>
-  <h1>استوديو Vigil</h1>
-  <p>إنتاج الفيديو، الهوية البصرية، المواقع والمنصات، وحلول الذكاء الاصطناعي.</p>
+  <div class="pieces">
+    <button data-piece="work">الشاشة <small>أعمالنا</small></button>
+    <button data-piece="services">المطبوعات <small>خدماتنا</small></button>
+    <button data-piece="contact">الكاميرا <small>تواصل</small></button>
+    <a class="wa" href="https://wa.me/966501444443" target="_blank" rel="noopener">كلّمنا واتساب</a>
+  </div>
 </div>
 
-<nav class="dock" aria-label="القائمة">
-  <button data-open="services"><span class="key en">01</span>الخدمات</button>
-  <button data-open="work"><span class="key en">02</span>الأعمال</button>
-  <button data-open="contact"><span class="key en">03</span>تواصل</button>
-  <a class="wa" href="https://wa.me/966501444443" target="_blank" rel="noopener">واتساب</a>
-</nav>
-
-<div class="scrim" id="scrim"></div>
-
-<section class="win" id="services" role="dialog" aria-modal="true" aria-labelledby="t-s" hidden>
-  <div class="win-h"><h2 id="t-s">الخدمات</h2><span class="en">SERVICES.EXE</span><button class="x" data-close aria-label="إغلاق">X</button></div>
-  <div class="win-b">
-    <div class="svc">
-      <div><span class="n en">01</span><h3>إنتاج الفيديو</h3><p>مونتاج وريلز وإعلانات لمنصات التواصل الاجتماعي.</p></div>
-      <div><span class="n en">02</span><h3>الهوية البصرية</h3><p>تصميم الشعار ودليل الهوية والمطبوعات وملف الشركة.</p></div>
-      <div><span class="n en">03</span><h3>المواقع والمنصات</h3><p>مواقع تعريفية وأنظمة داخلية للشركات.</p></div>
-      <div><span class="n en">04</span><h3>المساعد الذكي</h3><p>خدمة عملاء آلية عبر واتساب وإنستقرام والموقع.</p></div>
-      <div><span class="n en">05</span><h3>تجهيز التراخيص</h3><p>تجهيز ملفات وحدات الضيافة والسجل التجاري.</p><small>Vigil ليس جهة حكومية، ويتم التقديم من حساب العميل.</small></div>
-      <div><span class="n en">06</span><h3>دراسة الموقع</h3><p>مقارنة بين الأحياء وتقرير بالتوصية قبل الافتتاح.</p></div>
-    </div>
+<aside class="panel" id="panel" aria-hidden="true" aria-label="تفاصيل القطعة">
+  <div class="p-head">
+    <button class="back" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>رجوع للطاولة</button>
+    <span class="where" id="where"></span>
   </div>
-</section>
-
-<section class="win" id="work" role="dialog" aria-modal="true" aria-labelledby="t-w" hidden>
-  <div class="win-h"><h2 id="t-w">الأعمال</h2><span class="en">WORK.EXE</span><button class="x" data-close aria-label="إغلاق">X</button></div>
-  <div class="win-b">
-    <div class="work">
-      <article>
-        <div class="thumb"><div class="ts"><div class="chips"><i class="on">المسارات</i><i>الدورات</i><i>التقييم</i></div><div class="bars"><b style="--v:82%"></b><b style="--v:60%"></b><b style="--v:40%"></b></div><div class="t">نمو</div></div></div>
-        <div class="meta"><h3>منصة نمو للتدريب</h3><span class="en">PLATFORM</span></div>
-      </article>
-      <article>
-        <div class="thumb"><div class="ts"><div class="chips"><i>إجازة</i><i class="on">تعريف بالراتب</i><i>طلباتي</i></div><div class="bars"><b style="--v:100%"></b><b style="--v:70%"></b><b style="--v:35%"></b></div><div class="t">الخدمات الذاتية</div></div></div>
-        <div class="meta"><h3>نظام الخدمات الذاتية</h3><span class="en">HR SYSTEM</span></div>
-      </article>
-      <article>
-        <div class="thumb"><div class="ts"><div class="chips"><i class="on">البحث</i><i class="on">المراسلة</i><i>الحجز</i></div><div class="bars"><b style="--v:90%"></b><b style="--v:65%"></b><b style="--v:45%"></b></div><div class="t">وكيل مبيعات</div></div></div>
-        <div class="meta"><h3>سحابة الأعمال</h3><span class="en">AI AGENT</span></div>
-      </article>
-      <article>
-        <div class="thumb"><img src="work/instagram.webp" alt="محتوى إنستقرام لـ Vigil" loading="lazy"></div>
-        <div class="meta"><h3>محتوى إنستقرام</h3><span class="en">SOCIAL</span></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="win" id="contact" role="dialog" aria-modal="true" aria-labelledby="t-c" hidden>
-  <div class="win-h"><h2 id="t-c">تواصل</h2><span class="en">CONTACT.EXE</span><button class="x" data-close aria-label="إغلاق">X</button></div>
-  <div class="win-b">
-    <div class="contact">
-      <div>
-        <h3>طلب عرض سعر</h3>
-        <p>يسعدنا استقبال طلبك عبر واتساب، ويتم الرد خلال يوم عمل.</p>
-        <span class="num en">+966 50 144 4443</span>
+  <div class="p-body">
+    <section class="view" data-view="work">
+      <h2>أعمالنا</h2>
+      <p class="lede">نماذج من شغلنا. قلّب القنوات.</p>
+      <div class="tv">
+        <div class="tv-scr" id="tvscr" aria-live="polite"></div>
+        <div class="knobs" role="tablist" aria-label="القنوات" id="knobs"></div>
       </div>
-      <a class="big-wa" href="https://wa.me/966501444443" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2l-.4-.2z"/></svg>
-        تواصل عبر واتساب</a>
-    </div>
-    <div class="links"><a href="brand.html">دليل الهوية</a><a href="privacy.html">الخصوصية</a><a href="en.html">English</a><span class="en">© 2026 Vigil · Riyadh</span></div>
+      <p class="tv-note">أسماء الجهات محفوظة.</p>
+    </section>
+
+    <section class="view" data-view="services">
+      <h2>خدماتنا</h2>
+      <p class="lede">كل اللي يحتاجه مشروعك من مكان واحد.</p>
+      <ul class="sheet">
+        <li><h3>فيديو وريلز</h3><span class="tag">إنتاج</span><p>مونتاج وريلز، وإعلانات سناب وتيك توك وانستقرام بمقاس كل منصة.</p></li>
+        <li><h3>هوية بصرية</h3><span class="tag">تصميم</span><p>شعار بالعربي والإنجليزي، ألوان وخطوط، منيو ومطبوعات وبروفايل شركة.</p></li>
+        <li><h3>مواقع ومنصات</h3><span class="tag">ويب</span><p>مواقع تعريفية، وأنظمة داخلية للشركات.</p></li>
+        <li><h3>مساعد ذكي</h3><span class="tag">ذكاء اصطناعي</span><p>يرد على عملائك في الواتساب وانستقرام وموقعك على مدار الساعة.</p></li>
+        <li><h3>تجهيز التراخيص</h3><span class="tag">ملفات</span><p>ملف ترخيص وحدة الضيافة والسجل التجاري، ونمشي معك خطوة بخطوة.</p><p class="fine">فيجل ليس جهة حكومية، والتقديم يكون من حسابك.</p></li>
+        <li><h3>وين أفتح؟</h3><span class="tag">دراسة</span><p>نقارن لك بين الأحياء، ونسلّمك تقرير بتوصية واضحة.</p></li>
+      </ul>
+    </section>
+
+    <section class="view" data-view="contact">
+      <h2>تواصل</h2>
+      <p class="lede">علّمنا عن مشروعك، ونرد عليك خلال يوم عمل.</p>
+      <div class="finder">
+        <span class="c c1"></span><span class="c c2"></span><span class="c c3"></span><span class="c c4"></span>
+        <h3>الاستشارة الأولى مجانية</h3>
+        <p>أرسل لنا على الواتساب وش تحتاج، ونرسل لك عرض سعر واضح قبل ما نبدأ.</p>
+        <span class="num en">050 144 4443</span>
+        <a class="go" href="https://wa.me/966501444443" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2l-.4-.2z"/></svg>
+          كلّمنا على الواتساب</a>
+      </div>
+      <div class="links"><a href="brand.html">دليل الهوية</a><a href="privacy.html">الخصوصية</a><a href="en.html">English</a></div>
+    </section>
   </div>
-</section>
+</aside>
 
 <script>
 {
-  const room=document.getElementById('room'), stage=document.getElementById('stage');
-  const W=1835,H=770,FOCUS=760;
-  const hots=stage.querySelectorAll('.hot');
+  const W=1835,H=770;
+  const room=document.getElementById('room'), cam=document.getElementById('cam'), stage=document.getElementById('stage');
+  const panel=document.getElementById('panel'), back=document.getElementById('back'), where=document.getElementById('where');
+  const pins=[...stage.querySelectorAll('.pin')];
+  const PIECES={
+    work:{x:262,y:262,w:200,h:236,name:'الشاشة'},
+    services:{x:425,y:455,w:410,h:190,name:'المطبوعات'},
+    contact:{x:925,y:372,w:140,h:92,name:'الكاميرا'}
+  };
+  let s=1, y0=0, open=null, opener=null, savedX=0;
+
   const fit=()=>{
-    const vw=room.clientWidth, vh=room.clientHeight, s=Math.max(vw/W,vh/H);
-    let x=vw/2-FOCUS*s; x=Math.min(0,Math.max(vw-W*s,x));
-    const y=(vh-H*s)/2;
-    stage.style.transform=`translate(${x}px,${y}px) scale(${s})`;
-    hots.forEach(h=>h.style.scale=String(Math.min(2.6,Math.max(.8,1/s))));
+    const vw=room.clientWidth, vh=room.clientHeight;
+    s=Math.max(vw/W,vh/H);
+    y0=(vh-H*s)/2;
+    cam.style.width=(W*s)+'px';
+    stage.style.transform=`translate(0px,${y0}px) scale(${s})`;
+    pins.forEach(p=>p.style.scale=String(Math.max(1,1/s)));
+    if(open){zoomTo(open);return}
+    const focus=vw<760?385:720; // a phone opens on the glowing screen
+    room.scrollLeft=Math.max(0,Math.min(W*s-vw,focus*s-vw/2));
   };
+
+  const zoomTo=id=>{
+    const b=PIECES[id], vw=room.clientWidth, vh=room.clientHeight, narrow=vw<760;
+    const area=narrow?{x:0,y:0,w:vw,h:vh*.42}:{x:panel.offsetWidth,y:0,w:vw-panel.offsetWidth,h:vh};
+    const k=Math.min(3.2,Math.max(1.2,Math.min(area.w*.6/(b.w*s),area.h*.6/(b.h*s))));
+    const cx=(b.x+b.w/2)*s, cy=y0+(b.y+b.h/2)*s;
+    cam.style.transform=`translate(${area.x+area.w/2+room.scrollLeft-k*cx}px,${area.y+area.h/2-k*cy}px) scale(${k})`;
+  };
+
+  const show=(id,push=true)=>{
+    if(!PIECES[id]) return;
+    if(!open){opener=document.activeElement;savedX=room.scrollLeft}
+    open=id;
+    document.body.classList.add('zoomed'); room.classList.add('locked');
+    panel.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.dataset.view===id));
+    where.textContent=PIECES[id].name;
+    panel.classList.add('open'); panel.setAttribute('aria-hidden','false');
+    zoomTo(id);
+    if(push && location.hash!=='#'+id) history.pushState({p:id},'','#'+id);
+    setTimeout(()=>back.focus({preventScroll:true}),50);
+  };
+  const close=(fromPop=false)=>{
+    if(!open) return;
+    open=null;
+    cam.style.transform='';
+    panel.classList.remove('open'); panel.setAttribute('aria-hidden','true');
+    document.body.classList.remove('zoomed'); room.classList.remove('locked'); room.scrollLeft=savedX;
+    if(!fromPop && location.hash) history.pushState({},'',location.pathname+location.search);
+    if(opener && opener.focus) opener.focus({preventScroll:true});
+  };
+
+  document.addEventListener('click',e=>{const t=e.target.closest('[data-piece]'); if(t) show(t.dataset.piece)});
+  back.addEventListener('click',()=>close());
+  document.addEventListener('keydown',e=>{if(e.key==='Escape') close()});
+  window.addEventListener('popstate',()=>{const h=location.hash.slice(1); if(PIECES[h]) show(h,false); else close(true)});
+
+  // channels: the work, described without client names
+  const CH=[
+    {t:'منصة تدريب للموظفين',d:'منصة داخلية لشركة: مسارات تدريب ودورات، ومتابعة تقدّم كل موظف.',k:'منصة'},
+    {t:'نظام خدمات ذاتية للموارد البشرية',d:'الموظف يقدّم طلباته بنفسه ويتابعها، مثل الإجازات والتعريف بالراتب.',k:'نظام داخلي'},
+    {t:'وكيل مبيعات بالذكاء الاصطناعي',d:'لشركة خدمات أعمال: يدوّر الشركات المناسبة، ويكتب لكل وحدة رسالة على مقاسها، ويرد ويحجز استشارة.',k:'ذكاء اصطناعي'},
+    {t:'محتوى سوشيال بهوية الاستوديو',d:'منشورات انستقرام لكل خدمة، بنفس الهوية والألوان.',k:'محتوى'}
+  ];
+  const scr=document.getElementById('tvscr'), knobs=document.getElementById('knobs');
+  knobs.innerHTML=CH.map((c,i)=>`<button role="tab" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-ch="${i}" aria-label="قناة ${i+1}">${i+1}</button>`).join('');
+  const tune=i=>{
+    const c=CH[i];
+    const ch=document.createElement('div');ch.className='ch';ch.textContent='قناة '+(i+1)+' من '+CH.length;
+    const h=document.createElement('h3');h.textContent=c.t;
+    const p=document.createElement('p');p.textContent=c.d;
+    const k=document.createElement('span');k.className='k';k.textContent=c.k;
+    scr.replaceChildren(ch,h,p,k);
+    [...knobs.children].forEach(b=>{const on=+b.dataset.ch===i;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1});
+  };
+  knobs.addEventListener('click',e=>{const b=e.target.closest('[data-ch]'); if(b) tune(+b.dataset.ch)});
+  knobs.addEventListener('keydown',e=>{
+    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight') return;
+    e.preventDefault();
+    const cur=+knobs.querySelector('[aria-selected=true]').dataset.ch;
+    const n=(cur+(e.key==='ArrowLeft'?1:-1)+CH.length)%CH.length; tune(n); knobs.children[n].focus();
+  });
+  tune(0);
+
   const ro=new ResizeObserver(fit); ro.observe(room); fit();
-
-  const clock=document.getElementById('clock');
-  const tick=()=>{try{clock.textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Riyadh'})}catch(e){}};
-  tick(); setInterval(tick,10000);
-
-  const scrim=document.getElementById('scrim'), dockBtns=document.querySelectorAll('.dock [data-open]');
-  let open=null, last=null;
-  const hide=quick=>{
-    if(!open) return; const w=open; open=null;
-    w.classList.remove('show'); if(!quick) scrim.classList.remove('show');
-    setTimeout(()=>{ if(!w.classList.contains('show')) w.hidden=true },220);
-    dockBtns.forEach(b=>b.classList.remove('on'));
-    if(!quick && last) last.focus();
-  };
-  const show=id=>{
-    const w=document.getElementById(id); if(!w) return;
-    if(open===w) return; if(open) hide(true); else last=document.activeElement;
-    w.hidden=false;
-    requestAnimationFrame(()=>{w.classList.add('show');scrim.classList.add('show')});
-    dockBtns.forEach(b=>b.classList.toggle('on',b.dataset.open===id));
-    open=w; w.querySelector('[data-close]').focus();
-  };
-  document.addEventListener('click',e=>{
-    const o=e.target.closest('[data-open]'); if(o){show(o.dataset.open);return}
-    if(e.target.closest('[data-close]')||e.target===scrim) hide();
-  });
-  document.addEventListener('keydown',e=>{
-    if(e.key==='Escape') hide();
-    if(!open && ['1','2','3'].includes(e.key)) show(['services','work','contact'][+e.key-1]);
-  });
-
-  const boot=document.getElementById('boot'), done=()=>boot.classList.add('done');
-  window.addEventListener('load',()=>setTimeout(done,500)); setTimeout(done,3000);
+  const h0=location.hash.slice(1); if(PIECES[h0]) show(h0,false);
 }
 </script>
 </body>
