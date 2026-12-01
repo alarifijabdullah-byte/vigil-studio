@@ -130,7 +130,7 @@ h2 .thin{font-weight:300;color:var(--soft)}
 .sec-head p{max-width:40ch;color:var(--soft)}
 
 /* manifesto */
-.manifesto p{font-family:var(--head);font-weight:600;font-size:clamp(1.7rem,3.9vw,3.6rem);line-height:1.35;max-width:22ch;letter-spacing:-.005em}
+.manifesto p{font-family:var(--head);font-weight:700;font-size:clamp(2.4rem,6.5vw,6.2rem);line-height:1.15;max-width:14ch;letter-spacing:-.005em}
 .manifesto .mw{color:rgba(243,236,226,.13);transition:color .35s}
 .manifesto .mw.on{color:var(--ink)}
 .manifesto .mw.g.on{color:var(--gold2)}
@@ -139,7 +139,7 @@ h2 .thin{font-weight:300;color:var(--soft)}
 
 /* services bento */
 .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
-.card{--mx:50%;--my:50%;position:relative;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(243,236,226,.035),rgba(243,236,226,.01));padding:clamp(24px,2.6vw,38px);overflow:hidden;min-height:300px;display:flex;flex-direction:column;transition:transform .6s var(--ease),border-color .4s}
+.card{--mx:50%;--my:50%;position:relative;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(243,236,226,.035),rgba(243,236,226,.01));padding:clamp(24px,2.6vw,38px);overflow:hidden;min-height:220px;display:flex;flex-direction:column;transition:transform .6s var(--ease),border-color .4s}
 .card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(217,169,91,.13),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}
 .card:hover{transform:translateY(-6px);border-color:rgba(217,169,91,.35)}
 .card:hover::before{opacity:1}
@@ -293,8 +293,7 @@ footer{border-top:1px solid var(--line);padding-top:60px;overflow:hidden}
     <ul>
       <li><a href="#services">خدماتنا</a></li>
       <li><a href="#work">أعمالنا</a></li>
-      <li><a href="#process">كيف نشتغل</a></li>
-      <li><a href="#faq">أسئلة</a></li>
+      <li><a href="#contact">تواصل</a></li>
     </ul>
     <div class="nav-end">
       <a class="lang mono" href="en.html">EN</a>
@@ -314,11 +313,11 @@ footer{border-top:1px solid var(--line);padding-top:60px;overflow:hidden}
   </div>
   <div class="hero-inner wrap">
     <div class="eyebrow mono fade" style="transition-delay:.9s"><i></i>Vigil Studio — Riyadh</div>
-    <h1 id="h1">نسهر على مشروعك <span class="gold">لين يطلع بالشكل اللي يستاهله</span></h1>
+    <h1 id="h1">نسهر على <span class="gold">مشروعك</span></h1>
     <div class="hero-row">
-      <p class="hero-sub fade" style="transition-delay:1.5s">استوديو إنتاج وتصميم وتراخيص وذكاء اصطناعي في الرياض. فيديو يوقف السكرول، هوية تشبهك، ومساعد يرد على عملائك وأنت نايم.</p>
+      <p class="hero-sub fade" style="transition-delay:1.5s">فيديو، هوية، مواقع، وذكاء اصطناعي.</p>
       <div class="hero-cta fade" style="transition-delay:1.65s">
-        <a class="btn btn-gold" href="https://wa.me/966501444443?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B9%20Vigil" target="_blank" rel="noopener">ابدأ معنا مجانًا
+        <a class="btn btn-gold" href="https://wa.me/966501444443?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B9%20Vigil" target="_blank" rel="noopener">ابدأ معنا
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
         <a class="btn btn-ghost" href="#work">شوف أعمالنا</a>
       </div>
@@ -336,12 +335,8 @@ footer{border-top:1px solid var(--line);padding-top:60px;overflow:hidden}
 
 <section class="sec manifesto">
   <div class="wrap">
-    <div class="label mono"><i></i>01 — The watch</div>
-    <p id="mani">Vigil يعني |الساهر| اللي ما ينام. نسهر على تفاصيل مشروعك: الفيديو اللي يوقف السكرول، والهوية اللي تشبهك، والملف اللي يطلع |جاهز|، والمساعد اللي يرد عنك |وأنت نايم.|</p>
-    <div class="sig">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#7d7266" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8h6l10 28L34 8h6"/><path d="M14 8V5M34 8V5"/><path d="M19 22h-9M29 22h9"/></g><circle cx="24" cy="41" r="3.4" fill="#d9a95b"/></svg>
-      <span>استوديو واحد، من الفكرة إلى الإطلاق</span>
-    </div>
+    
+    <p id="mani">نسهر على |التفاصيل| عشان مشروعك يطلع |يلفت.|</p>
   </div>
 </section>
 
@@ -349,54 +344,46 @@ footer{border-top:1px solid var(--line);padding-top:60px;overflow:hidden}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="label mono"><i></i>02 — Services</div>
-        <h2>كل اللي يحتاجه مشروعك <span class="thin">تحت سقف واحد</span></h2>
+        
+        <h2>خدماتنا</h2>
       </div>
-      <p class="reveal">نرسل لك عرض سعر ثابت قبل ما نبدأ، والملفات وحقوق التصميم تصير ملكك بعد السداد.</p>
+      
     </div>
 
     <div class="bento">
       <article class="card c1 reveal">
-        <div class="num mono"><span>01 — Production</span></div>
+        <div class="num mono"><span>01</span></div>
         <div class="viz-wave" aria-hidden="true"><i style="animation-delay:0s"></i><i style="animation-delay:.15s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.1s"></i><i style="animation-delay:.45s"></i><i style="animation-delay:.25s"></i><i style="animation-delay:.05s"></i><i style="animation-delay:.35s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.5s"></i></div>
         <h3>فيديو <span>يوقف السكرول</span></h3>
-        <p>مونتاج وريلز مقصوصة على الإيقاع، وإعلانات سناب وتيك توك وانستقرام تشد من أول ثانية، بمقاس كل منصة.</p>
-        <div class="tags"><span>مونتاج وريلز</span><span>إعلانات فيديو</span><span>محتوى شهري</span></div>
       </article>
 
       <article class="card c2 reveal">
-        <div class="num mono"><span>02 — Identity</span><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg></span></div>
+        <div class="num mono"><span>02</span><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg></span></div>
         <h3>هوية <span>تشبهك</span></h3>
-        <p>شعار بالعربي والإنجليزي، وألوان وخطوط ودليل هوية، ومنيو ومطبوعات وبروفايل شركة، كلها بنفس الروح.</p>
-        <div class="tags"><span>الشعار والهوية</span><span>منيو رقمي</span><span>بروفايل الشركة</span></div>
       </article>
 
       <article class="card c3 reveal">
-        <div class="num mono"><span>03 — Licensing</span><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13l2 2 4-4"/></svg></span></div>
+        <div class="num mono"><span>03</span><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13l2 2 4-4"/></svg></span></div>
         <h3>ملف ترخيصك <span>جاهز</span></h3>
-        <p>نجهّز ملف ترخيص وحدة الضيافة والسجل التجاري ونراجعه معك، وتقدّم من حسابك ونمشي معك خطوة بخطوة.</p>
-        <p class="note">Vigil يجهّز الملفات ويرشدك، وليس جهة حكومية. القرار والرسوم للجهة المختصة.</p>
+        <p>نجهّز ملف الضيافة والسجل التجاري.</p>
+        <p class="note">لسنا جهة حكومية، والتقديم من حسابك.</p>
       </article>
 
       <article class="card c4 reveal">
-        <div class="num mono"><span>04 — Web</span><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span></div>
+        <div class="num mono"><span>04</span><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span></div>
         <h3>مواقع <span>ومنصات</span></h3>
-        <p>مواقع فيها حركة وتفاصيل بمستوى عالمي، ومنصات داخلية للشركات: تدريب، وخدمات ذاتية، ولوحات متابعة.</p>
-        <div class="tags"><span>مواقع تعريفية</span><span>منصات داخلية</span></div>
       </article>
 
       <article class="card c5 reveal">
-        <div class="num mono"><span>05 — Location study</span><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span></div>
+        <div class="num mono"><span>05</span><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span></div>
         <h3>وين <span>أفتح؟</span></h3>
-        <p>نقارن بين حيين إلى أربعة أحياء: المنافسين وتقييماتهم، والإيجار، ونقطة التعادل. وتستلم تقرير PDF بتوصية واضحة.</p>
       </article>
 
       <article class="card c6 reveal">
-        <div class="num mono"><span>06 — AI</span></div>
+        <div class="num mono"><span>06</span></div>
         <div>
           <h3>مساعد <span>ما ينام</span></h3>
-          <p>مساعد ذكي مبني على Claude يرد على عملائك بلهجتهم في الواتساب وانستقرام وموقعك على مدار الساعة، ويحوّل لك اللي يحتاجك. ونبني وكلاء مبيعات يدورون العملاء ويكتبون لهم ويحجزون المواعيد.</p>
-          <div class="tags"><span>WhatsApp</span><span>Instagram</span><span>Web chat</span><span>وكيل مبيعات</span></div>
+          <p>يرد على عملائك ٢٤ ساعة بلهجتهم.</p>
         </div>
         <div class="chat" aria-hidden="true">
           <div class="me">عندكم موعد بكرة العصر؟</div>
@@ -412,8 +399,8 @@ footer{border-top:1px solid var(--line);padding-top:60px;overflow:hidden}
   <div class="work-pin">
     <div class="wrap work-head">
       <div>
-        <div class="label mono"><i></i>03 — Selected work</div>
-        <h2>من <span class="thin">شغلنا</span></h2>
+        
+        <h2>أعمالنا</h2>
       </div>
       <div class="work-count mono"><b id="wc">01</b> / 07</div>
     </div>
@@ -421,12 +408,10 @@ footer{border-top:1px solid var(--line);padding-top:60px;overflow:hidden}
       <article class="proj">
         <div class="shot"><img src="work/studio-night.webp" alt="مشهد الاستوديو الليلي ثلاثي الأبعاد لهوية Vigil" loading="lazy"></div>
         <div class="meta"><h3>الاستوديو الليلي</h3><span class="mono">3D · Motion</span></div>
-        <p>مشهد ثلاثي الأبعاد حي لهوية Vigil، بإضاءة ليلية وساعة تمشي بتوقيت الرياض.</p>
       </article>
       <article class="proj">
         <div class="shot"><img src="work/nabeeh-brand.webp" alt="دليل هوية نبيه" loading="lazy"></div>
         <div class="meta"><h3>هوية نبيه</h3><span class="mono">Brand</span></div>
-        <p>شعار وألوان ودليل هوية كامل لمساعد ذكي بالعربي.</p>
       </article>
       <article class="proj">
         <div class="shot">
@@ -437,7 +422,6 @@ footer{border-top:1px solid var(--line);padding-top:60px;overflow:hidden}
           </div>
         </div>
         <div class="meta"><h3>منصة نمو</h3><span class="mono">Platform</span></div>
-        <p>منصة تدريب وتطوير للموظفين: مسارات ودورات ومتابعة التقدم.</p>
       </article>
       <article class="proj">
         <div class="shot">
@@ -448,7 +432,6 @@ footer{border-top:1px solid var(--line);padding-top:60px;overflow:hidden}
           </div>
         </div>
         <div class="meta"><h3>نظام الخدمات الذاتية</h3><span class="mono">HR · Platform</span></div>
-        <p>نظام موارد بشرية يقدّم فيه الموظف طلباته ويتابعها بنفسه.</p>
       </article>
       <article class="proj">
         <div class="shot">
@@ -459,75 +442,24 @@ footer{border-top:1px solid var(--line);padding-top:60px;overflow:hidden}
           </div>
         </div>
         <div class="meta"><h3>سحابة الأعمال</h3><span class="mono">AI · Sales agent</span></div>
-        <p>منصة تدوّر الشركات وتكتب لكل وحدة رسالة على مقاسها، وترد وتحجز استشارات مجانية.</p>
       </article>
       <article class="proj">
         <div class="shot"><img src="work/study.webp" alt="تقرير دراسة موقع لمحل خضار وفواكه" loading="lazy"></div>
         <div class="meta"><h3>وين أفتح محل خضار؟</h3><span class="mono">Location study</span></div>
-        <p>دراسة مقارنة لثلاثة أحياء في غرب الرياض بتوصية واضحة.</p>
       </article>
       <article class="proj">
         <div class="shot"><img src="work/instagram.webp" alt="منشورات انستقرام لـ Vigil" loading="lazy"></div>
         <div class="meta"><h3>محتوى انستقرام</h3><span class="mono">Social</span></div>
-        <p>منشورات بهوية Vigil لكل خدمة، بأسلوب البكسل والنيون.</p>
       </article>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="process">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <div class="label mono"><i></i>04 — Process</div>
-        <h2>كيف <span class="thin">نشتغل</span></h2>
-      </div>
-      <p class="reveal">نشتغل معك عن قرب أو عن بُعد، من الرياض أو من أي مدينة.</p>
-    </div>
-    <div class="steps" id="steps">
-      <div class="bar"><i></i></div>
-      <div class="step reveal"><div class="n">01</div><h3>نسمعك</h3><p>تكتب لنا عن مشروعك، ونرد عليك خلال يوم عمل باستشارة مجانية.</p></div>
-      <div class="step reveal"><div class="n">02</div><h3>نعرض</h3><p>عرض سعر ثابت وواضح قبل البدء، بدون مفاجآت.</p></div>
-      <div class="step reveal"><div class="n">03</div><h3>ننفّذ</h3><p>نصف المبلغ عند البداية، وتشوف الشغل أول بأول وتعطينا ملاحظاتك.</p></div>
-      <div class="step reveal"><div class="n">04</div><h3>نسلّم</h3><p>النصف الثاني عند التسليم، وكل الملفات وحقوق التصميم تصير لك.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" style="padding-top:0">
-  <div class="wrap">
-    <div class="offer reveal">
-      <div>
-        <div class="label mono"><i></i>05 — Begin free</div>
-        <h2>ثلاث خدمات <span class="thin">مجانية</span></h2>
-        <p>تشوف فيها شغلنا وتعرف وضع مشروعك قبل ما تقرر. وما فيه أي التزام بعدها.</p>
-        <a class="btn btn-gold" href="https://wa.me/966501444443?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9" target="_blank" rel="noopener">اختر خدمتك المجانية
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
-      </div>
-      <div class="big3" aria-hidden="true">3</div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="faq" style="padding-top:0">
-  <div class="wrap">
-    <div class="label mono"><i></i>06 — FAQ</div>
-    <h2 style="margin-bottom:40px">أسئلة <span class="thin">شائعة</span></h2>
-    <div class="faq">
-      <details><summary>وش الفرق بين الخدمة المجانية والكاملة؟<span class="pl"></span></summary><p class="ans">المجانية نسخة مختصرة تعطيك فكرة واضحة عن شغلنا وعن وضع مشروعك. والكاملة تنفيذ شامل: تقرير كامل، أو هوية كاملة، أو تقديم الترخيص ومتابعته، أو إطلاق المساعد. وما فيه أي التزام بعد المجانية.</p></details>
-      <details><summary>هل تقدّمون طلب ترخيص الضيافة عنّي؟<span class="pl"></span></summary><p class="ans">نجهّز لك الملف كامل ونراجعه معك حسب لائحة وحدة الضيافة الخاصة، والتقديم يكون من حسابك في منصة وزارة السياحة، ونبقى معك خطوة بخطوة حتى يصدر القرار. القرار للوزارة، والرسوم الحكومية تُسدَّد لها.</p></details>
-      <details><summary>الشعار والملفات تصير ملكي؟<span class="pl"></span></summary><p class="ans">نعم. بعد إتمام السداد تنتقل لك كل الملفات وحقوق التصميم.</p></details>
-      <details><summary>تشتغلون مع عملاء من مدن أو دول ثانية؟<span class="pl"></span></summary><p class="ans">نعم. نشتغل عن بُعد: ترسل لنا على الواتساب، ونسلّمك الشغل جاهز.</p></details>
-      <details><summary>كيف الدفع؟<span class="pl"></span></summary><p class="ans">نرسل لك عرض سعر ثابت قبل البدء. نصف المبلغ عند البداية، والنصف الثاني عند التسليم، بالتحويل البنكي أو مدى.</p></details>
     </div>
   </div>
 </section>
 
 <section class="cta" id="contact">
   <div class="wrap">
-    <div class="label mono" style="justify-content:center"><i></i>07 — Contact<i></i></div>
+    
     <h2 class="reveal">جاهز <span class="thin">تبدأ؟</span></h2>
-    <p class="reveal">اكتب لنا عن مشروعك على الواتساب، ونرد عليك خلال يوم عمل باستشارة مجانية.</p>
+    <p class="reveal">الاستشارة الأولى مجانية.</p>
     <a class="btn btn-gold reveal" href="https://wa.me/966501444443?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B9%20Vigil" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2l-.4-.2z"/></svg>
       تكلّم معنا على الواتساب</a>
@@ -623,7 +555,7 @@ footer{border-top:1px solid var(--line);padding-top:60px;overflow:hidden}
   }
   sizeWork(); window.addEventListener('resize',sizeWork); window.addEventListener('load',sizeWork);
 
-  var nav=$('#nav'), wa=$('#wa'), giant=$('#giant'), steps=$('#steps'), bar=steps.querySelector('.bar i'), stepEls=steps.querySelectorAll('.step'), media=document.querySelector('.hero-media');
+  var nav=$('#nav'), wa=$('#wa'), giant=$('#giant'), media=document.querySelector('.hero-media');
   function frame(){
     var y=window.scrollY, vh=window.innerHeight;
     nav.classList.toggle('scrolled', y>30);
@@ -646,12 +578,6 @@ footer{border-top:1px solid var(--line);padding-top:60px;overflow:hidden}
     var wp=Math.min(1,Math.max(0,-wr.top/(wr.height-vh||1)));
     rail.style.transform='translate3d('+(wp*dist)+'px,0,0)';
     wc.textContent=('0'+(Math.min(projs.length,Math.round(wp*(projs.length-1))+1))).slice(-2);
-
-    // steps
-    var sr=steps.getBoundingClientRect();
-    var sp=Math.min(1,Math.max(0,(vh*.75-sr.top)/(sr.height)));
-    bar.style.setProperty('--p',sp);
-    stepEls.forEach(function(s,k){ s.classList.toggle('lit', sp >= k/stepEls.length + .02); });
 
     // giant footer
     var gr=giant.getBoundingClientRect();
