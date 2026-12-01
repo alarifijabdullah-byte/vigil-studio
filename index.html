@@ -11,7 +11,9 @@
 <link rel="icon" href="assets/vigil-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Grenze+Gotisch:wght@800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@800&text=vigil&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="work/studio.webp" fetchpriority="high">
 <style>
 /*
 VOICE: a designer's desk in Riyadh at night; short Saudi lines
@@ -21,6 +23,8 @@ COLOUR: screen orange #e73d00, paper ivory #f1e6d2, desk brown #2a1409
 TYPE: IBM Plex Sans Arabic; the screen word in the Vigil wordmark face
 */
 :root{
+  color-scheme:dark;
+  --btn:#c23200;--btn-hi:#a82b00;
   --orange:#e73d00;--orange-hi:#ff5a1a;--ivory:#f1e6d2;--ivory-dim:#cdbda2;
   --brown:#2a1409;--night:#140b07;--ink:#1d0e06;
   --ar:"IBM Plex Sans Arabic",system-ui,sans-serif;--mark:"Grenze Gotisch",serif;
@@ -31,6 +35,7 @@ html,body{height:100%;overflow:hidden;background:var(--night);color:var(--ivory)
 ::selection{background:var(--orange);color:#fff}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:rgba(231,61,0,.18)}
 :focus-visible{outline:3px solid var(--orange-hi);outline-offset:3px;border-radius:8px}
 .en{direction:ltr;unicode-bidi:isolate}
 
@@ -38,7 +43,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .room{position:fixed;inset:0;overflow-x:auto;overflow-y:hidden;direction:ltr;scrollbar-width:none;overscroll-behavior:contain}
 .room::-webkit-scrollbar{display:none}
 .room.locked{overflow:hidden}
-.cam{position:relative;height:100%;transform-origin:0 0;transition:transform .45s var(--ease)}
+.cam{position:relative;height:100%;transform-origin:0 0;will-change:transform}
 .stage{position:absolute;left:0;top:0;width:1835px;height:770px;transform-origin:0 0}
 .stage>img{width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
 
@@ -46,7 +51,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .screen{position:absolute;left:0;top:0;width:140px;height:166px;transform-origin:0 0;pointer-events:none;display:grid;place-items:center;
   transform:matrix3d(0.646071,-0.229998,0,-0.000427,-0.031726,0.756987,0,-0.000156,0,0,1,0,299.730011,322.429993,0,1)}
 .screen b{font-family:var(--mark);font-weight:800;font-size:74px;line-height:1;color:#2b0c02;opacity:.92;
-  text-shadow:0 0 6px rgba(255,120,40,.35);filter:blur(.25px)}
+  filter:blur(.25px)}
 
 /* hit areas cover the real object; the label sits beside it, never on the screen */
 .hit{position:absolute;border-radius:18px;transition:box-shadow .2s,background .2s}
@@ -56,6 +61,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pin::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange)}
 .hit:hover+.pin,.hit:focus-visible+.pin{background:#fff}
 .zoomed .pin{opacity:0;transition:opacity .15s}
+.zoomed .hit{pointer-events:none;background:none!important;box-shadow:none!important}
 
 /* bottom bar */
 .bar{position:fixed;z-index:5;inset-inline:0;bottom:0;padding:44px clamp(16px,3vw,32px) max(16px,env(safe-area-inset-bottom));
@@ -66,8 +72,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pieces{display:flex;gap:8px;flex-wrap:wrap}
 .pieces button,.pieces a{height:44px;padding-inline:16px;border-radius:999px;border:1px solid rgba(241,230,210,.28);font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:6px;transition:background .2s,border-color .2s}
 .pieces button:hover{border-color:var(--orange-hi);background:rgba(255,90,26,.08)}
-.pieces .wa{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
-.pieces .wa:hover{background:var(--orange-hi)}
+.pieces .wa{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:700}
+.pieces .wa:hover{background:var(--btn-hi);border-color:var(--btn-hi)}
 .swipe{display:none}
 
 /* panel */
@@ -79,7 +85,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .back:hover{background:#fff}
 .back svg{width:18px;height:18px}
 .p-head .where{font-size:14px;color:var(--ivory-dim)}
-.p-body{overflow:auto;padding:24px 22px 32px;flex:1;scrollbar-color:#5a3a26 transparent}
+.p-body{overflow:auto;overscroll-behavior:contain;padding:24px 22px 32px;flex:1;scrollbar-color:#5a3a26 transparent}
 .p-body h2{font-size:26px;font-weight:700;line-height:1.3;text-wrap:balance}
 .p-body .lede{color:var(--ivory-dim);margin-top:4px;font-size:16px;line-height:1.7}
 .view{display:none}.view.on{display:block}
@@ -95,8 +101,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* work: channels on the old screen */
 .tv{margin-top:22px;background:#1d0f07;border:1px solid rgba(241,230,210,.12);border-radius:18px;padding:14px}
-.tv-scr{position:relative;border-radius:22px/26px;overflow:hidden;background:radial-gradient(120% 100% at 40% 35%,#ff6a22,#e73d00 60%,#a82800);color:#2a0b02;padding:22px 22px 24px;min-height:196px;box-shadow:inset 0 0 22px rgba(60,10,0,.5)}
-.tv-scr::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,rgba(40,6,0,.13) 0 1px,transparent 1px 3px);pointer-events:none}
+.tv-scr{position:relative;border-radius:22px/26px;overflow:hidden;background:radial-gradient(120% 100% at 40% 35%,#ff6a22,#e73d00 60%,#a82800);color:#2a0b02;padding:22px 22px 24px;min-height:196px}
 .tv-scr .ch{font-size:13px;font-weight:700;color:#4a1404}
 .tv-scr h3{font-size:21px;font-weight:700;margin-top:6px;line-height:1.35}
 .tv-scr p{font-size:15px;line-height:1.7;margin-top:6px;color:#2f0e03}
@@ -117,8 +122,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .finder h3{font-size:20px;font-weight:700}
 .finder p{color:var(--ivory-dim);margin-top:6px;line-height:1.7}
 .num{display:block;font-size:24px;font-weight:700;margin-top:16px;text-align:right}
-.go{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border-radius:999px;background:var(--orange);color:#fff;font-weight:700;font-size:16px;transition:background .2s}
-.go:hover{background:var(--orange-hi)}
+.go{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border-radius:999px;background:var(--btn);color:#fff;font-weight:700;font-size:16px;transition:background .2s}
+.go:hover{background:var(--btn-hi)}
 .go svg{width:22px;height:22px}
 .links{display:flex;gap:18px;margin-top:22px;font-size:14px;color:var(--ivory-dim)}
 .links a{text-underline-offset:4px}
@@ -143,10 +148,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <div class="room" id="room">
   <div class="cam" id="cam">
     <div class="stage" id="stage">
-      <img src="work/studio.webp" alt="طاولة مصمّم في استوديو فيجل بالرياض بالليل، عليها شاشة قديمة مضيئة ومطبوعات وكاميرا" draggable="false">
-      <div class="screen" aria-hidden="true"><b class="en">vigil</b></div>
+      <img src="work/studio.webp" width="1835" height="770" fetchpriority="high" alt="طاولة مصمّم في استوديو فيجل بالرياض بالليل، عليها شاشة قديمة مضيئة ومطبوعات وكاميرا" draggable="false">
+      <div class="screen" aria-hidden="true"><b class="en" translate="no">vigil</b></div>
 
-      <button class="hit" data-piece="work" style="left:262px;top:262px;width:200px;height:236px" aria-label="الشاشة: أعمالنا"></button>
+      <button class="hit" data-piece="work" style="left:168px;top:248px;width:318px;height:292px" aria-label="الشاشة: أعمالنا"></button>
       <div class="pin" style="left:478px;top:248px">أعمالنا</div>
       <button class="hit" data-piece="services" style="left:425px;top:455px;width:410px;height:190px" aria-label="المطبوعات: خدماتنا"></button>
       <div class="pin" style="left:648px;top:476px">خدماتنا</div>
@@ -158,7 +163,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <div class="bar" id="bar">
   <div class="intro">
-    <h1>استوديو فيجل · الرياض</h1>
+    <h1>استوديو <span translate="no">فيجل</span> · الرياض</h1>
     <p class="hint">اضغط على أي قطعة على الطاولة.</p>
     <p class="swipe">المس أي قطعة، أو اسحب عشان تشوف الطاولة كاملة.</p>
   </div>
@@ -216,6 +221,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   </div>
 </aside>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script>
 {
   const W=1835,H=770;
@@ -223,11 +229,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   const panel=document.getElementById('panel'), back=document.getElementById('back'), where=document.getElementById('where');
   const pins=[...stage.querySelectorAll('.pin')];
   const PIECES={
-    work:{x:262,y:262,w:200,h:236,name:'الشاشة'},
+    work:{x:168,y:248,w:318,h:292,name:'الشاشة'},
     services:{x:425,y:455,w:410,h:190,name:'المطبوعات'},
     contact:{x:925,y:372,w:140,h:92,name:'الكاميرا'}
   };
   let s=1, y0=0, open=null, opener=null, savedX=0;
+  const G=window.gsap, reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  if(G) G.set(cam,{transformOrigin:'0 0'});
+  // camera move: GSAP when present (interruptible), plain transform otherwise
+  const move=v=>{
+    if(G){G.to(cam,{...v,duration:reduce.matches?0:.5,ease:'power3.out',overwrite:'auto'});return}
+    cam.style.transform=(v.scale===1&&!v.x&&!v.y)?'':`translate(${v.x}px,${v.y}px) scale(${v.scale})`;
+  };
 
   const fit=()=>{
     const vw=room.clientWidth, vh=room.clientHeight;
@@ -236,12 +249,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     cam.style.width=(W*s)+'px';
     stage.style.transform=`translate(0px,${y0}px) scale(${s})`;
     pins.forEach(p=>p.style.scale=String(Math.max(1,1/s)));
-    if(open){zoomTo(open);return}
+    if(open){zoomTo(open,true);return}
     const focus=vw/vh<1.25?385:720; // portrait screens open on the glowing screen
     room.scrollLeft=Math.max(0,Math.min(W*s-vw,focus*s-vw/2));
   };
 
-  const zoomTo=id=>{
+  const zoomTo=(id,instant)=>{
     const b=PIECES[id], vw=room.clientWidth, vh=room.clientHeight, narrow=vw<760;
     const area=narrow?{x:0,y:0,w:vw,h:vh*.42}:{x:panel.offsetWidth,y:0,w:vw-panel.offsetWidth,h:vh};
     const k=Math.min(3.2,Math.max(1.2,Math.min(area.w*.6/(b.w*s),area.h*.6/(b.h*s))));
@@ -250,7 +263,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     // keep the photo covering the whole viewport: no empty edges after zooming
     const tx=clamp(area.x+area.w/2+sl-k*cx, vw+sl-k*W*s, sl);
     const ty=clamp(area.y+area.h/2-k*cy, vh-k*(y0+H*s), -k*y0);
-    cam.style.transform=`translate(${tx}px,${ty}px) scale(${k})`;
+    if(instant&&G){G.set(cam,{x:tx,y:ty,scale:k});return}
+    move({x:tx,y:ty,scale:k});
   };
 
   const show=(id,push=true)=>{
@@ -268,7 +282,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   const close=(fromPop=false)=>{
     if(!open) return;
     open=null;
-    cam.style.transform='';
+    move({x:0,y:0,scale:1});
     panel.classList.remove('open'); panel.setAttribute('aria-hidden','true');
     document.body.classList.remove('zoomed'); room.classList.remove('locked'); room.scrollLeft=savedX;
     if(!fromPop && location.hash) history.pushState({},'',location.pathname+location.search);
@@ -296,6 +310,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     const p=document.createElement('p');p.textContent=c.d;
     const k=document.createElement('span');k.className='k';k.textContent=c.k;
     scr.replaceChildren(ch,h,p,k);
+    if(G&&!reduce.matches) G.fromTo(scr.children,{autoAlpha:0,y:6},{autoAlpha:1,y:0,duration:.28,stagger:.04,ease:'power2.out'});
     [...knobs.children].forEach(b=>{const on=+b.dataset.ch===i;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1});
   };
   knobs.addEventListener('click',e=>{const b=e.target.closest('[data-ch]'); if(b) tune(+b.dataset.ch)});
