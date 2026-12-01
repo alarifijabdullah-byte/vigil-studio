@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vigil · استوديو في الرياض</title>
+<meta name="description" content="فيجل استوديو في الرياض: فيديو وريلز، هوية بصرية، مواقع ومنصات، مساعد ذكي، تجهيز ملفات التراخيص، ودراسة مواقع.">
+<meta property="og:title" content="Vigil · نسهر على مشروعك">
+<meta property="og:image" content="share.jpg">
+<meta name="theme-color" content="#0b0807">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;800&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@800&text=vigilV&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="studio.webp" fetchpriority="high">
+<style>
+/*
+VOICE: a night studio in Riyadh; short Saudi lines, confident
+IDEA: you walk in at night, a lamp finds the desk, the camera dives into the glowing screen and the screen plays our channels
+PICTURE: the studio photo lit by a cursor-led lamp; the CRT screen becomes the page
+COLOUR: night #0b0807, CRT orange #ff4d00, paper ivory #f1e6d2
+TYPE: Alexandria for Arabic display, IBM Plex Sans Arabic for text, Grenze Gotisch for the vigil word
+*/
+:root{
+  color-scheme:dark;
+  --night:#0b0807;--night2:#15100c;--orange:#ff4d00;--orange-d:#c23200;--ivory:#f1e6d2;--dim:#b9aa92;--ink:#1d0e06;
+  --display:"Alexandria",sans-serif;--text:"IBM Plex Sans Arabic",system-ui,sans-serif;--mark:"Grenze Gotisch",serif;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--night);color:var(--ivory);font:17px/1.7 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--orange);color:#fff}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(255,77,0,.2)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:4px;border-radius:6px}
+.en{direction:ltr;unicode-bidi:isolate}
+.skip{position:fixed;top:-60px;right:16px;z-index:100;background:var(--ivory);color:var(--ink);padding:10px 16px;border-radius:8px;font-weight:500}
+.skip:focus{top:16px}
+
+/* nav */
+.nav{position:fixed;inset-inline:0;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px var(--pad);color:var(--ivory);transition:color .3s}
+.nav.ink{color:var(--ink)}
+.brand{display:flex;align-items:center;gap:10px;direction:ltr}
+.brand svg{width:30px;height:30px}
+.brand b{font-family:var(--mark);font-size:30px;line-height:1}
+.nav ul{display:flex;gap:30px;list-style:none;font-size:15px}
+.nav ul a{position:relative;padding-block:10px}
+.nav ul a::after{content:"";position:absolute;inset-inline:0;bottom:4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.nav ul a:hover::after{transform:scaleX(1)}
+.nav .wa{border:1px solid currentColor;border-radius:999px;padding:9px 18px;font-size:15px;transition:background .25s,color .25s}
+.nav .wa:hover{background:var(--ivory);color:var(--ink)}
+.nav.ink .wa:hover{background:var(--ink);color:var(--ivory)}
+
+/* ---------- 1. hero: the lamp finds the desk ---------- */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;isolation:isolate}
+.stage{position:absolute;left:0;top:0;width:1835px;height:770px;transform-origin:0 0;will-change:transform}
+.stage img{width:100%;height:100%;display:block;user-select:none}
+.dark{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(circle at var(--x,60%) var(--y,45%),rgba(11,8,7,0) 0,rgba(11,8,7,.08) 9vmax,rgba(11,8,7,.84) 30vmax,rgba(11,8,7,.94) 60vmax)}
+.hero-copy{position:absolute;z-index:2;inset-inline:var(--pad);bottom:clamp(28px,7vh,80px);display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;pointer-events:none}
+.hero-copy>*{pointer-events:auto}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(44px,8.6vw,132px);line-height:1;letter-spacing:-.01em}
+.hero h1 .l{display:block;overflow:hidden;padding-block:.06em}
+.hero h1 .l>span{display:inline-block}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero-side{max-width:34ch;font-size:clamp(15px,1.25vw,18px);color:var(--dim)}
+.hero-side .cta{margin-top:18px}
+.hint{position:absolute;z-index:2;top:50%;inset-inline-start:var(--pad);transform:translateY(-50%);font-size:13px;color:var(--dim);display:flex;align-items:center;gap:10px;opacity:.85}
+.hint i{width:28px;height:28px;border-radius:50%;border:1px solid rgba(241,230,210,.4);display:grid;place-items:center}
+.hint i::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange)}
+
+.cta{display:inline-flex;align-items:center;gap:12px;height:56px;padding-inline:26px;border-radius:999px;background:var(--orange-d);color:#fff;font-weight:500;font-size:16px;will-change:transform;transition:background .25s}
+.cta:hover{background:#a82b00}
+.cta svg{width:20px;height:20px}
+
+/* ---------- 2. dive into the screen + 3. channels ---------- */
+.dive{position:relative;height:100svh;overflow:hidden;background:var(--night)}
+.dive .stage{z-index:0}
+.screen{position:absolute;inset:0;z-index:2;background:radial-gradient(120% 90% at 50% 45%,#ff6a1f,#ff4d00 45%,#c23200 100%);color:var(--ink);opacity:0;display:grid;place-items:center;overflow:hidden}
+.screen::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,rgba(60,10,0,.12) 0 2px,transparent 2px 4px);pointer-events:none;z-index:3}
+.screen::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 18vmin rgba(60,10,0,.55);pointer-events:none;z-index:3}
+.noise{position:absolute;inset:0;z-index:4;opacity:0;pointer-events:none;width:100%;height:100%;mix-blend-mode:multiply}
+.word{position:absolute;z-index:2;font-family:var(--mark);font-size:clamp(90px,26vw,380px);line-height:1;color:var(--ink);direction:ltr}
+.ch{position:absolute;z-index:2;inset:0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:4vw;padding:0 var(--pad);opacity:0;visibility:hidden}
+.ch .osd{position:absolute;top:96px;inset-inline-start:var(--pad);font-family:var(--display);font-weight:500;font-size:clamp(14px,1.2vw,18px);display:flex;gap:14px;align-items:center}
+.ch .osd b{background:var(--ink);color:var(--orange);padding:2px 10px;border-radius:4px;font-weight:800}
+.ch h2{font-family:var(--display);font-weight:800;font-size:clamp(46px,8vw,128px);line-height:1;letter-spacing:-.015em}
+.ch p{font-size:clamp(17px,1.5vw,22px);margin-top:20px;max-width:30ch;color:#3a1205;font-weight:500}
+.ch .fine{font-size:15px;margin-top:12px;color:#4a1a08;font-weight:400}
+.ch .ask{display:inline-flex;align-items:center;gap:10px;margin-top:28px;height:52px;padding-inline:22px;border-radius:999px;background:var(--ink);color:var(--ivory);font-weight:500;transition:transform .25s}
+.ch .ask:hover{transform:translateY(-2px)}
+.ch svg.art{width:min(34vw,420px);height:auto;justify-self:center;overflow:visible}
+.art *{fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.art .f{fill:var(--ink);stroke:none}
+.dial{position:absolute;z-index:5;bottom:28px;inset-inline:var(--pad);display:flex;gap:8px;justify-content:center}
+.dial span{width:34px;height:4px;border-radius:2px;background:rgba(29,14,6,.25);overflow:hidden;position:relative}
+.dial span i{position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:right}
+
+/* ---------- 4. work: live product UIs ---------- */
+.work{background:var(--night);padding:clamp(90px,14vh,160px) 0}
+.head{padding:0 var(--pad);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
+.head h2{font-family:var(--display);font-weight:800;font-size:clamp(40px,6vw,92px);line-height:1.05;max-width:12ch}
+.head h2 em{font-style:normal;color:var(--orange)}
+.head p{max-width:36ch;color:var(--dim)}
+.track-wrap{overflow:hidden}
+.track{display:flex;gap:clamp(16px,2vw,28px);padding:0 var(--pad);width:max-content}
+.piece{width:min(78vw,560px);flex:none}
+.ui{position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:var(--night2);border:1px solid rgba(241,230,210,.1);padding:clamp(18px,2.4vw,30px);display:flex;flex-direction:column;gap:14px}
+.piece h3{font-family:var(--display);font-weight:500;font-size:clamp(20px,1.8vw,26px);margin-top:20px}
+.piece p{color:var(--dim);font-size:16px;margin-top:6px;max-width:44ch}
+/* training */
+.tr-row{display:grid;grid-template-columns:minmax(0,1fr) 120px 44px;gap:12px;align-items:center;font-size:15px}
+.tr-row .bar{height:8px;border-radius:8px;background:rgba(241,230,210,.1);overflow:hidden}
+.tr-row .bar i{display:block;height:100%;width:var(--v);background:var(--orange);border-radius:8px;transform-origin:right;transform:scaleX(0)}
+.tr-row b{font-family:var(--display);font-weight:500;color:var(--orange);text-align:left;font-variant-numeric:tabular-nums}
+.ui-top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--dim)}
+.ui-top strong{font-family:var(--display);color:var(--ivory);font-weight:500;font-size:17px}
+.ring{width:64px;height:64px}
+.ring circle{fill:none;stroke-width:7}
+/* hr */
+.req{background:rgba(241,230,210,.05);border:1px solid rgba(241,230,210,.1);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px}
+.req small{display:block;color:var(--dim);font-size:13px}
+.tag{font-size:13px;border-radius:999px;padding:3px 12px;white-space:nowrap;background:rgba(241,230,210,.1);color:var(--dim);transition:background .3s,color .3s}
+.tag.ok{background:rgba(110,200,120,.16);color:#9fe0a6}
+/* chat */
+.msg{max-width:82%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.6;opacity:0;transform:translateY(8px)}
+.msg.me{align-self:flex-start;background:rgba(241,230,210,.08);border-end-start-radius:4px}
+.msg.ai{align-self:flex-end;background:var(--orange-d);color:#fff;border-end-end-radius:4px}
+.typing{align-self:flex-end;display:flex;gap:4px;padding:12px 14px;background:rgba(194,50,0,.35);border-radius:16px;opacity:0}
+.typing i{width:6px;height:6px;border-radius:50%;background:#fff;animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{50%{transform:translateY(-4px);opacity:.5}}
+/* posts */
+.fan{position:relative;flex:1}
+.fan img{position:absolute;top:50%;left:50%;width:46%;aspect-ratio:1;border-radius:12px;object-fit:cover;box-shadow:0 18px 40px rgba(0,0,0,.5);translate:-50% -50%}
+
+/* ---------- 5. process ---------- */
+.process{background:var(--ivory);color:var(--ink);padding:clamp(90px,14vh,160px) var(--pad)}
+.process .head{padding:0;margin-bottom:64px}
+.process .head p{color:#5a4030}
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3vw,48px);padding-top:56px}
+.steps .line{position:absolute;top:10px;inset-inline:0;height:2px;background:rgba(29,14,6,.12)}
+.steps .line i{position:absolute;inset:0;background:var(--orange-d);transform-origin:right;transform:scaleX(0)}
+.step{position:relative}
+.step::before{content:"";position:absolute;top:-55px;inset-inline-start:0;width:20px;height:20px;border-radius:50%;background:var(--ivory);border:2px solid var(--orange-d)}
+.step .n{font-family:var(--display);font-weight:800;font-size:clamp(44px,5vw,72px);line-height:1;color:var(--orange-d)}
+.step h3{font-family:var(--display);font-weight:500;font-size:clamp(20px,1.8vw,26px);margin-top:14px}
+.step p{color:#5a4030;font-size:16px;margin-top:6px}
+
+/* ---------- 6. contact ---------- */
+.contact{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px var(--pad);overflow:hidden;background:var(--night)}
+.contact .glow{position:absolute;width:70vmax;height:70vmax;border-radius:50%;background:radial-gradient(circle,rgba(255,77,0,.22),rgba(255,77,0,0) 60%);left:50%;top:50%;translate:-50% -50%;pointer-events:none}
+.contact h2{position:relative;font-family:var(--display);font-weight:800;font-size:clamp(56px,12vw,190px);line-height:.95}
+.contact h2 .c{display:inline-block}
+.contact p{position:relative;color:var(--dim);margin:26px auto 40px;max-width:40ch}
+.contact .cta{height:68px;padding-inline:34px;font-size:18px;position:relative}
+.phone{position:relative;display:block;margin-top:22px;font-family:var(--display);font-size:clamp(22px,2.4vw,32px);font-weight:300;letter-spacing:.04em;color:var(--ivory)}
+.phone:hover{color:var(--orange)}
+
+footer{background:var(--night);padding:0 var(--pad) 28px;overflow:hidden}
+.giant{display:flex;justify-content:center;direction:ltr;font-family:var(--mark);font-size:clamp(120px,32vw,520px);line-height:.8;color:var(--ivory);user-select:none}
+.giant span{display:inline-block;cursor:default}
+.giant span.o{color:var(--orange)}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(241,230,210,.12);padding-top:22px;margin-top:20px;font-size:14px;color:var(--dim)}
+.foot nav{display:flex;gap:24px;flex-wrap:wrap}
+.foot a:hover{color:var(--ivory)}
+
+/* cursor lamp dot (desktop) */
+.cur{position:fixed;z-index:90;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--orange);pointer-events:none;opacity:0;mix-blend-mode:screen}
+@media (hover:hover) and (pointer:fine){.cur{opacity:1}}
+
+@media (max-width:820px){
+  .nav ul{display:none}
+  .ch{grid-template-columns:minmax(0,1fr);align-content:center;gap:22px;padding-top:110px;padding-bottom:60px}
+  .ch .osd{top:78px}
+  .ch svg.art{width:min(46vw,220px);order:-1;justify-self:start}
+  .steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:56px}
+  .steps .line{display:none}.step::before{display:none}
+  .hint{display:none}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .nav .wa{padding:8px 14px;font-size:14px}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .hero-side .cta{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ للمحتوى</a>
+<div class="cur" id="cur" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Vigil">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8h6l10 28L34 8h6"/><path d="M14 8V5M34 8V5"/><path d="M19 22h-9M29 22h9"/></g><g fill="currentColor"><circle cx="14" cy="4" r="2.4"/><circle cx="34" cy="4" r="2.4"/><circle cx="9" cy="22" r="2.4"/><circle cx="39" cy="22" r="2.4"/></g><circle cx="24" cy="41" r="3.4" fill="currentColor"/></svg>
+    <b translate="no">Vigil</b>
+  </a>
+  <ul>
+    <li><a href="#channels">خدماتنا</a></li>
+    <li><a href="#work">شغلنا</a></li>
+    <li><a href="#process">طريقتنا</a></li>
+    <li><a href="../en.html">English</a></li>
+  </ul>
+  <a class="wa" href="https://wa.me/966501444443" target="_blank" rel="noopener">واتساب</a>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" aria-label="استوديو فيجل">
+  <div class="stage" data-stage><img src="studio.webp" width="1835" height="770" alt="استوديو فيجل بالليل: طاولة مصمم عليها شاشة قديمة مكتوب عليها vigil، وخلفها الرياض" fetchpriority="high"></div>
+  <div class="dark" id="dark"></div>
+  <p class="hint" aria-hidden="true"><i></i>حرّك الضوء</p>
+  <div class="hero-copy">
+    <h1 id="h1"><span class="l"><span>نسهر</span></span><span class="l"><span>على <em>مشروعك</em></span></span></h1>
+    <div class="hero-side">
+      <p>استوديو تصميم وإنتاج في الرياض. فيديو، هوية، مواقع، ومساعد ذكي يرد على عملائك وأنت نايم.</p>
+      <a class="cta" data-magnet href="https://wa.me/966501444443?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B9%20%D9%81%D9%8A%D8%AC%D9%84" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2l-.4-.2z"/></svg>
+        الاستشارة الأولى مجانية</a>
+    </div>
+  </div>
+</section>
+
+<section class="dive" id="channels" aria-label="خدماتنا">
+  <div class="stage" data-stage aria-hidden="true"><img src="studio.webp" width="1835" height="770" alt="" loading="lazy"></div>
+  <div class="screen" id="screen">
+    <canvas class="noise" id="noise" aria-hidden="true"></canvas>
+    <div class="word" id="word" aria-hidden="true" translate="no">vigil</div>
+
+    <article class="ch">
+      <div class="osd" aria-hidden="true"><b class="en">CH 1</b>إنتاج</div>
+      <div><h2>فيديو يوقف السكرول</h2><p>مونتاج وريلز، وإعلانات سناب وتيك توك وانستقرام بمقاس كل منصة.</p>
+        <a class="ask" href="https://wa.me/966501444443?text=%D8%A3%D8%A8%D9%8A%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%A3%D9%88%20%D8%B1%D9%8A%D9%84%D8%B2" target="_blank" rel="noopener">أبي فيديو</a></div>
+      <svg class="art" viewBox="0 0 200 200" aria-hidden="true"><rect x="20" y="40" width="160" height="120" rx="18"/><path d="M85 75l40 25-40 25z" class="f"/><path d="M20 70h160M20 130h160"/></svg>
+    </article>
+    <article class="ch">
+      <div class="osd" aria-hidden="true"><b class="en">CH 2</b>تصميم</div>
+      <div><h2>هوية تشبهك</h2><p>شعار بالعربي والإنجليزي، ألوان وخطوط، منيو ومطبوعات وبروفايل شركة.</p>
+        <a class="ask" href="https://wa.me/966501444443?text=%D8%A3%D8%A8%D9%8A%20%D9%87%D9%88%D9%8A%D8%A9%20%D8%A8%D8%B5%D8%B1%D9%8A%D8%A9" target="_blank" rel="noopener">أبي هوية</a></div>
+      <svg class="art" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="70"/><path d="M60 70h14l26 70 26-70h14"/><circle cx="100" cy="165" r="9" class="f"/></svg>
+    </article>
+    <article class="ch">
+      <div class="osd" aria-hidden="true"><b class="en">CH 3</b>ويب</div>
+      <div><h2>مواقع ومنصات</h2><p>مواقع تعريفية، وأنظمة داخلية للشركات.</p>
+        <a class="ask" href="https://wa.me/966501444443?text=%D8%A3%D8%A8%D9%8A%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A3%D9%88%20%D9%85%D9%86%D8%B5%D8%A9" target="_blank" rel="noopener">أبي موقع</a></div>
+      <svg class="art" viewBox="0 0 200 200" aria-hidden="true"><rect x="20" y="35" width="160" height="130" rx="14"/><path d="M20 65h160M40 50h4M55 50h4M45 95h60M45 115h90M45 135h40"/></svg>
+    </article>
+    <article class="ch">
+      <div class="osd" aria-hidden="true"><b class="en">CH 4</b>ذكاء اصطناعي</div>
+      <div><h2>مساعد ما ينام</h2><p>يرد على عملائك في الواتساب وانستقرام وموقعك، على مدار الساعة.</p>
+        <a class="ask" href="https://wa.me/966501444443?text=%D8%A3%D8%A8%D9%8A%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%20%D8%B0%D9%83%D9%8A" target="_blank" rel="noopener">أبي مساعد</a></div>
+      <svg class="art" viewBox="0 0 200 200" aria-hidden="true"><path d="M30 50h110a20 20 0 0 1 20 20v40a20 20 0 0 1-20 20H80l-30 25v-25H30a20 20 0 0 1-20-20V70a20 20 0 0 1 20-20z"/><circle cx="60" cy="90" r="7" class="f"/><circle cx="85" cy="90" r="7" class="f"/><circle cx="110" cy="90" r="7" class="f"/></svg>
+    </article>
+    <article class="ch">
+      <div class="osd" aria-hidden="true"><b class="en">CH 5</b>ملفات</div>
+      <div><h2>ملف ترخيصك جاهز</h2><p>ملف ترخيص وحدة الضيافة والسجل التجاري، ونمشي معك خطوة بخطوة.</p>
+        <p class="fine">فيجل ليس جهة حكومية، والتقديم يكون من حسابك.</p>
+        <a class="ask" href="https://wa.me/966501444443?text=%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%AC%D9%87%D8%B2%20%D9%85%D9%84%D9%81%20%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5" target="_blank" rel="noopener">أبي أجهز ملفي</a></div>
+      <svg class="art" viewBox="0 0 200 200" aria-hidden="true"><path d="M50 20h70l40 40v120H50z"/><path d="M120 20v40h40M80 115l18 18 34-36"/></svg>
+    </article>
+    <article class="ch">
+      <div class="osd" aria-hidden="true"><b class="en">CH 6</b>دراسة</div>
+      <div><h2>وين أفتح؟</h2><p>نقارن لك بين الأحياء، ونسلّمك تقرير بتوصية واضحة قبل ما توقّع الإيجار.</p>
+        <a class="ask" href="https://wa.me/966501444443?text=%D8%A3%D8%A8%D9%8A%20%D8%AF%D8%B1%D8%A7%D8%B3%D8%A9%20%D9%85%D9%88%D9%82%D8%B9" target="_blank" rel="noopener">أبي دراسة</a></div>
+      <svg class="art" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 180s-55-48-55-90a55 55 0 0 1 110 0c0 42-55 90-55 90z"/><circle cx="100" cy="88" r="18"/></svg>
+    </article>
+    <div class="dial" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+  </div>
+</section>
+
+<section class="work" id="work" aria-labelledby="work-h">
+  <div class="head">
+    <h2 id="work-h">شغل <em>يشتغل</em>، مو بس يتصوّر</h2>
+    <p>نماذج من اللي بنيناه لعملائنا. أسماء الجهات محفوظة.</p>
+  </div>
+  <div class="track-wrap"><div class="track" id="track">
+    <article class="piece" data-live="train">
+      <div class="ui" aria-hidden="true">
+        <div class="ui-top"><strong>مسارات التدريب</strong><svg class="ring" viewBox="0 0 70 70"><circle cx="35" cy="35" r="28" stroke="rgba(241,230,210,.12)"/><circle cx="35" cy="35" r="28" stroke="#ff4d00" stroke-dasharray="176" stroke-dashoffset="176" transform="rotate(-90 35 35)" data-ring="0.72"/></svg></div>
+        <div class="tr-row"><span>الأمن السيبراني</span><span class="bar"><i style="--v:86%"></i></span><b data-n="86">0</b></div>
+        <div class="tr-row"><span>مهارات القيادة</span><span class="bar"><i style="--v:64%"></i></span><b data-n="64">0</b></div>
+        <div class="tr-row"><span>خدمة العملاء</span><span class="bar"><i style="--v:92%"></i></span><b data-n="92">0</b></div>
+        <div class="tr-row"><span>إدارة المشاريع</span><span class="bar"><i style="--v:41%"></i></span><b data-n="41">0</b></div>
+      </div>
+      <h3>منصة تدريب داخلية لشركة</h3>
+      <p>مسارات تدريب ودورات، ومتابعة تقدّم كل موظف.</p>
+    </article>
+    <article class="piece" data-live="hr">
+      <div class="ui" aria-hidden="true">
+        <div class="ui-top"><strong>طلباتي</strong><span>الخدمات الذاتية</span></div>
+        <div class="req"><div>إجازة سنوية<small>٥ أيام</small></div><span class="tag" data-flip>قيد المراجعة</span></div>
+        <div class="req"><div>تعريف بالراتب<small>للبنك</small></div><span class="tag" data-flip>قيد المراجعة</span></div>
+        <div class="req"><div>تحديث بيانات<small>رقم الجوال</small></div><span class="tag" data-flip>قيد المراجعة</span></div>
+      </div>
+      <h3>نظام خدمات ذاتية للموارد البشرية</h3>
+      <p>الموظف يقدّم طلباته بنفسه ويتابعها، مثل الإجازات والتعريف بالراتب.</p>
+    </article>
+    <article class="piece" data-live="chat">
+      <div class="ui" aria-hidden="true">
+        <div class="ui-top"><strong>وكيل المبيعات</strong><span>ذكاء اصطناعي</span></div>
+        <div class="msg ai">مساء الخير، شفت إنكم توسعتم بفرع جديد في الرياض. نقدر نساعدكم في التصنيف والتأهيل؟</div>
+        <div class="msg me">إيه، وش تحتاجون منا؟</div>
+        <div class="typing"><i></i><i></i><i></i></div>
+        <div class="msg ai">نحجز لك استشارة مجانية بكرة الساعة ١١، يناسبك؟</div>
+      </div>
+      <h3>وكيل مبيعات بالذكاء الاصطناعي</h3>
+      <p>لشركة خدمات أعمال: يدوّر الشركات المناسبة، ويكتب لكل وحدة رسالة على مقاسها، ويرد ويحجز استشارة.</p>
+    </article>
+    <article class="piece" data-live="fan">
+      <div class="ui"><div class="fan">
+        <img src="post-01.webp" width="560" height="560" alt="منشور انستقرام من هوية فيجل" loading="lazy">
+        <img src="post-05.webp" width="560" height="560" alt="منشور انستقرام من هوية فيجل" loading="lazy">
+        <img src="post-08.webp" width="560" height="560" alt="منشور انستقرام من هوية فيجل" loading="lazy">
+        <img src="post-09.webp" width="560" height="560" alt="منشور انستقرام من هوية فيجل" loading="lazy">
+      </div></div>
+      <h3>محتوى سوشيال بهوية الاستوديو</h3>
+      <p>منشورات انستقرام لكل خدمة، بنفس الهوية والألوان.</p>
+    </article>
+  </div></div>
+</section>
+
+<section class="process" id="process" aria-labelledby="pr-h">
+  <div class="head"><h2 id="pr-h">كيف نشتغل</h2><p>نشتغل عن بُعد مع عملاء من الرياض ومن أي مدينة ثانية.</p></div>
+  <div class="steps" id="steps">
+    <div class="line"><i></i></div>
+    <div class="step"><div class="n en">1</div><h3>نسمعك</h3><p>تكتب لنا على الواتساب، ونرد عليك خلال يوم عمل باستشارة مجانية.</p></div>
+    <div class="step"><div class="n en">2</div><h3>نعرض</h3><p>عرض سعر ثابت وواضح قبل ما نبدأ.</p></div>
+    <div class="step"><div class="n en">3</div><h3>ننفّذ</h3><p>نص المبلغ بالبداية، وتشوف الشغل أول بأول.</p></div>
+    <div class="step"><div class="n en">4</div><h3>نسلّم</h3><p>النص الثاني عند التسليم، والملفات وحقوق التصميم تصير لك.</p></div>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="ct-h">
+  <div class="glow" id="glow"></div>
+  <div>
+    <h2 id="ct-h" aria-label="جاهز نبدأ؟"><span class="c" aria-hidden="true">جاهز</span> <span class="c" aria-hidden="true">نبدأ؟</span></h2>
+    <p>علّمنا عن مشروعك، ونرسل لك عرض سعر واضح قبل ما نبدأ. الدفع تحويل بنكي أو مدى.</p>
+    <a class="cta" data-magnet href="https://wa.me/966501444443?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B9%20%D9%81%D9%8A%D8%AC%D9%84" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2l-.4-.2z"/></svg>
+      كلّمنا على الواتساب</a>
+    <a class="phone en" href="https://wa.me/966501444443" target="_blank" rel="noopener">050 144 4443</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="giant" id="giant" aria-hidden="true" translate="no"><span>v</span><span>i</span><span>g</span><span>i</span><span>l</span><span class="o">.</span></div>
+  <div class="foot"><span>© 2026 فيجل · الرياض</span><nav><a href="../en.html">English</a><a href="../brand.html">دليل الهوية</a><a href="../privacy.html">الخصوصية</a></nav></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(()=>{
+  const W=1835,H=770,SCR={x:360,y:386}; // centre of the CRT screen in the photo
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const G=window.gsap;
+
+  // fit a stage (the photo) to cover its section, keeping the CRT in view on narrow screens
+  const stages=[...document.querySelectorAll('[data-stage]')];
+  const fit=()=>{
+    stages.forEach(st=>{
+      const box=st.parentElement, vw=box.clientWidth, vh=box.clientHeight;
+      const s=Math.max(vw/W,vh/H), focus=vw/vh<1.1?SCR.x+60:820;
+      const x=Math.min(0,Math.max(vw-W*s,vw/2-focus*s)), y=(vh-H*s)/2;
+      st.dataset.s=s; st.dataset.x=x; st.dataset.y=y;
+      st.style.transform=`translate(${x}px,${y}px) scale(${s})`;
+    });
+  };
+  fit(); addEventListener('resize',fit);
+
+  // static noise for channel changes
+  const nz=document.getElementById('noise'), nctx=nz.getContext('2d');
+  const paintNoise=()=>{nz.width=160;nz.height=100;const d=nctx.createImageData(160,100);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}nctx.putImageData(d,0,0)};
+  paintNoise();
+
+  if(!G || reduce){
+    // no motion: show everything plainly
+    document.querySelectorAll('.ch').forEach(c=>{c.style.cssText='position:relative;opacity:1;visibility:visible;min-height:80svh'});
+    const sc=document.getElementById('screen'); sc.style.cssText='position:relative;opacity:1';
+    document.querySelector('.dive').style.height='auto';
+    document.querySelector('.dive .stage').style.display='none';
+    document.getElementById('word').style.display='none';
+    document.querySelectorAll('.tr-row .bar i').forEach(i=>i.style.transform='none');
+    document.querySelectorAll('.msg,.typing').forEach(m=>{m.style.opacity=1;m.style.transform='none'});
+    document.querySelectorAll('[data-n]').forEach(b=>b.textContent=b.dataset.n);
+    return;
+  }
+  G.registerPlugin(ScrollTrigger);
+
+  // ---------- hero entrance (never blocks reading) ----------
+  G.from('#h1 .l>span',{yPercent:110,duration:1,ease:'power4.out',stagger:.12,delay:.1});
+  G.from('.hero-side,.hint',{autoAlpha:0,y:20,duration:.8,ease:'power3.out',delay:.5});
+  G.from('.hero .stage',{scale:'+=0.04',duration:2.2,ease:'power2.out'});
+
+  // ---------- the lamp follows the pointer (and wanders on touch) ----------
+  const dark=document.getElementById('dark'), hero=document.getElementById('top');
+  const lamp={x:innerWidth*.6,y:innerHeight*.45};
+  const setLamp=()=>{dark.style.setProperty('--x',lamp.x+'px');dark.style.setProperty('--y',lamp.y+'px')};
+  const lx=G.quickTo(lamp,'x',{duration:.6,ease:'power3.out',onUpdate:setLamp});
+  const ly=G.quickTo(lamp,'y',{duration:.6,ease:'power3.out',onUpdate:setLamp});
+  let wander=null;
+  const startWander=()=>{
+    const st=hero.querySelector('.stage'), s=+st.dataset.s, ox=+st.dataset.x, oy=+st.dataset.y;
+    const pts=[[SCR.x,SCR.y],[700,230],[1000,420],[640,560]].map(([a,b])=>[ox+a*s,oy+b*s]);
+    wander=G.timeline({repeat:-1,yoyo:true,defaults:{duration:2.4,ease:'sine.inOut',onUpdate:setLamp}});
+    pts.forEach(([x,y])=>wander.to(lamp,{x,y}));
+  };
+  hero.addEventListener('pointermove',e=>{ if(e.pointerType==='touch') return; if(wander){wander.kill();wander=null} lx(e.clientX);ly(e.clientY)});
+  hero.addEventListener('touchmove',e=>{const t=e.touches[0]; if(wander){wander.kill();wander=null} lx(t.clientX);ly(t.clientY)},{passive:true});
+  // the lamp starts on the glowing screen, so the name is the first thing lit
+  {const st=hero.querySelector('.stage'),s=+st.dataset.s;lamp.x=+st.dataset.x+SCR.x*s;lamp.y=+st.dataset.y+SCR.y*s;setLamp()}
+  if(!fine) G.delayedCall(2.5,startWander);
+
+  // ---------- dive into the CRT, then play the channels ----------
+  const dive=document.querySelector('.dive'), dst=dive.querySelector('.stage');
+  const chans=[...document.querySelectorAll('.ch')], dials=[...document.querySelectorAll('.dial i')];
+  const nav=document.querySelector('.nav'), scr=document.getElementById('screen');
+  const tl=G.timeline({scrollTrigger:{trigger:dive,start:'top top',end:()=>'+='+(innerHeight*(chans.length+2)),pin:true,scrub:.6,anticipatePin:1,invalidateOnRefresh:true,
+    onUpdate:self=>nav.classList.toggle('ink',self.isActive&&+getComputedStyle(scr).opacity>.5),onLeave:()=>nav.classList.remove('ink'),onLeaveBack:()=>nav.classList.remove('ink')}});
+  tl.to(dst,{
+      x:()=>{const s=+dst.dataset.s,k=s*7;return dive.clientWidth/2-SCR.x*k},
+      y:()=>{const s=+dst.dataset.s,k=s*7;return dive.clientHeight/2-SCR.y*k},
+      scale:()=>+dst.dataset.s*7,duration:1.2,ease:'power2.in'})
+    .to('#screen',{opacity:1,duration:.35},'-=.35')
+    .fromTo('#word',{scale:.4,autoAlpha:1},{scale:1,duration:.6,ease:'power2.out'})
+    .to('#word',{autoAlpha:0,scale:1.4,duration:.4},'+=.2');
+  chans.forEach((c,i)=>{
+    const at='ch'+i;
+    tl.addLabel(at)
+      .to('#noise',{opacity:.55,duration:.08},at)
+      .to('#noise',{opacity:0,duration:.16},at+'+=.08');
+    if(i>0) tl.to(chans[i-1],{autoAlpha:0,y:-30,duration:.25},at);
+    tl.fromTo(c,{autoAlpha:0,y:40},{autoAlpha:1,y:0,duration:.35,ease:'power3.out'},at+'+=.05')
+      .fromTo(c.querySelectorAll('.art *'),{strokeDasharray:600,strokeDashoffset:600},{strokeDashoffset:0,duration:.6,stagger:.05,ease:'none'},at+'+=.1')
+      .to(dials[i],{scaleX:1,duration:.6,ease:'none'},at)
+      .to({},{duration:.5});
+  });
+  // keep the noise alive while scrolling the channels
+  ScrollTrigger.create({trigger:dive,start:'top top',end:()=>'+='+(innerHeight*(chans.length+2)),onUpdate:()=>{if(+getComputedStyle(nz).opacity>0) paintNoise()}});
+
+  // ---------- work: horizontal scroll on wide screens, live UIs ----------
+  const track=document.getElementById('track');
+  G.matchMedia().add('(min-width: 821px)',()=>{
+    const dist=()=>Math.max(0,track.scrollWidth-innerWidth);
+    G.to(track,{x:()=>dist(),ease:'none',scrollTrigger:{trigger:'#work',start:'top top',end:()=>'+='+dist(),pin:true,scrub:.6,invalidateOnRefresh:true}});
+  });
+  const live={
+    train:el=>{
+      const t=G.timeline({repeat:-1,repeatDelay:2});
+      t.fromTo(el.querySelectorAll('.bar i'),{scaleX:0},{scaleX:1,duration:1.2,ease:'power3.out',stagger:.12})
+       .fromTo(el.querySelectorAll('[data-n]'),{textContent:0},{textContent:(i,e)=>e.dataset.n,snap:{textContent:1},duration:1.2,ease:'power3.out',stagger:.12},0)
+       .fromTo(el.querySelector('[data-ring]'),{strokeDashoffset:176},{strokeDashoffset:176*(1-.72),duration:1.4,ease:'power3.out'},0)
+       .to({},{duration:2});
+      return t;
+    },
+    hr:el=>{
+      const tags=[...el.querySelectorAll('[data-flip]')], t=G.timeline({repeat:-1,repeatDelay:1.5});
+      tags.forEach((g,i)=>t.call(()=>{g.textContent='تمت الموافقة';g.classList.add('ok')},null,.8+i*.9).fromTo(g,{scale:.85},{scale:1,duration:.4,ease:'back.out(3)'},.8+i*.9));
+      t.call(()=>tags.forEach(g=>{g.textContent='قيد المراجعة';g.classList.remove('ok')}),null,'+=2.5');
+      return t;
+    },
+    chat:el=>{
+      const msgs=el.querySelectorAll('.msg'), ty=el.querySelector('.typing');
+      const t=G.timeline({repeat:-1,repeatDelay:2});
+      t.set([msgs,ty],{autoAlpha:0,y:8})
+       .to(msgs[0],{autoAlpha:1,y:0,duration:.4},.3)
+       .to(msgs[1],{autoAlpha:1,y:0,duration:.4},1.6)
+       .to(ty,{autoAlpha:1,y:0,duration:.3},2.4)
+       .to(ty,{autoAlpha:0,duration:.2},3.6)
+       .to(msgs[2],{autoAlpha:1,y:0,duration:.4},3.7)
+       .to({},{duration:2.5});
+      return t;
+    },
+    fan:el=>{
+      const imgs=el.querySelectorAll('.fan img');
+      const t=G.timeline({paused:true});
+      t.fromTo(imgs,{rotate:0,x:0,y:0},{rotate:i=>[-14,-5,5,14][i],x:i=>[-120,-40,40,120][i],y:i=>[10,-6,-6,10][i],duration:.9,ease:'power3.out',stagger:.05});
+      el.addEventListener('pointerenter',()=>G.to(imgs,{y:'-=10',duration:.3,stagger:.04,yoyo:true,repeat:1}));
+      return t;
+    }
+  };
+  document.querySelectorAll('[data-live]').forEach(el=>{
+    const t=live[el.dataset.live](el); t.pause();
+    // play only while the piece is on screen
+    new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?t.play():t.pause()),{threshold:.35}).observe(el);
+  });
+
+  // ---------- process: the line draws with the scroll ----------
+  ScrollTrigger.create({trigger:'#process',start:'top 40px',end:'bottom 40px',toggleClass:{targets:nav,className:'ink'}});
+  G.to('.steps .line i',{scaleX:1,ease:'none',scrollTrigger:{trigger:'#steps',start:'top 75%',end:'bottom 55%',scrub:true}});
+  G.from('.step',{y:40,autoAlpha:0,duration:.8,ease:'power3.out',stagger:.12,scrollTrigger:{trigger:'#steps',start:'top 80%'}});
+
+  // ---------- contact ----------
+  G.from('.contact h2 .c',{yPercent:60,autoAlpha:0,duration:1,ease:'power4.out',stagger:.15,scrollTrigger:{trigger:'.contact',start:'top 65%'}});
+  G.to('#glow',{scale:1.25,duration:3,ease:'sine.inOut',yoyo:true,repeat:-1});
+
+  // magnetic buttons
+  if(fine) document.querySelectorAll('[data-magnet]').forEach(b=>{
+    const qx=G.quickTo(b,'x',{duration:.4,ease:'power3.out'}), qy=G.quickTo(b,'y',{duration:.4,ease:'power3.out'});
+    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();qx((e.clientX-r.left-r.width/2)*.3);qy((e.clientY-r.top-r.height/2)*.4)});
+    b.addEventListener('pointerleave',()=>{qx(0);qy(0)});
+  });
+
+  // giant footer letters jump
+  document.querySelectorAll('#giant span').forEach(s=>{
+    const jump=()=>G.fromTo(s,{y:0},{y:-40,duration:.25,ease:'power2.out',yoyo:true,repeat:1,overwrite:true});
+    s.addEventListener('pointerenter',jump); s.addEventListener('touchstart',jump,{passive:true});
+  });
+  G.from('#giant span',{yPercent:100,duration:1,ease:'power4.out',stagger:.06,scrollTrigger:{trigger:'footer',start:'top 90%'}});
+
+  // cursor dot
+  if(fine){
+    const cur=document.getElementById('cur'), cx=G.quickTo(cur,'x',{duration:.25}), cy=G.quickTo(cur,'y',{duration:.25});
+    addEventListener('pointermove',e=>{cx(e.clientX);cy(e.clientY)});
+  }
+  addEventListener('load',()=>{fit();ScrollTrigger.refresh()});
+})();
+</script>
+</body>
+</html>
