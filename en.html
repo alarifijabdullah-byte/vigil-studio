@@ -8,7 +8,7 @@
 <meta property="og:title" content="Vigil · Your partner in design and production">
 <meta property="og:image" content="share.jpg">
 <meta name="theme-color" content="#151413">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'sha256-vEHwtwMWTfn1unbQBcBnePc5Av5M3AbIVChXGSIHs70='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'sha256-MW5xojNef6HjhMosg4al/nHOkK7frxzosJ+kF2yaro4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -208,8 +208,12 @@ footer{background:var(--night);padding:0 var(--pad) 28px;overflow:hidden}
 
 .hero .dark,.hero .hint{display:none}
 .hero-copy{flex-direction:row-reverse}.hero h1{text-align:right;font-size:clamp(38px,5.4vw,88px)}
-.hero .smoke{position:absolute;inset:0;z-index:1;pointer-events:none;background:url(smoke.png) left center/auto 72% repeat-x;mix-blend-mode:screen;opacity:.42;-webkit-mask:linear-gradient(to right,transparent 0,#000 12%,#000 42%,transparent 66%);mask:linear-gradient(to right,transparent 0,#000 12%,#000 42%,transparent 66%);animation:smokeDrift 46s linear infinite}
-@keyframes smokeDrift{from{background-position:0 center}to{background-position:-1400px center}}
+.hero .smoke{position:absolute;inset:0;z-index:1;pointer-events:none;background:url(smoke.png) 0 50%/1400px 520px repeat-x;mix-blend-mode:screen;opacity:.42;-webkit-mask:linear-gradient(to right,transparent 0,#000 12%,#000 42%,transparent 66%);mask:linear-gradient(to right,transparent 0,#000 12%,#000 42%,transparent 66%);animation:smokeDrift 46s linear infinite}
+@keyframes smokeDrift{from{background-position:0 50%}to{background-position:-1400px 50%}}
+.hero .smoke.s2{background-size:1400px 380px;background-position:0 38%;opacity:.22;filter:blur(1.5px);animation:smokeDrift2 72s linear infinite}
+@keyframes smokeDrift2{from{background-position:-300px 38%}to{background-position:-1700px 38%}}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+@media (hover:none) and (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (prefers-reduced-motion:reduce){.hero .smoke{animation:none;opacity:.3}}
 </style>
 </head>
@@ -236,6 +240,7 @@ footer{background:var(--night);padding:0 var(--pad) 28px;overflow:hidden}
 <section class="hero" id="top" aria-label="Vigil studio">
   <div class="stage" data-stage><img src="hero.webp" width="1933" height="813" alt="Vigil studio at night: a design desk with a vintage TV showing the Vigil logo, the Riyadh skyline behind" fetchpriority="high"></div>
   <div class="smoke" aria-hidden="true"></div>
+  <div class="smoke s2" aria-hidden="true"></div>
   <div class="dark" id="dark"></div>
   <p class="hint" aria-hidden="true"><i></i>Move the light</p>
   <div class="hero-copy">
@@ -421,7 +426,7 @@ footer{background:var(--night);padding:0 var(--pad) 28px;overflow:hidden}
   G.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ignoreMobileResize:true});
   if(fine && window.Lenis){
-    const lenis=new Lenis({duration:1.1,smoothWheel:true});
+    const lenis=new Lenis({lerp:.075,smoothWheel:true,wheelMultiplier:.9});
     lenis.on('scroll',ScrollTrigger.update);
     G.ticker.add(t=>lenis.raf(t*1000)); G.ticker.lagSmoothing(0);
     document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href')); if(t){e.preventDefault();lenis.scrollTo(t,{offset:0})}}));
@@ -430,6 +435,11 @@ footer{background:var(--night);padding:0 var(--pad) 28px;overflow:hidden}
   // ---------- hero entrance (never blocks reading) ----------
   G.from('#h1 .l>span',{yPercent:110,duration:1,ease:'power4.out',stagger:.12,delay:.1});
   G.from('.hero-side,.hint',{autoAlpha:0,y:20,duration:.8,ease:'power3.out',delay:.5});
+  G.from('.hero .stage img',{autoAlpha:0,duration:1.4,ease:'power2.out'});
+  G.from('.nav',{autoAlpha:0,y:-16,duration:.8,ease:'power3.out',delay:.3});
+  G.utils.toArray('.head').forEach(h=>G.from(h.children,{y:50,autoAlpha:0,duration:1,ease:'power3.out',stagger:.12,scrollTrigger:{trigger:h,start:'top 82%'}}));
+  G.from('.piece',{y:60,autoAlpha:0,duration:1,ease:'power3.out',stagger:.1,scrollTrigger:{trigger:'#work',start:'top 70%'}});
+  G.from('.contact p,.contact .cta,.contact .phone',{y:30,autoAlpha:0,duration:.9,ease:'power3.out',stagger:.1,scrollTrigger:{trigger:'.contact',start:'top 60%'}});
 
   // ---------- the lamp follows the pointer (and wanders on touch) ----------
   const dark=document.getElementById('dark'), hero=document.getElementById('top');
@@ -455,7 +465,7 @@ footer{background:var(--night);padding:0 var(--pad) 28px;overflow:hidden}
   const dive=document.querySelector('.dive'), dst=dive.querySelector('.stage');
   const chans=[...document.querySelectorAll('.ch')], dials=[...document.querySelectorAll('.dial i')];
   const nav=document.querySelector('.nav'), scr=document.getElementById('screen');
-  const tl=G.timeline({scrollTrigger:{trigger:dive,start:'top top',end:()=>'+='+(innerHeight*(chans.length+2)),pin:true,scrub:.6,anticipatePin:1,invalidateOnRefresh:true,
+  const tl=G.timeline({scrollTrigger:{trigger:dive,start:'top top',end:()=>'+='+(innerHeight*(chans.length+2)),pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true,
     onUpdate:self=>{const on=self.isActive&&+getComputedStyle(scr).opacity>.5;nav.classList.toggle('ink',on);nav.classList.toggle('onscreen',on)},onLeave:()=>nav.classList.remove('ink','onscreen'),onLeaveBack:()=>nav.classList.remove('ink','onscreen')}});
   ScrollTrigger.create({start:()=>innerHeight*.8,end:'max',toggleClass:{targets:nav,className:'solid'}});
   tl.to(dst,{
@@ -483,7 +493,7 @@ footer{background:var(--night);padding:0 var(--pad) 28px;overflow:hidden}
   const track=document.getElementById('track');
   G.matchMedia().add('(min-width: 821px)',()=>{
     const dist=()=>Math.max(0,track.scrollWidth-innerWidth);
-    G.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#work',start:'top top',end:()=>'+='+dist(),pin:true,scrub:.6,invalidateOnRefresh:true}});
+    G.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#work',start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true}});
   });
   const live={
     train:el=>{
