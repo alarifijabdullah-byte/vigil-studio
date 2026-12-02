@@ -8,7 +8,7 @@
 <meta property="og:title" content="Vigil · نسهر على مشروعك">
 <meta property="og:image" content="share.jpg">
 <meta name="theme-color" content="#0c0907">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'sha256-BHdb6XIIEc6AEGwbYLz7f5DBpxBmqnkyqVuVsi6gO5U='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'sha256-EVe5A5UQ6EgO1N5fFTbI6KNazk1e+hcGj0j7/fQK5tg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -208,6 +208,11 @@ footer{background:var(--night);padding:0 var(--pad) 28px;overflow:hidden}
 @keyframes crtScan{0%{background-position:0 -48px}100%{background-position:0 212px}}
 @keyframes crtCur{0%{left:28px;top:38px}22%{left:150px;top:56px}44%{left:120px;top:150px}50%{transform:scale(.55)}56%{transform:scale(1)}74%{left:40px;top:150px}100%{left:28px;top:38px}}
 @media (prefers-reduced-motion:reduce){.crt .crt-w,.crt .crt-scan,.crt .crt-cur{animation:none}}
+
+.hero .dark{display:none}
+.hero .smoke{position:absolute;inset:0;z-index:1;pointer-events:none;background:url(smoke.png) left center/auto 72% repeat-x;mix-blend-mode:screen;opacity:.42;-webkit-mask:linear-gradient(to right,transparent 0,#000 12%,#000 42%,transparent 66%);mask:linear-gradient(to right,transparent 0,#000 12%,#000 42%,transparent 66%);animation:smokeDrift 46s linear infinite}
+@keyframes smokeDrift{from{background-position:0 center}to{background-position:-1400px center}}
+@media (prefers-reduced-motion:reduce){.hero .smoke{animation:none;opacity:.3}}
 </style>
 </head>
 <body>
@@ -231,7 +236,8 @@ footer{background:var(--night);padding:0 var(--pad) 28px;overflow:hidden}
 <main id="main">
 
 <section class="hero" id="top" aria-label="استوديو فيجل">
-  <div class="stage" data-stage><img src="studio.webp" width="1835" height="770" alt="استوديو فيجل بالليل: طاولة مصمم عليها شاشة قديمة مكتوب عليها vigil، وخلفها الرياض" fetchpriority="high"><div class="crt" aria-hidden="true"><div class="crt-lines"></div><span class="crt-w" translate="no">vigil</span><div class="crt-scan"></div><span class="crt-cur"></span></div></div>
+  <div class="stage" data-stage><img src="hero.webp" width="1933" height="813" alt="استوديو فيجل بالليل: طاولة مصمم عليها شاشة قديمة مكتوب عليها vigil، وخلفها الرياض" fetchpriority="high"></div>
+  <div class="smoke" aria-hidden="true"></div>
   <div class="dark" id="dark"></div>
   <p class="hint" aria-hidden="true"><i></i>حرّك الضوء</p>
   <div class="hero-copy">
@@ -388,7 +394,7 @@ footer{background:var(--night);padding:0 var(--pad) 28px;overflow:hidden}
     stages.forEach(st=>{
       const box=st.parentElement, vw=box.clientWidth, vh=box.clientHeight;
       const s=Math.max(vw/W,vh/H), focus=vw/vh<1.1?SCR.x+60:820;
-      const x=(st.closest('#top')&&vw/vh>=1.1)?0:Math.min(0,Math.max(vw-W*s,vw/2-focus*s)), y=(vh-H*s)/2;
+      const _h=st.closest('#top'),_w=vw/vh>=1.1;const x=_h?(_w?(vw-W*s)/2:Math.min(0,Math.max(vw-W*s,vw/2-focus*s))):Math.min(0,Math.max(vw-W*s,vw/2-focus*s)), y=(vh-H*s)/2;
       st.dataset.s=s; st.dataset.x=x; st.dataset.y=y;
       st.style.transform=`translate(${x}px,${y}px) scale(${s})`;
     });
