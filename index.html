@@ -8,7 +8,7 @@
 <meta property="og:title" content="Vigil · نسهر على مشروعك">
 <meta property="og:image" content="share.jpg">
 <meta name="theme-color" content="#0c0907">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'sha256-XDvD7ACek8JUSOoMf/m+c2X/sog7IhnL4DrFtYugmbk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'sha256-BqyAqjJvhnVU6v0bC2OHKQPuhwzP0RjhSdCUvTaCtKY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -27,7 +27,7 @@ TYPE: Alexandria for Arabic display, IBM Plex Sans Arabic for text, Grenze Gotis
 */
 :root{
   color-scheme:dark;
-  --night:#0c0907;--night2:#16110d;--orange:#ec5a22;--orange-d:#b13a0c;--ivory:#f3eadb;--dim:#bcae97;--ink:#1d0e06;
+  --night:#151413;--night2:#0f0d0c;--orange:#912413;--orange-d:#6b150c;--ivory:#F9E8AC;--dim:#b6a775;--ink:#120f0e;--olive:#6A621C;
   --display:"Alexandria",sans-serif;--text:"IBM Plex Sans Arabic",system-ui,sans-serif;--mark:"Grenze Gotisch",serif;
   --pad:clamp(20px,5vw,72px);
 }
@@ -198,6 +198,16 @@ footer{background:var(--night);padding:0 var(--pad) 28px;overflow:hidden}
   .hero-side .cta{width:100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.hero .stage .crt{position:absolute;left:214px;top:292px;width:206px;height:210px;border-radius:34px/42px;overflow:hidden;z-index:1;display:grid;place-items:center}
+.crt .crt-w{font-family:var(--mark);font-size:72px;color:#F9E8AC;letter-spacing:.04em;text-shadow:0 0 18px rgba(249,232,172,.45);mix-blend-mode:screen;animation:crtPulse 3s ease-in-out infinite}
+.crt .crt-scan{position:absolute;inset:0;background:linear-gradient(rgba(249,232,172,.16),transparent 20%);background-size:100% 48px;mix-blend-mode:screen;pointer-events:none;animation:crtScan 4.2s linear infinite}
+.crt .crt-lines{position:absolute;inset:0;background:repeating-linear-gradient(rgba(0,0,0,.18) 0 1px,transparent 1px 3px);pointer-events:none}
+.crt .crt-cur{position:absolute;width:12px;height:12px;border:2px solid #F9E8AC;border-radius:50%;box-shadow:0 0 9px rgba(249,232,172,.6);mix-blend-mode:screen;animation:crtCur 6s ease-in-out infinite}
+@keyframes crtPulse{0%,100%{opacity:.8}50%{opacity:1}}
+@keyframes crtScan{0%{background-position:0 -48px}100%{background-position:0 212px}}
+@keyframes crtCur{0%{left:28px;top:38px}22%{left:150px;top:56px}44%{left:120px;top:150px}50%{transform:scale(.55)}56%{transform:scale(1)}74%{left:40px;top:150px}100%{left:28px;top:38px}}
+@media (prefers-reduced-motion:reduce){.crt .crt-w,.crt .crt-scan,.crt .crt-cur{animation:none}}
 </style>
 </head>
 <body>
@@ -221,11 +231,11 @@ footer{background:var(--night);padding:0 var(--pad) 28px;overflow:hidden}
 <main id="main">
 
 <section class="hero" id="top" aria-label="استوديو فيجل">
-  <div class="stage" data-stage><img src="studio.webp" width="1835" height="770" alt="استوديو فيجل بالليل: طاولة مصمم عليها شاشة قديمة مكتوب عليها vigil، وخلفها الرياض" fetchpriority="high"></div>
+  <div class="stage" data-stage><img src="studio.webp" width="1835" height="770" alt="استوديو فيجل بالليل: طاولة مصمم عليها شاشة قديمة مكتوب عليها vigil، وخلفها الرياض" fetchpriority="high"><div class="crt" aria-hidden="true"><div class="crt-lines"></div><span class="crt-w" translate="no">vigil</span><div class="crt-scan"></div><span class="crt-cur"></span></div></div>
   <div class="dark" id="dark"></div>
   <p class="hint" aria-hidden="true"><i></i>حرّك الضوء</p>
   <div class="hero-copy">
-    <h1 id="h1"><span class="l"><span>نسهر</span></span><span class="l"><span>على <em>مشروعك</em></span></span></h1>
+    <h1 id="h1"><span class="l"><span>شريكك في</span></span><span class="l"><span>التصميم <em>والإنتاج</em></span></span></h1>
     <div class="hero-side">
       <p>استوديو تصميم وإنتاج في الرياض. فيديو، هوية، مواقع، ومساعد ذكي يرد على عملائك وأنت نايم.</p>
       <a class="cta" data-magnet href="https://wa.me/966501444443?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B9%20%D9%81%D9%8A%D8%AC%D9%84" target="_blank" rel="noopener">
@@ -378,7 +388,7 @@ footer{background:var(--night);padding:0 var(--pad) 28px;overflow:hidden}
     stages.forEach(st=>{
       const box=st.parentElement, vw=box.clientWidth, vh=box.clientHeight;
       const s=Math.max(vw/W,vh/H), focus=vw/vh<1.1?SCR.x+60:820;
-      const x=Math.min(0,Math.max(vw-W*s,vw/2-focus*s)), y=(vh-H*s)/2;
+      const x=(st.closest('#top'))?0:Math.min(0,Math.max(vw-W*s,vw/2-focus*s)), y=(vh-H*s)/2;
       st.dataset.s=s; st.dataset.x=x; st.dataset.y=y;
       st.style.transform=`translate(${x}px,${y}px) scale(${s})`;
     });
