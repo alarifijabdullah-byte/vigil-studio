@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vigil · استوديو في الرياض</title>
-<meta name="description" content="فيجل استوديو تصميم وإنتاج في الرياض: إنتاج الفيديو، والهوية البصرية، والمواقع والمنصات، والمساعد الذكي، وتجهيز ملفات التراخيص، ودراسات اختيار الموقع.">
+<meta name="description" content="فيجل استوديو تصميم وإنتاج في الرياض: تصميم المواقع، والمنيو الرقمي، ومساعد واتساب الذكي، والمونتاج والريلز، والهوية البصرية، وحلول الذكاء الاصطناعي، والصيانة الشهرية للمواقع.">
 <meta property="og:title" content="Vigil · شريكك في التصميم والإنتاج">
 <meta property="og:image" content="share.jpg">
 <meta name="theme-color" content="#151413">
@@ -107,6 +107,7 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(145,36,19,.2
 .ch svg.art{width:min(34vw,420px);height:auto;justify-self:center;overflow:visible}
 .art *{fill:none;stroke:var(--ivory);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
 .art .f{fill:var(--ivory);stroke:none}
+.ch-note{position:absolute;z-index:5;bottom:46px;inset-inline:var(--pad);text-align:center;font-size:clamp(13px,1vw,15px);color:rgba(249,232,172,.78)}
 .dial{position:absolute;z-index:5;bottom:28px;inset-inline:var(--pad);display:flex;gap:8px;justify-content:center}
 .dial span{width:34px;height:4px;border-radius:2px;background:rgba(249,232,172,.25);overflow:hidden;position:relative}
 .dial span i{position:absolute;inset:0;background:var(--ivory);transform:scaleX(0);transform-origin:right}
@@ -191,7 +192,7 @@ footer{background:var(--night);padding:0 var(--pad) 28px;overflow:hidden}
 
 @media (max-width:820px){
   .nav ul{display:none}
-  .ch{grid-template-columns:minmax(0,1fr);align-content:center;gap:22px;padding-top:110px;padding-bottom:60px}
+  .ch{grid-template-columns:minmax(0,1fr);align-content:center;gap:22px;padding-top:110px;padding-bottom:110px}
   .ch .osd{top:78px}
   .ch svg.art{width:min(46vw,220px);order:-1;justify-self:start}
   .steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:56px}
@@ -251,7 +252,7 @@ footer{background:var(--night);padding:0 var(--pad) 28px;overflow:hidden}
   <div class="hero-copy">
     <div class="hero-title"><p class="eye"><i aria-hidden="true"></i>استوديو تصميم وإنتاج · الرياض</p><h1 id="h1"><span class="l"><span>شريكك في</span></span><span class="l"><span>التصميم <em>والإنتاج</em></span></span></h1></div>
     <div class="hero-side">
-      <p>استوديو تصميم وإنتاج في الرياض. نقدّم إنتاج الفيديو، والهوية البصرية، والمواقع، ومساعداً ذكياً يردّ على عملائك على مدار الساعة.</p>
+      <p>استوديو تصميم وإنتاج في الرياض: مواقع، ومنيو رقمي، وهوية بصرية، وريلز، ومساعد واتساب ذكي يرد على عملائك ويستقبل حجوزاتهم.</p>
       <a class="cta" data-magnet href="https://wa.me/966501444443?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A8%D8%AF%D8%A1%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D8%B9%20%D9%81%D9%8A%D8%AC%D9%84" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2l-.4-.2z"/></svg>
         الاستشارة الأولى مجانية</a>
@@ -266,43 +267,49 @@ footer{background:var(--night);padding:0 var(--pad) 28px;overflow:hidden}
     <div class="word" id="word" aria-hidden="true" translate="no">vigil</div>
 
     <article class="ch">
-      <div class="osd" aria-hidden="true"><b class="en">CH 1</b>إنتاج</div>
-      <div><h2>إنتاج الفيديو</h2><p>مونتاج وريلز وإعلانات لسناب شات وتيك توك وإنستغرام، بمقاسات كل منصة.</p>
-        <a class="ask" href="https://wa.me/966501444443?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%A5%D9%86%D8%AA%D8%A7%D8%AC%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88" target="_blank" rel="noopener">اطلب عرض سعر</a></div>
-      <svg class="art" viewBox="0 0 200 200" aria-hidden="true"><rect x="20" y="40" width="160" height="120" rx="18"/><path d="M85 75l40 25-40 25z" class="f"/><path d="M20 70h160M20 130h160"/></svg>
-    </article>
-    <article class="ch">
-      <div class="osd" aria-hidden="true"><b class="en">CH 2</b>تصميم</div>
-      <div><h2>الهوية البصرية</h2><p>شعار بالعربية والإنجليزية، وألوان وخطوط، وقوائم طعام ومطبوعات وملفات تعريفية للشركات.</p>
-        <a class="ask" href="https://wa.me/966501444443?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D9%87%D9%88%D9%8A%D8%A9%20%D8%A8%D8%B5%D8%B1%D9%8A%D8%A9" target="_blank" rel="noopener">اطلب عرض سعر</a></div>
-      <svg class="art" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="70"/><path d="M60 70h14l26 70 26-70h14"/><circle cx="100" cy="165" r="9" class="f"/></svg>
-    </article>
-    <article class="ch">
-      <div class="osd" aria-hidden="true"><b class="en">CH 3</b>ويب</div>
-      <div><h2>المواقع والمنصات</h2><p>مواقع تعريفية وأنظمة داخلية للشركات.</p>
-        <a class="ask" href="https://wa.me/966501444443?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D8%A3%D9%88%20%D9%85%D9%86%D8%B5%D8%A9" target="_blank" rel="noopener">اطلب عرض سعر</a></div>
+      <div class="osd" aria-hidden="true"><b class="en">CH 1</b>ويب</div>
+      <div><h2>تصميم المواقع</h2>
+        <a class="ask" href="https://wa.me/966501444443?text=%D8%A3%D8%A8%D8%BA%D9%89%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%85%D9%88%D9%82%D8%B9" target="_blank" rel="noopener">اطلب عرض سعر</a></div>
       <svg class="art" viewBox="0 0 200 200" aria-hidden="true"><rect x="20" y="35" width="160" height="130" rx="14"/><path d="M20 65h160M40 50h4M55 50h4M45 95h60M45 115h90M45 135h40"/></svg>
     </article>
     <article class="ch">
-      <div class="osd" aria-hidden="true"><b class="en">CH 4</b>ذكاء اصطناعي</div>
-      <div><h2>المساعد الذكي</h2><p>يردّ على عملائك عبر واتساب وإنستغرام وموقعك الإلكتروني على مدار الساعة.</p>
-        <a class="ask" href="https://wa.me/966501444443?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%20%D8%B0%D9%83%D9%8A" target="_blank" rel="noopener">اطلب عرض سعر</a></div>
+      <div class="osd" aria-hidden="true"><b class="en">CH 2</b>منيو</div>
+      <div><h2>المنيو الرقمي</h2>
+        <a class="ask" href="https://wa.me/966501444443?text=%D8%A3%D8%A8%D8%BA%D9%89%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D9%85%D9%86%D9%8A%D9%88%20%D8%B1%D9%82%D9%85%D9%8A" target="_blank" rel="noopener">اطلب عرض سعر</a></div>
+      <svg class="art" viewBox="0 0 200 200" aria-hidden="true"><rect x="55" y="20" width="90" height="160" rx="16"/><path d="M78 60h44M78 88h44M78 116h26"/><circle cx="100" cy="155" r="7" class="f"/></svg>
+    </article>
+    <article class="ch">
+      <div class="osd" aria-hidden="true"><b class="en">CH 3</b>واتساب</div>
+      <div><h2>مساعد واتساب الذكي</h2><p>يرد على عملائك ويستقبل حجوزاتهم.</p>
+        <a class="ask" href="https://wa.me/966501444443?text=%D8%A3%D8%A8%D8%BA%D9%89%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%20%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8%20%D8%A7%D9%84%D8%B0%D9%83%D9%8A" target="_blank" rel="noopener">اطلب عرض سعر</a></div>
       <svg class="art" viewBox="0 0 200 200" aria-hidden="true"><path d="M30 50h110a20 20 0 0 1 20 20v40a20 20 0 0 1-20 20H80l-30 25v-25H30a20 20 0 0 1-20-20V70a20 20 0 0 1 20-20z"/><circle cx="60" cy="90" r="7" class="f"/><circle cx="85" cy="90" r="7" class="f"/><circle cx="110" cy="90" r="7" class="f"/></svg>
     </article>
     <article class="ch">
-      <div class="osd" aria-hidden="true"><b class="en">CH 5</b>ملفات</div>
-      <div><h2>ملفات التراخيص</h2><p>إعداد ملف ترخيص وحدات الضيافة والسجل التجاري، ومرافقتك في كل خطوة.</p>
-        <p class="fine">فيجل ليست جهة حكومية، ويُقدَّم الطلب من حسابك.</p>
-        <a class="ask" href="https://wa.me/966501444443?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AA%D8%AC%D9%87%D9%8A%D8%B2%20%D9%85%D9%84%D9%81%20%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5" target="_blank" rel="noopener">اطلب عرض سعر</a></div>
-      <svg class="art" viewBox="0 0 200 200" aria-hidden="true"><path d="M50 20h70l40 40v120H50z"/><path d="M120 20v40h40M80 115l18 18 34-36"/></svg>
+      <div class="osd" aria-hidden="true"><b class="en">CH 4</b>إنتاج</div>
+      <div><h2>المونتاج والريلز</h2><p>فيديوهات وموشن جرافيك للسوشال ميديا.</p>
+        <a class="ask" href="https://wa.me/966501444443?text=%D8%A3%D8%A8%D8%BA%D9%89%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D9%84%D9%85%D9%88%D9%86%D8%AA%D8%A7%D8%AC%20%D9%88%D8%A7%D9%84%D8%B1%D9%8A%D9%84%D8%B2" target="_blank" rel="noopener">اطلب عرض سعر</a></div>
+      <svg class="art" viewBox="0 0 200 200" aria-hidden="true"><rect x="20" y="40" width="160" height="120" rx="18"/><path d="M85 75l40 25-40 25z" class="f"/><path d="M20 70h160M20 130h160"/></svg>
     </article>
     <article class="ch">
-      <div class="osd" aria-hidden="true"><b class="en">CH 6</b>دراسة</div>
-      <div><h2>دراسة اختيار الموقع</h2><p>نقارن بين الأحياء المرشّحة، ونسلّمك تقريراً بتوصية واضحة قبل توقيع عقد الإيجار.</p>
-        <a class="ask" href="https://wa.me/966501444443?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AF%D8%B1%D8%A7%D8%B3%D8%A9%20%D9%84%D8%A7%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1%20%D9%85%D9%88%D9%82%D8%B9" target="_blank" rel="noopener">اطلب عرض سعر</a></div>
-      <svg class="art" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 180s-55-48-55-90a55 55 0 0 1 110 0c0 42-55 90-55 90z"/><circle cx="100" cy="88" r="18"/></svg>
+      <div class="osd" aria-hidden="true"><b class="en">CH 5</b>تصميم</div>
+      <div><h2>الهوية البصرية</h2>
+        <a class="ask" href="https://wa.me/966501444443?text=%D8%A3%D8%A8%D8%BA%D9%89%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D9%87%D9%88%D9%8A%D8%A9%20%D8%A8%D8%B5%D8%B1%D9%8A%D8%A9" target="_blank" rel="noopener">اطلب عرض سعر</a></div>
+      <svg class="art" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="70"/><path d="M60 70h14l26 70 26-70h14"/><circle cx="100" cy="165" r="9" class="f"/></svg>
     </article>
-    <div class="dial" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+    <article class="ch">
+      <div class="osd" aria-hidden="true"><b class="en">CH 6</b>ذكاء اصطناعي</div>
+      <div><h2>حلول الذكاء الاصطناعي</h2><p>أتمتة الشغل.</p>
+        <a class="ask" href="https://wa.me/966501444443?text=%D8%A3%D8%A8%D8%BA%D9%89%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%AD%D9%84%20%D8%A8%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A" target="_blank" rel="noopener">اطلب عرض سعر</a></div>
+      <svg class="art" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="24"/><path d="M52 58l30 26M148 58l-30 26M52 142l30-26M148 142l-30-26"/><circle cx="40" cy="50" r="12" class="f"/><circle cx="160" cy="50" r="12" class="f"/><circle cx="40" cy="150" r="12" class="f"/><circle cx="160" cy="150" r="12" class="f"/></svg>
+    </article>
+    <article class="ch">
+      <div class="osd" aria-hidden="true"><b class="en">CH 7</b>صيانة</div>
+      <div><h2>الصيانة الشهرية</h2><p>نتابع موقعك بعد التسليم.</p>
+        <a class="ask" href="https://wa.me/966501444443?text=%D8%A3%D8%A8%D8%BA%D9%89%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D9%84%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%D9%8A%D8%A9%20%D9%84%D9%85%D9%88%D9%82%D8%B9%D9%8A" target="_blank" rel="noopener">اطلب عرض سعر</a></div>
+      <svg class="art" viewBox="0 0 200 200" aria-hidden="true"><path d="M138 30a40 40 0 0 0-46 52l-57 57a16 16 0 0 0 23 23l57-57a40 40 0 0 0 52-46l-24 24-22-6-6-22z"/></svg>
+    </article>
+    <p class="ch-note">العميل يختار الخدمات اللي يحتاجها، والسعر حسب الطلب.</p>
+    <div class="dial" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
   </div>
 </section>
 
