@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alarifijabdullah-byte.github.io/vigil-studio/sitemap.xml
